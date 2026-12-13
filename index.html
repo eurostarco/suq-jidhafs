@@ -13,199 +13,774 @@
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary:#064e3b; --primary-light:#047857; --gold:#d97706; --gold-light:#fef3c7;
-      --bg:#f8fafc; --card:#ffffff; --text:#1e293b; --muted:#64748b; --border:#e2e8f0;
-      --safe-top:env(safe-area-inset-top,12px); --safe-bottom:env(safe-area-inset-bottom,12px);
+      --primary: #064e3b;
+      --primary-light: #047857;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
     }
-    *{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif;-webkit-tap-highlight-color:transparent}
-    body{background:var(--bg);color:var(--text);padding-bottom:calc(80px + var(--safe-bottom))}
-    header{background:linear-gradient(135deg,var(--primary),#022c22);color:#fff;padding:calc(14px + var(--safe-top)) 16px 16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.12)}
-    .header-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-    .brand{display:flex;align-items:center;gap:10px}
-    .brand-logo{width:40px;height:40px;background:var(--gold);color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;box-shadow:0 2px 6px rgba(0,0,0,.2)}
-    .brand h1{font-size:20px;font-weight:800;line-height:1.2}.brand span{font-size:12px;color:#a7f3d0;display:block}
-    .header-actions{display:flex;gap:8px}
-    .btn-icon{background:rgba(255,255,255,.15);border:none;color:#fff;padding:7px 11px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:4px}
-    .search-box{width:100%;background:#fff;border-radius:12px;padding:9px 14px;display:flex;align-items:center;gap:8px}
-    .search-box input{border:none;outline:none;width:100%;font-size:14px;color:var(--text);background:transparent}
-    .container{padding:14px;max-width:600px;margin:0 auto}.section{display:none}.section.active{display:block;animation:fadeIn .2s ease}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-    .hero-card{background:linear-gradient(120deg,#065f46,#047857);color:#fff;border-radius:16px;padding:16px;margin-bottom:16px;border-right:5px solid var(--gold)}
-    .hero-card h2{font-size:17px;margin-bottom:4px}.hero-card p{font-size:13px;color:#d1fae5}
-    .section-title{font-size:16px;font-weight:800;color:var(--primary);margin:14px 0 10px;display:flex;justify-content:space-between;align-items:center}
-    .quick-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:16px}
-    .quick-btn{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px;text-decoration:none;color:var(--text);display:flex;align-items:center;gap:10px;font-weight:700;font-size:13px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
-    .quick-icon{width:34px;height:34px;border-radius:8px;background:var(--gold-light);color:var(--gold);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
-    .filter-pills{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:10px}.filter-pills::-webkit-scrollbar{display:none}
-    .pill{background:#fff;border:1px solid var(--border);padding:6px 14px;border-radius:20px;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap;cursor:pointer}.pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-    .card{background:var(--card);border-radius:14px;padding:14px;margin-bottom:10px;border:1px solid var(--border);box-shadow:0 2px 5px rgba(0,0,0,.03)}
-    .card-header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px}.card-title{font-size:15px;font-weight:800;color:var(--text)}
-    .badge{font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;white-space:nowrap}.badge-green{background:#dcfce7;color:#166534}.badge-red{background:#fee2e2;color:#991b1b}.badge-gold{background:var(--gold-light);color:#92400e}
-    .card-sub{font-size:13px;color:var(--muted);margin-bottom:10px;line-height:1.4}.card-footer{display:flex;justify-content:space-between;align-items:center;padding-top:10px;border-top:1px dashed var(--border)}
-    .price{font-size:15px;font-weight:800;color:var(--primary)}.actions{display:flex;gap:6px}
-    .btn-sm{padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px}.btn-wa{background:#22c55e;color:#fff}.btn-call{background:#e2e8f0;color:#1e293b}.btn-del{background:#fee2e2;color:#dc2626}
-    .fab{position:fixed;bottom:calc(76px + var(--safe-bottom));left:18px;width:54px;height:54px;border-radius:50%;background:var(--gold);color:#fff;border:none;font-size:28px;font-weight:700;box-shadow:0 4px 12px rgba(217,119,6,.4);cursor:pointer;z-index:90}
-    nav.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:8px 4px calc(8px + var(--safe-bottom));z-index:100}
-    .nav-item{background:none;border:none;color:var(--muted);font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1}.nav-item.active{color:var(--primary)}.nav-item span.ico{font-size:20px}
-    .modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:200;align-items:center;justify-content:center;padding:16px}.modal.open{display:flex}
-    .modal-box{background:#fff;width:100%;max-width:440px;border-radius:16px;padding:18px;max-height:88vh;overflow-y:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.modal-head h3{font-size:17px;color:var(--primary)}.close-btn{background:none;border:none;font-size:22px;cursor:pointer;color:var(--muted)}
-    .form-group{margin-bottom:12px}.form-group label{display:block;font-size:13px;font-weight:700;margin-bottom:4px}.form-group input,.form-group select,.form-group textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:10px;font-size:14px}
-    .btn-primary{width:100%;background:var(--primary);color:#fff;border:none;padding:12px;border-radius:10px;font-size:15px;font-weight:700;cursor:pointer}
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: calc(80px + var(--safe-bottom)); }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #022c22);
+      color: #fff;
+      padding: calc(14px + var(--safe-top)) 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 40px; height: 40px; background: var(--gold); color: #fff;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .brand h1 { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .brand span { font-size: 12px; color: #a7f3d0; display: block; }
+    .header-actions { display: flex; gap: 8px; }
+    .btn-icon {
+      background: rgba(255,255,255,0.15); border: none; color: #fff;
+      padding: 7px 11px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 4px;
+    }
+    .search-box {
+      width: 100%; background: #fff; border-radius: 12px; padding: 9px 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .search-box input {
+      border: none; outline: none; width: 100%; font-size: 14px; color: var(--text);
+    }
+
+    .container { padding: 14px; max-width: 600px; margin: 0 auto; }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-card {
+      background: linear-gradient(120deg, #065f46, #047857);
+      color: #fff; border-radius: 16px; padding: 16px; margin-bottom: 16px;
+      border-right: 5px solid var(--gold);
+    }
+    .hero-card h2 { font-size: 17px; margin-bottom: 4px; }
+    .hero-card p { font-size: 13px; color: #d1fae5; }
+
+    .section-title {
+      font-size: 16px; font-weight: 800; color: var(--primary);
+      margin: 14px 0 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+
+    .filter-pills { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill {
+      background: #fff; border: 1px solid var(--border); padding: 6px 14px;
+      border-radius: 20px; font-size: 13px; font-weight: 700; color: var(--muted);
+      white-space: nowrap; cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .card {
+      background: var(--card); border-radius: 14px; padding: 14px; margin-bottom: 10px;
+      border: 1px solid var(--border); box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+    }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-gold { background: var(--gold-light); color: #92400e; }
+    .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.4; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .price { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-wa { background: #22c55e; color: #fff; }
+    .btn-call { background: #e2e8f0; color: #1e293b; }
+    .btn-edit { background: #fef3c7; color: #92400e; }
+    .btn-del { background: #fee2e2; color: #dc2626; }
+
+    .admin-item {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin-bottom: 8px;
+    }
+    .admin-item-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 6px; }
+    .admin-item-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .admin-item-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+    .fab {
+      position: fixed; bottom: calc(76px + var(--safe-bottom)); left: 18px;
+      width: 54px; height: 54px; border-radius: 50%; background: var(--gold);
+      color: #fff; border: none; font-size: 28px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4); cursor: pointer; z-index: 90;
+    }
+
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+      padding: 8px 4px calc(8px + var(--safe-bottom)); z-index: 100;
+    }
+    .nav-item {
+      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 700;
+      display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; flex: 1;
+    }
+    .nav-item.active { color: var(--primary); }
+    .nav-item span.ico { font-size: 20px; }
+
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 200; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 16px;
+      padding: 18px; max-height: 88vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { font-size: 17px; color: var(--primary); }
+    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px;
+    }
+    .btn-primary {
+      width: 100%; background: var(--primary); color: #fff; border: none;
+      padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
   </style>
 </head>
 <body>
+
 <header>
   <div class="header-top">
-    <div class="brand"><div class="brand-logo">ج</div><div><h1>سوق جدحفص</h1><span>دليلك الشامل لكل شيء في المنطقة</span></div></div>
-    <div class="header-actions"><button class="btn-icon" onclick="openModal('iosModal')"> تثبيت</button><button class="btn-icon" onclick="openModal('adminModal')">⚙️ الإدارة</button></div>
-  </div>
-  <div class="search-box"><span>🔍</span><input type="text" id="searchInput" placeholder="ابحث عن سمك، تمر، مخبز، سباك، شقة..." oninput="renderAll()" /></div>
-</header>
-<div class="container">
-  <div id="sec-home" class="section active">
-    <div class="hero-card"><h2>حياكم الله في سوق جدحفص 👋</h2><p>أسعار السوق الطازج اليومية، أرقام المحلات والحرفيين، وإعلانات الأهالي في مكان واحد.</p></div>
-    <div class="section-title">أرقام الطوارئ والخدمات السريعة</div>
-    <div class="quick-grid">
-      <a href="tel:999" class="quick-btn"><div class="quick-icon">🚑</div><div>الطوارئ والاسعاف<br><small style="color:#64748b">999</small></div></a>
-      <a href="tel:17515555" class="quick-btn"><div class="quick-icon">⚡</div><div>الكهرباء والماء<br><small style="color:#64748b">17515555</small></div></a>
-      <a href="tel:80001855" class="quick-btn"><div class="quick-icon">🏛️</div><div>بلاغات البلدية<br><small style="color:#64748b">80001855</small></div></a>
-      <a href="tel:17552200" class="quick-btn"><div class="quick-icon">🏥</div><div>مركز جدحفص الصحي<br><small style="color:#64748b">17552200</small></div></a>
+    <div class="brand">
+      <div class="brand-logo">ج</div>
+      <div>
+        <h1>سوق جدحفص</h1>
+        <span>دليلك الشامل لكل شيء في المنطقة</span>
+      </div>
     </div>
-    <div class="section-title"><span>عروض وأسعار اليوم الطازجة</span><small style="color:var(--gold);cursor:pointer" onclick="switchTab('fresh')">عرض الكل ←</small></div>
+    <div class="header-actions">
+      <button class="btn-icon" onclick="openModal('iosModal')"> تثبيت</button>
+      <button class="btn-icon" onclick="openModal('adminModal')">⚙️ الإدارة</button>
+    </div>
+  </div>
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="ابحث عن سمك، تمر، مخبز، سباك، شقة..." oninput="renderAll()" />
+  </div>
+</header>
+
+<div class="container">
+  <!-- الرئيسية -->
+  <div id="sec-home" class="section active">
+    <div class="hero-card">
+      <h2>حياكم الله في سوق جدحفص 👋</h2>
+      <p>أسعار السوق الطازج اليومية، أرقام المحلات والحرفيين، وإعلانات الأهالي في مكان واحد.</p>
+    </div>
+
+    <div class="section-title">
+      <span>عروض وأسعار اليوم الطازجة</span>
+      <small style="color:var(--gold); cursor:pointer;" onclick="switchTab('fresh')">عرض الكل ←</small>
+    </div>
     <div id="homeFreshList"></div>
-    <div class="section-title"><span>أحدث إعلانات الأهالي</span><small style="color:var(--gold);cursor:pointer" onclick="switchTab('ads')">عرض الكل ←</small></div>
+
+    <div class="section-title">
+      <span>أحدث إعلانات الأهالي</span>
+      <small style="color:var(--gold); cursor:pointer;" onclick="switchTab('ads')">عرض الكل ←</small>
+    </div>
     <div id="homeAdsList"></div>
   </div>
+
+  <!-- السوق الطازج -->
   <div id="sec-fresh" class="section">
     <div class="filter-pills" id="freshFilters">
-      <button class="pill active" onclick="setFreshFilter('all',this)">الكل</button><button class="pill" onclick="setFreshFilter('سمك',this)">🐟 الأسماك والروبيان</button><button class="pill" onclick="setFreshFilter('خضار',this)">🌴 التمور والفواكه</button><button class="pill" onclick="setFreshFilter('لحوم',this)">🥩 اللحوم الطازجة</button>
-    </div><div id="freshList"></div>
+      <button class="pill active" onclick="setFreshFilter('all', this)">الكل</button>
+      <button class="pill" onclick="setFreshFilter('سمك', this)">🐟 الأسماك والروبيان</button>
+      <button class="pill" onclick="setFreshFilter('خضار', this)">🌴 التمور والفواكه</button>
+      <button class="pill" onclick="setFreshFilter('لحوم', this)">🥩 اللحوم الطازجة</button>
+    </div>
+    <div id="freshList"></div>
   </div>
+
+  <!-- المحلات والخدمات -->
   <div id="sec-shops" class="section">
     <div class="filter-pills" id="shopFilters">
-      <button class="pill active" onclick="setShopFilter('all',this)">الكل</button><button class="pill" onclick="setShopFilter('مطاعم',this)">🍽️ مطاعم ومخابز</button><button class="pill" onclick="setShopFilter('حرفيين',this)">🔧 حرفيون وصيانة</button><button class="pill" onclick="setShopFilter('خدمات',this)">🏪 برادات وخدمات</button>
-    </div><div id="shopsList"></div>
+      <button class="pill active" onclick="setShopFilter('all', this)">الكل</button>
+      <button class="pill" onclick="setShopFilter('مطاعم', this)">🍽️ مطاعم ومخابز</button>
+      <button class="pill" onclick="setShopFilter('حرفيين', this)">🔧 حرفيون وصيانة</button>
+      <button class="pill" onclick="setShopFilter('خدمات', this)">🏪 برادات وخدمات</button>
+    </div>
+    <div id="shopsList"></div>
   </div>
+
+  <!-- إعلانات الأهالي -->
   <div id="sec-ads" class="section">
-    <div class="section-title"><span>إعلانات البيع والشراء والإيجار</span><button class="btn-sm btn-wa" onclick="openModal('addAdModal')">+ أضف إعلان</button></div>
+    <div class="section-title">
+      <span>إعلانات البيع والشراء والإيجار</span>
+      <button class="btn-sm btn-wa" onclick="openAddAdModal()">+ أضف إعلان</button>
+    </div>
     <div id="adsList"></div>
   </div>
 </div>
-<button class="fab" onclick="openModal('addAdModal')" title="إضافة إعلان">+</button>
+
+<button class="fab" onclick="openAddAdModal()" title="إضافة إعلان">+</button>
+
 <nav class="bottom-nav">
-  <button class="nav-item active" onclick="switchTab('home',this)"><span class="ico">🏠</span>الرئيسية</button>
-  <button class="nav-item" onclick="switchTab('fresh',this)"><span class="ico">🐟</span>السوق الطازج</button>
-  <button class="nav-item" onclick="switchTab('shops',this)"><span class="ico">🏪</span>المحلات</button>
-  <button class="nav-item" onclick="switchTab('ads',this)"><span class="ico">📢</span>الإعلانات</button>
+  <button class="nav-item active" onclick="switchTab('home', this)"><span class="ico">🏠</span>الرئيسية</button>
+  <button class="nav-item" onclick="switchTab('fresh', this)"><span class="ico">🐟</span>السوق الطازج</button>
+  <button class="nav-item" onclick="switchTab('shops', this)"><span class="ico">🏪</span>المحلات</button>
+  <button class="nav-item" onclick="switchTab('ads', this)"><span class="ico">📢</span>الإعلانات</button>
 </nav>
-<div id="addAdModal" class="modal"><div class="modal-box">
-  <div class="modal-head"><h3>إضافة إعلان جديد في جدحفص</h3><button class="close-btn" onclick="closeModal('addAdModal')">&times;</button></div>
-  <div class="form-group"><label>عنوان الإعلان</label><input type="text" id="adTitle" placeholder="مثال: شقة للإيجار قرب السوق / دراجة للبيع" /></div>
-  <div class="form-group"><label>القسم</label><select id="adCat"><option value="عقارات وإيجار">عقارات وإيجار</option><option value="بيع وشراء">بيع وشراء</option><option value="خدمات وتوصيل">خدمات وتوصيل</option></select></div>
-  <div class="form-group"><label>السعر (اختياري)</label><input type="text" id="adPrice" placeholder="مثال: 150 د.ب" /></div>
-  <div class="form-group"><label>رقم التواصل (واتساب / اتصال)</label><input type="tel" id="adPhone" placeholder="39000000" /></div>
-  <div class="form-group"><label>التفاصيل</label><textarea id="adDesc" rows="3" placeholder="اكتب تفاصيل الإعلان هنا..."></textarea></div>
-  <button class="btn-primary" onclick="saveNewAd()">نشر الإعلان فوراً</button>
-</div></div>
-<div id="iosModal" class="modal"><div class="modal-box">
-  <div class="modal-head"><h3>تثبيت التطبيق على الآيفون </h3><button class="close-btn" onclick="closeModal('iosModal')">&times;</button></div>
-  <p style="font-size:14px;line-height:1.7;color:#334155">لإضافة أيقونة <strong>«سوق جدحفص»</strong> على شاشة آيفونك الرئيسية:<br><br>1️⃣ افتح هذا الرابط في متصفح <strong>Safari</strong>.<br>2️⃣ اضغط على زر <strong>المشاركة (⬆️)</strong> في أسفل الشاشة.<br>3️⃣ اختر <strong>«إضافة إلى الصفحة الرئيسية» (Add to Home Screen ➕)</strong>.<br>4️⃣ اضغط <strong>«إضافة» (Add)</strong> في الأعلى.</p>
-</div></div>
-<div id="adminModal" class="modal"><div class="modal-box">
-  <div class="modal-head"><h3>⚙️ لوحة إدارة السوق</h3><button class="close-btn" onclick="closeModal('adminModal')">&times;</button></div>
-  <h4 style="font-size:14px;margin-bottom:8px;color:var(--primary)">تحديث أسعار السوق الطازج</h4><div id="adminFreshList"></div>
-  <hr style="margin:14px 0;border:none;border-top:1px solid var(--border)" />
-  <h4 style="font-size:14px;margin-bottom:8px;color:var(--primary)">إضافة محل أو حرفي جديد</h4>
-  <div class="form-group"><input type="text" id="newShopName" placeholder="اسم المحل أو الفني" /></div>
-  <div class="form-group"><select id="newShopCat"><option value="مطاعم">مطاعم ومخابز</option><option value="حرفيين">حرفيون وصيانة</option><option value="خدمات">برادات وخدمات</option></select></div>
-  <div class="form-group"><input type="text" id="newShopDesc" placeholder="النشاط والموقع في جدحفص" /></div>
-  <div class="form-group"><input type="tel" id="newShopPhone" placeholder="رقم الهاتف (8 أرقام)" /></div>
-  <button class="btn-primary" onclick="addNewShop()">إضافة للدليل</button>
-  <hr style="margin:14px 0;border:none;border-top:1px solid var(--border)" />
-  <button class="btn-sm btn-del" style="width:100%;justify-content:center;padding:10px" onclick="resetData()">استعادة البيانات الافتراضية</button>
-</div></div>
+
+<!-- نافذة إضافة / تعديل إعلان -->
+<div id="addAdModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="adModalTitle">إضافة إعلان جديد في جدحفص</h3>
+      <button class="close-btn" onclick="closeModal('addAdModal')">&times;</button>
+    </div>
+    <input type="hidden" id="editAdId" />
+    <div class="form-group">
+      <label>عنوان الإعلان</label>
+      <input type="text" id="adTitle" placeholder="مثال: شقة للإيجار قرب السوق / دراجة للبيع" />
+    </div>
+    <div class="form-group">
+      <label>القسم</label>
+      <select id="adCat">
+        <option value="عقارات وإيجار">عقارات وإيجار</option>
+        <option value="بيع وشراء">بيع وشراء</option>
+        <option value="خدمات وتوصيل">خدمات وتوصيل</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>السعر (اختياري)</label>
+      <input type="text" id="adPrice" placeholder="مثال: 150 د.ب" />
+    </div>
+    <div class="form-group">
+      <label>رقم التواصل (واتساب / اتصال)</label>
+      <input type="tel" id="adPhone" placeholder="39000000" />
+    </div>
+    <div class="form-group">
+      <label>التفاصيل</label>
+      <textarea id="adDesc" rows="3" placeholder="اكتب تفاصيل الإعلان هنا..."></textarea>
+    </div>
+    <button class="btn-primary" onclick="saveNewAd()">حفظ الإعلان</button>
+  </div>
+</div>
+
+<!-- نافذة تعديل صنف في السوق الطازج -->
+<div id="editFreshModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>تعديل صنف السوق الطازج</h3>
+      <button class="close-btn" onclick="closeModal('editFreshModal')">&times;</button>
+    </div>
+    <input type="hidden" id="editFreshIdx" />
+    <div class="form-group">
+      <label>اسم الصنف</label>
+      <input type="text" id="editFreshName" />
+    </div>
+    <div class="form-group">
+      <label>القسم</label>
+      <select id="editFreshCat">
+        <option value="سمك">سمك</option>
+        <option value="خضار">خضار</option>
+        <option value="لحوم">لحوم</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>السعر</label>
+      <input type="text" id="editFreshPrice" />
+    </div>
+    <div class="form-group">
+      <label>اسم البائع / الفرشة</label>
+      <input type="text" id="editFreshVendor" />
+    </div>
+    <div class="form-group">
+      <label>رقم الهاتف</label>
+      <input type="tel" id="editFreshPhone" />
+    </div>
+    <button class="btn-primary" onclick="saveEditedFresh()">حفظ التعديلات</button>
+  </div>
+</div>
+
+<!-- نافذة تعديل محل أو حرفي -->
+<div id="editShopModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>تعديل بيانات المحل أو الفني</h3>
+      <button class="close-btn" onclick="closeModal('editShopModal')">&times;</button>
+    </div>
+    <input type="hidden" id="editShopIdx" />
+    <div class="form-group">
+      <label>الاسم</label>
+      <input type="text" id="editShopName" />
+    </div>
+    <div class="form-group">
+      <label>القسم</label>
+      <select id="editShopCat">
+        <option value="مطاعم">مطاعم ومخابز</option>
+        <option value="حرفيين">حرفيون وصيانة</option>
+        <option value="خدمات">برادات وخدمات</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>النشاط والموقع</label>
+      <input type="text" id="editShopDesc" />
+    </div>
+    <div class="form-group">
+      <label>رقم الهاتف</label>
+      <input type="tel" id="editShopPhone" />
+    </div>
+    <button class="btn-primary" onclick="saveEditedShop()">حفظ التعديلات</button>
+  </div>
+</div>
+
+<!-- نافذة التثبيت على الآيفون -->
+<div id="iosModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>تثبيت التطبيق على الآيفون </h3>
+      <button class="close-btn" onclick="closeModal('iosModal')">&times;</button>
+    </div>
+    <p style="font-size:14px; line-height:1.7; color:#334155;">
+      لإضافة أيقونة <strong>«سوق جدحفص»</strong> على شاشة آيفونك الرئيسية:<br><br>
+      1️⃣ افتح هذا الرابط في متصفح <strong>Safari</strong>.<br>
+      2️⃣ اضغط على زر <strong>المشاركة (⬆️)</strong> في أسفل الشاشة.<br>
+      3️⃣ اختر <strong>«إضافة إلى الصفحة الرئيسية» (Add to Home Screen ➕)</strong>.<br>
+      4️⃣ اضغط <strong>«إضافة» (Add)</strong> في الأعلى.
+    </p>
+  </div>
+</div>
+
+<!-- نافذة لوحة الإدارة -->
+<div id="adminModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>⚙️ لوحة إدارة السوق</h3>
+      <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+    </div>
+
+    <h4 style="font-size:14px; margin-bottom:8px; color:var(--primary);">إدارة أصناف السوق الطازج (تعديل / حذف)</h4>
+    <div id="adminFreshList"></div>
+
+    <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:10px; padding:10px; margin:12px 0;">
+      <h4 style="font-size:13px; margin-bottom:8px; color:var(--primary);">+ إضافة صنف جديد للسوق الطازج</h4>
+      <div class="form-group"><input type="text" id="newFreshName" placeholder="اسم الصنف (مثال: هامور بحريني)" /></div>
+      <div class="form-group">
+        <select id="newFreshCat">
+          <option value="سمك">سمك</option>
+          <option value="خضار">خضار</option>
+          <option value="لحوم">لحوم</option>
+        </select>
+      </div>
+      <div class="form-group"><input type="text" id="newFreshPrice" placeholder="السعر (مثال: 3.500 د.ب / كيلو)" /></div>
+      <div class="form-group"><input type="text" id="newFreshVendor" placeholder="اسم البائع أو الفرشة" /></div>
+      <div class="form-group"><input type="tel" id="newFreshPhone" placeholder="رقم الهاتف (8 أرقام)" /></div>
+      <button class="btn-primary" onclick="addNewFreshItem()">إضافة للسوق الطازج</button>
+    </div>
+
+    <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+    <h4 style="font-size:14px; margin-bottom:8px; color:var(--primary);">إضافة محل أو حرفي جديد</h4>
+    <div class="form-group"><input type="text" id="newShopName" placeholder="اسم المحل أو الفني" /></div>
+    <div class="form-group">
+      <select id="newShopCat">
+        <option value="مطاعم">مطاعم ومخابز</option>
+        <option value="حرفيين">حرفيون وصيانة</option>
+        <option value="خدمات">برادات وخدمات</option>
+      </select>
+    </div>
+    <div class="form-group"><input type="text" id="newShopDesc" placeholder="النشاط والموقع في جدحفص" /></div>
+    <div class="form-group"><input type="tel" id="newShopPhone" placeholder="رقم الهاتف (8 أرقام)" /></div>
+    <button class="btn-primary" onclick="addNewShop()">إضافة للدليل</button>
+
+    <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+    <h4 style="font-size:14px; margin-bottom:8px; color:var(--primary);">إدارة المحلات الحالية (تعديل / حذف)</h4>
+    <div id="adminShopsList"></div>
+
+    <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+    <button class="btn-sm btn-del" style="width:100%; justify-content:center; padding:10px;" onclick="resetData()">استعادة البيانات الافتراضية</button>
+  </div>
+</div>
+
 <script>
-(function generatePWA(){
-  const canvas=document.createElement('canvas');canvas.width=512;canvas.height=512;
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#064e3b';ctx.fillRect(0,0,512,512);
-  ctx.strokeStyle='#d97706';ctx.lineWidth=24;ctx.strokeRect(24,24,464,464);
-  ctx.fillStyle='#fff';ctx.font='bold 110px Tajawal,sans-serif';ctx.textAlign='center';ctx.fillText('سوق',256,230);
-  ctx.fillStyle='#fbbf24';ctx.font='bold 95px Tajawal,sans-serif';ctx.fillText('جدحفص',256,350);
-  const iconUrl=canvas.toDataURL('image/png');document.getElementById('apple-icon').href=iconUrl;
-  const manifest={name:'سوق جدحفص',short_name:'سوق جدحفص',start_url:'./',display:'standalone',background_color:'#064e3b',theme_color:'#064e3b',icons:[{src:iconUrl,sizes:'512x512',type:'image/png'}]};
-  document.getElementById('manifest-link').href=URL.createObjectURL(new Blob([JSON.stringify(manifest)],{type:'application/json'}));
-})();
-const defaultData={
-  fresh:[
-    {id:1,name:'صافي بحريني طازج (وسط)',cat:'سمك',price:'2.500 د.ب / كيلو',vendor:'فرشة أسماك جدحفص',phone:'97339001122',available:true},
-    {id:2,name:'روبيان بحريني جامبو',cat:'سمك',price:'3.800 د.ب / كيلو',vendor:'أسماك الهيبة',phone:'97339003344',available:true},
-    {id:3,name:'كنعد بحريني شرائح',cat:'سمك',price:'4.200 د.ب / كيلو',vendor:'سوق السمك المركزي',phone:'97339005566',available:true},
-    {id:4,name:'رطب برحي بحريني فاخر',cat:'خضار',price:'1.500 د.ب / سلة',vendor:'بسطات السوق الشعبي',phone:'97339007788',available:true},
-    {id:5,name:'لوز بحريني وترنج طازج',cat:'خضار',price:'1.000 د.ب / كيس',vendor:'خضروات جدحفص',phone:'97339009900',available:true},
-    {id:6,name:'لحم عربي طازج بالعظم',cat:'لحوم',price:'4.500 د.ب / كيلو',vendor:'ملحمة السوق',phone:'97339112233',available:true}
-  ],
-  shops:[
-    {id:101,name:'مخبز جدحفص الشعبي',cat:'مطاعم',desc:'خبز تنور وخبز رقاق طازج - قرب السوق القديم',phone:'97317551111'},
-    {id:102,name:'ورشة النور لصيانة التكييف والكهرباء',cat:'حرفيين',desc:'صيانة مكيفات سبليت وويندو وتمديدات منزلية',phone:'97339224466'},
-    {id:103,name:'سباك ومقاول صحي - أبو علي',cat:'حرفيين',desc:'تسليك مجاري، تركيب مضخات وسخانات في جدحفص',phone:'97339335577'},
-    {id:104,name:'برادة ومواد غذائية الأمل',cat:'خدمات',desc:'توصيل مجاني للطلبات داخل جدحفص والديه',phone:'97317558899'}
-  ],
-  ads:[
-    {id:201,title:'شقة نظيفة للإيجار في جدحفص',cat:'عقارات وإيجار',price:'160 د.ب شهرياً',desc:'غرفتين وصالة وحمامين ومطبخ، الطابق الأول، شاملة الكهرباء.',phone:'97339446688'},
-    {id:202,title:'توصيل مشاوير وطلبات داخل البحرين',cat:'خدمات وتوصيل',price:'حسب المسافة',desc:'سيارة حديثة ومكيفة متوفرة على مدار الساعة لأهالي المنطقة.',phone:'97339557799'}
-  ]
-};
-let appData;
-try{appData=JSON.parse(localStorage.getItem('suq_jidhafs_v2'))||defaultData}catch(e){appData=defaultData}
-let currentFreshFilter='all',currentShopFilter='all';
-function saveData(){localStorage.setItem('suq_jidhafs_v2',JSON.stringify(appData));renderAll()}
-function switchTab(tab,el){
-  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('sec-'+tab).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
-  if(el)el.classList.add('active');else{const idx=['home','fresh','shops','ads'].indexOf(tab);if(idx>=0)document.querySelectorAll('.nav-item')[idx].classList.add('active')}
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function setFreshFilter(cat,btn){currentFreshFilter=cat;document.querySelectorAll('#freshFilters .pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');renderAll()}
-function setShopFilter(cat,btn){currentShopFilter=cat;document.querySelectorAll('#shopFilters .pill').forEach(p=>p.classList.remove('active'));btn.classList.add('active');renderAll()}
-function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'})[c])}
-function renderFreshCard(item){return `<div class="card"><div class="card-header"><div class="card-title">${escapeHtml(item.name)}</div><span class="badge ${item.available?'badge-green':'badge-red'}">${item.available?'متوفر اليوم':'نفذت الكمية'}</span></div><div class="card-sub">📍 ${escapeHtml(item.vendor)}</div><div class="card-footer"><div class="price">${escapeHtml(item.price)}</div><div class="actions"><a href="https://wa.me/${item.phone}?text=${encodeURIComponent('السلام عليكم، استفسار من تطبيق سوق جدحفص بخصوص: '+item.name)}" target="_blank" class="btn-sm btn-wa">واتساب</a><a href="tel:+${item.phone}" class="btn-sm btn-call">اتصال</a></div></div></div>`}
-function renderShopCard(shop){return `<div class="card"><div class="card-header"><div class="card-title">${escapeHtml(shop.name)}</div><span class="badge badge-gold">${escapeHtml(shop.cat)}</span></div><div class="card-sub">${escapeHtml(shop.desc)}</div><div class="card-footer"><div style="font-size:12px;color:#64748b">جدحفص</div><div class="actions"><a href="https://wa.me/${shop.phone}" target="_blank" class="btn-sm btn-wa">واتساب</a><a href="tel:+${shop.phone}" class="btn-sm btn-call">اتصال</a></div></div></div>`}
-function renderAdCard(ad){return `<div class="card"><div class="card-header"><div class="card-title">${escapeHtml(ad.title)}</div><span class="badge badge-gold">${escapeHtml(ad.cat)}</span></div><div class="card-sub">${escapeHtml(ad.desc)}</div><div class="card-footer"><div class="price">${escapeHtml(ad.price||'تواصل للسعر')}</div><div class="actions"><a href="https://wa.me/${ad.phone}?text=${encodeURIComponent('السلام عليكم، بخصوص إعلانك في سوق جدحفص: '+ad.title)}" target="_blank" class="btn-sm btn-wa">واتساب</a><button class="btn-sm btn-del" onclick="deleteAd(${ad.id})">حذف</button></div></div></div>`}
-function renderAll(){
-  const q=document.getElementById('searchInput').value.trim().toLowerCase();
-  const filteredFresh=appData.fresh.filter(i=>(currentFreshFilter==='all'||i.cat===currentFreshFilter)&&(i.name.toLowerCase().includes(q)||i.vendor.toLowerCase().includes(q)));
-  document.getElementById('freshList').innerHTML=filteredFresh.map(renderFreshCard).join('')||'<p style="text-align:center;color:#64748b;padding:20px">لا توجد نتائج مطابقة</p>';
-  document.getElementById('homeFreshList').innerHTML=appData.fresh.slice(0,3).map(renderFreshCard).join('');
-  const filteredShops=appData.shops.filter(s=>(currentShopFilter==='all'||s.cat===currentShopFilter)&&(s.name.toLowerCase().includes(q)||s.desc.toLowerCase().includes(q)));
-  document.getElementById('shopsList').innerHTML=filteredShops.map(renderShopCard).join('')||'<p style="text-align:center;color:#64748b;padding:20px">لا توجد محلات مطابقة</p>';
-  const filteredAds=appData.ads.filter(a=>a.title.toLowerCase().includes(q)||a.desc.toLowerCase().includes(q));
-  document.getElementById('adsList').innerHTML=filteredAds.map(renderAdCard).join('')||'<p style="text-align:center;color:#64748b;padding:20px">لا توجد إعلانات حالياً</p>';
-  document.getElementById('homeAdsList').innerHTML=appData.ads.slice(0,2).map(renderAdCard).join('');
-  document.getElementById('adminFreshList').innerHTML=appData.fresh.map((item,idx)=>`<div style="display:flex;gap:6px;align-items:center;margin-bottom:8px"><span style="font-size:12px;flex:1;font-weight:700">${escapeHtml(item.name)}</span><input type="text" value="${escapeHtml(item.price)}" onchange="updatePrice(${idx},this.value)" style="width:110px;padding:5px;border:1px solid #cbd5e1;border-radius:6px;font-size:12px" /><button class="btn-sm ${item.available?'btn-wa':'btn-del'}" onclick="toggleAvail(${idx})">${item.available?'متوفر':'نفذ'}</button></div>`).join('');
-}
-function saveNewAd(){
-  const title=document.getElementById('adTitle').value.trim(),cat=document.getElementById('adCat').value,price=document.getElementById('adPrice').value.trim();
-  let phone=document.getElementById('adPhone').value.trim().replace(/\D/g,''),desc=document.getElementById('adDesc').value.trim();
-  if(!title||!phone)return alert('يرجى كتابة عنوان الإعلان ورقم التواصل');if(phone.length===8)phone='973'+phone;
-  appData.ads.unshift({id:Date.now(),title,cat,price,phone,desc});saveData();closeModal('addAdModal');
-  document.getElementById('adTitle').value='';document.getElementById('adPrice').value='';document.getElementById('adPhone').value='';document.getElementById('adDesc').value='';
-  switchTab('ads');
-}
-function deleteAd(id){if(confirm('هل تريد حذف هذا الإعلان؟')){appData.ads=appData.ads.filter(a=>a.id!==id);saveData()}}
-function updatePrice(idx,val){appData.fresh[idx].price=val;saveData()}
-function toggleAvail(idx){appData.fresh[idx].available=!appData.fresh[idx].available;saveData()}
-function addNewShop(){
-  const name=document.getElementById('newShopName').value.trim(),cat=document.getElementById('newShopCat').value,desc=document.getElementById('newShopDesc').value.trim();
-  let phone=document.getElementById('newShopPhone').value.trim().replace(/\D/g,'');
-  if(!name||!phone)return alert('أدخل اسم المحل ورقم الهاتف');if(phone.length===8)phone='973'+phone;
-  appData.shops.unshift({id:Date.now(),name,cat,desc,phone});saveData();
-  document.getElementById('newShopName').value='';document.getElementById('newShopDesc').value='';document.getElementById('newShopPhone').value='';
-  alert('تمت إضافة المحل بنجاح!');
-}
-function resetData(){if(confirm('استعادة الأسعار والبيانات الافتراضية؟')){localStorage.removeItem('suq_jidhafs_v2');appData=JSON.parse(JSON.stringify(defaultData));saveData()}}
-function openModal(id){document.getElementById(id).classList.add('open')}
-function closeModal(id){document.getElementById(id).classList.remove('open')}
-renderAll();
+  (function generatePWA() {
+    const canvas = document.createElement('canvas');
+    canvas.width = 512; canvas.height = 512;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#064e3b';
+    ctx.fillRect(0, 0, 512, 512);
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 24;
+    ctx.strokeRect(24, 24, 464, 464);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 110px Tajawal, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('سوق', 256, 230);
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold 95px Tajawal, sans-serif';
+    ctx.fillText('جدحفص', 256, 350);
+    const iconUrl = canvas.toDataURL('image/png');
+    document.getElementById('apple-icon').href = iconUrl;
+
+    const manifest = {
+      name: 'سوق جدحفص',
+      short_name: 'سوق جدحفص',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#064e3b',
+      theme_color: '#064e3b',
+      icons: [{ src: iconUrl, sizes: '512x512', type: 'image/png' }]
+    };
+    const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+    document.getElementById('manifest-link').href = URL.createObjectURL(blob);
+  })();
+
+  const defaultData = {
+    fresh: [
+      { id: 1, name: 'صافي بحريني طازج (وسط)', cat: 'سمك', price: '2.500 د.ب / كيلو', vendor: 'فرشة أسماك جدحفص', phone: '97339001122', available: true },
+      { id: 2, name: 'روبيان بحريني جامبو', cat: 'سمك', price: '3.800 د.ب / كيلو', vendor: 'أسماك الهيبة', phone: '97339003344', available: true },
+      { id: 3, name: 'كنعد بحريني شرائح', cat: 'سمك', price: '4.200 د.ب / كيلو', vendor: 'سوق السمك المركزي', phone: '97339005566', available: true },
+      { id: 4, name: 'رطب برحي بحريني فاخر', cat: 'خضار', price: '1.500 د.ب / سلة', vendor: 'بسطات السوق الشعبي', phone: '97339007788', available: true },
+      { id: 5, name: 'لوز بحريني وترنج طازج', cat: 'خضار', price: '1.000 د.ب / كيس', vendor: 'خضروات جدحفص', phone: '97339009900', available: true },
+      { id: 6, name: 'لحم عربي طازج بالعظم', cat: 'لحوم', price: '4.500 د.ب / كيلو', vendor: 'ملحمة السوق', phone: '97339112233', available: true }
+    ],
+    shops: [
+      { id: 101, name: 'مخبز جدحفص الشعبي', cat: 'مطاعم', desc: 'خبز تنور وخبز رقاق طازج - قرب السوق القديم', phone: '97317551111' },
+      { id: 102, name: 'ورشة النور لصيانة التكييف والكهرباء', cat: 'حرفيين', desc: 'صيانة مكيفات سبليت وويندو وتمديدات منزلية', phone: '97339224466' },
+      { id: 103, name: 'سباك ومقاول صحي - أبو علي', cat: 'حرفيين', desc: 'تسليك مجاري، تركيب مضخات وسخانات في جدحفص', phone: '97339335577' },
+      { id: 104, name: 'برادة ومواد غذائية الأمل', cat: 'خدمات', desc: 'توصيل مجاني للطلبات داخل جدحفص والديه', phone: '97317558899' }
+    ],
+    ads: [
+      { id: 201, title: 'شقة نظيفة للإيجار في جدحفص', cat: 'عقارات وإيجار', price: '160 د.ب شهرياً', desc: 'غرفتين وصالة وحمامين ومطبخ، الطابق الأول، شاملة الكهرباء.', phone: '97339446688' },
+      { id: 202, title: 'توصيل مشاوير وطلبات داخل البحرين', cat: 'خدمات وتوصيل', price: 'حسب المسافة', desc: 'سيارة حديثة ومكيفة متوفرة على مدار الساعة لأهالي المنطقة.', phone: '97339557799' }
+    ]
+  };
+
+  let appData = JSON.parse(localStorage.getItem('suq_jidhafs_v4')) || JSON.parse(JSON.stringify(defaultData));
+  let currentFreshFilter = 'all';
+  let currentShopFilter = 'all';
+
+  function saveData() {
+    localStorage.setItem('suq_jidhafs_v4', JSON.stringify(appData));
+    renderAll();
+  }
+
+  function switchTab(tab, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('sec-' + tab).classList.add('active');
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    if (el) el.classList.add('active');
+    else {
+      const idx = ['home', 'fresh', 'shops', 'ads'].indexOf(tab);
+      if (idx >= 0) document.querySelectorAll('.nav-item')[idx].classList.add('active');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function setFreshFilter(cat, btn) {
+    currentFreshFilter = cat;
+    document.querySelectorAll('#freshFilters .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderAll();
+  }
+
+  function setShopFilter(cat, btn) {
+    currentShopFilter = cat;
+    document.querySelectorAll('#shopFilters .pill').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    renderAll();
+  }
+
+  function renderFreshCard(item) {
+    return `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${item.name}</div>
+          <span class="badge ${item.available ? 'badge-green' : 'badge-red'}">${item.available ? 'متوفر اليوم' : 'نفذت الكمية'}</span>
+        </div>
+        <div class="card-sub">📍 ${item.vendor}</div>
+        <div class="card-footer">
+          <div class="price">${item.price}</div>
+          <div class="actions">
+            <a href="https://wa.me/${item.phone}?text=${encodeURIComponent('السلام عليكم، استفسار من تطبيق سوق جدحفص بخصوص: ' + item.name)}" target="_blank" class="btn-sm btn-wa">واتساب</a>
+            <a href="tel:+${item.phone}" class="btn-sm btn-call">اتصال</a>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderShopCard(shop) {
+    return `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${shop.name}</div>
+          <span class="badge badge-gold">${shop.cat}</span>
+        </div>
+        <div class="card-sub">${shop.desc}</div>
+        <div class="card-footer">
+          <div style="font-size:12px; color:#64748b;">جدحفص</div>
+          <div class="actions">
+            <a href="https://wa.me/${shop.phone}" target="_blank" class="btn-sm btn-wa">واتساب</a>
+            <a href="tel:+${shop.phone}" class="btn-sm btn-call">اتصال</a>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderAdCard(ad) {
+    return `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${ad.title}</div>
+          <span class="badge badge-gold">${ad.cat}</span>
+        </div>
+        <div class="card-sub">${ad.desc}</div>
+        <div class="card-footer">
+          <div class="price">${ad.price || 'تواصل للسعر'}</div>
+          <div class="actions">
+            <a href="https://wa.me/${ad.phone}?text=${encodeURIComponent('السلام عليكم، بخصوص إعلانك في سوق جدحفص: ' + ad.title)}" target="_blank" class="btn-sm btn-wa">واتساب</a>
+            <button class="btn-sm btn-edit" onclick="editAd(${ad.id})">تعديل</button>
+            <button class="btn-sm btn-del" onclick="deleteAd(${ad.id})">حذف</button>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  function renderAll() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+    const filteredFresh = appData.fresh.filter(i =>
+      (currentFreshFilter === 'all' || i.cat === currentFreshFilter) &&
+      (i.name.toLowerCase().includes(q) || i.vendor.toLowerCase().includes(q))
+    );
+    document.getElementById('freshList').innerHTML = filteredFresh.map(renderFreshCard).join('') || '<p style="text-align:center;color:#64748b;padding:20px;">لا توجد نتائج مطابقة</p>';
+    document.getElementById('homeFreshList').innerHTML = appData.fresh.slice(0, 3).map(renderFreshCard).join('') || '<p style="text-align:center;color:#64748b;padding:12px;">لا توجد أصناف حالياً</p>';
+
+    const filteredShops = appData.shops.filter(s =>
+      (currentShopFilter === 'all' || s.cat === currentShopFilter) &&
+      (s.name.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q))
+    );
+    document.getElementById('shopsList').innerHTML = filteredShops.map(renderShopCard).join('') || '<p style="text-align:center;color:#64748b;padding:20px;">لا توجد محلات مطابقة</p>';
+
+    const filteredAds = appData.ads.filter(a =>
+      a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)
+    );
+    document.getElementById('adsList').innerHTML = filteredAds.map(renderAdCard).join('') || '<p style="text-align:center;color:#64748b;padding:20px;">لا توجد إعلانات حالياً</p>';
+    document.getElementById('homeAdsList').innerHTML = appData.ads.slice(0, 2).map(renderAdCard).join('') || '<p style="text-align:center;color:#64748b;padding:12px;">لا توجد إعلانات حالياً</p>';
+
+    document.getElementById('adminFreshList').innerHTML = appData.fresh.map((item, idx) => `
+      <div class="admin-item">
+        <div class="admin-item-top">
+          <span class="admin-item-title">${item.name}</span>
+          <span class="badge ${item.available ? 'badge-green' : 'badge-red'}">${item.available ? 'متوفر' : 'نفذ'}</span>
+        </div>
+        <div class="admin-item-sub">${item.price} — ${item.vendor}</div>
+        <div class="actions">
+          <button class="btn-sm btn-edit" onclick="openEditFresh(${idx})">تعديل</button>
+          <button class="btn-sm ${item.available ? 'btn-call' : 'btn-wa'}" onclick="toggleAvail(${idx})">${item.available ? 'تعليم كنفذ' : 'تعليم كمتوفر'}</button>
+          <button class="btn-sm btn-del" onclick="deleteFresh(${idx})">حذف</button>
+        </div>
+      </div>
+    `).join('') || '<p style="font-size:12px;color:#64748b;">لا توجد أصناف</p>';
+
+    document.getElementById('adminShopsList').innerHTML = appData.shops.map((shop, idx) => `
+      <div class="admin-item">
+        <div class="admin-item-top">
+          <span class="admin-item-title">${shop.name}</span>
+          <span class="badge badge-gold">${shop.cat}</span>
+        </div>
+        <div class="admin-item-sub">${shop.desc}</div>
+        <div class="actions">
+          <button class="btn-sm btn-edit" onclick="openEditShop(${idx})">تعديل</button>
+          <button class="btn-sm btn-del" onclick="deleteShop(${idx})">حذف</button>
+        </div>
+      </div>
+    `).join('') || '<p style="font-size:12px;color:#64748b;">لا توجد محلات</p>';
+  }
+
+  function openAddAdModal() {
+    document.getElementById('editAdId').value = '';
+    document.getElementById('adModalTitle').textContent = 'إضافة إعلان جديد في جدحفص';
+    document.getElementById('adTitle').value = '';
+    document.getElementById('adCat').value = 'عقارات وإيجار';
+    document.getElementById('adPrice').value = '';
+    document.getElementById('adPhone').value = '';
+    document.getElementById('adDesc').value = '';
+    openModal('addAdModal');
+  }
+
+  function editAd(id) {
+    const ad = appData.ads.find(a => a.id === id);
+    if (!ad) return;
+    document.getElementById('editAdId').value = ad.id;
+    document.getElementById('adModalTitle').textContent = 'تعديل الإعلان';
+    document.getElementById('adTitle').value = ad.title;
+    document.getElementById('adCat').value = ad.cat;
+    document.getElementById('adPrice').value = ad.price || '';
+    document.getElementById('adPhone').value = ad.phone;
+    document.getElementById('adDesc').value = ad.desc;
+    openModal('addAdModal');
+  }
+
+  function saveNewAd() {
+    const editId = document.getElementById('editAdId').value;
+    const title = document.getElementById('adTitle').value.trim();
+    const cat = document.getElementById('adCat').value;
+    const price = document.getElementById('adPrice').value.trim();
+    let phone = document.getElementById('adPhone').value.trim().replace(/\D/g, '');
+    const desc = document.getElementById('adDesc').value.trim();
+    if (!title || !phone) return alert('يرجى كتابة عنوان الإعلان ورقم التواصل');
+    if (phone.length === 8) phone = '973' + phone;
+
+    if (editId) {
+      const idx = appData.ads.findIndex(a => String(a.id) === String(editId));
+      if (idx >= 0) appData.ads[idx] = { ...appData.ads[idx], title, cat, price, phone, desc };
+    } else {
+      appData.ads.unshift({ id: Date.now(), title, cat, price, phone, desc });
+    }
+    saveData();
+    closeModal('addAdModal');
+    switchTab('ads');
+  }
+
+  function deleteAd(id) {
+    if (confirm('هل تريد حذف هذا الإعلان؟')) {
+      appData.ads = appData.ads.filter(a => a.id !== id);
+      saveData();
+    }
+  }
+
+  function openEditFresh(idx) {
+    const item = appData.fresh[idx];
+    if (!item) return;
+    document.getElementById('editFreshIdx').value = idx;
+    document.getElementById('editFreshName').value = item.name;
+    document.getElementById('editFreshCat').value = item.cat;
+    document.getElementById('editFreshPrice').value = item.price;
+    document.getElementById('editFreshVendor').value = item.vendor;
+    document.getElementById('editFreshPhone').value = item.phone;
+    openModal('editFreshModal');
+  }
+
+  function saveEditedFresh() {
+    const idx = Number(document.getElementById('editFreshIdx').value);
+    const name = document.getElementById('editFreshName').value.trim();
+    const cat = document.getElementById('editFreshCat').value;
+    const price = document.getElementById('editFreshPrice').value.trim();
+    const vendor = document.getElementById('editFreshVendor').value.trim();
+    let phone = document.getElementById('editFreshPhone').value.trim().replace(/\D/g, '');
+    if (!name) return alert('أدخل اسم الصنف');
+    if (phone.length === 8) phone = '973' + phone;
+    appData.fresh[idx] = { ...appData.fresh[idx], name, cat, price, vendor, phone: phone || appData.fresh[idx].phone };
+    saveData();
+    closeModal('editFreshModal');
+  }
+
+  function toggleAvail(idx) {
+    appData.fresh[idx].available = !appData.fresh[idx].available;
+    saveData();
+  }
+
+  function deleteFresh(idx) {
+    if (confirm('هل تريد حذف هذا الصنف من السوق الطازج؟')) {
+      appData.fresh.splice(idx, 1);
+      saveData();
+    }
+  }
+
+  function addNewFreshItem() {
+    const name = document.getElementById('newFreshName').value.trim();
+    const cat = document.getElementById('newFreshCat').value;
+    const price = document.getElementById('newFreshPrice').value.trim() || 'حسب السوق';
+    const vendor = document.getElementById('newFreshVendor').value.trim() || 'سوق جدحفص';
+    let phone = document.getElementById('newFreshPhone').value.trim().replace(/\D/g, '') || '97339000000';
+    if (!name) return alert('أدخل اسم الصنف');
+    if (phone.length === 8) phone = '973' + phone;
+    appData.fresh.unshift({ id: Date.now(), name, cat, price, vendor, phone, available: true });
+    saveData();
+    document.getElementById('newFreshName').value = '';
+    document.getElementById('newFreshPrice').value = '';
+    document.getElementById('newFreshVendor').value = '';
+    document.getElementById('newFreshPhone').value = '';
+    alert('تمت إضافة الصنف بنجاح!');
+  }
+
+  function addNewShop() {
+    const name = document.getElementById('newShopName').value.trim();
+    const cat = document.getElementById('newShopCat').value;
+    const desc = document.getElementById('newShopDesc').value.trim();
+    let phone = document.getElementById('newShopPhone').value.trim().replace(/\D/g, '');
+    if (!name || !phone) return alert('أدخل اسم المحل ورقم الهاتف');
+    if (phone.length === 8) phone = '973' + phone;
+    appData.shops.unshift({ id: Date.now(), name, cat, desc, phone });
+    saveData();
+    document.getElementById('newShopName').value = '';
+    document.getElementById('newShopDesc').value = '';
+    document.getElementById('newShopPhone').value = '';
+    alert('تمت إضافة المحل بنجاح!');
+  }
+
+  function openEditShop(idx) {
+    const shop = appData.shops[idx];
+    if (!shop) return;
+    document.getElementById('editShopIdx').value = idx;
+    document.getElementById('editShopName').value = shop.name;
+    document.getElementById('editShopCat').value = shop.cat;
+    document.getElementById('editShopDesc').value = shop.desc;
+    document.getElementById('editShopPhone').value = shop.phone;
+    openModal('editShopModal');
+  }
+
+  function saveEditedShop() {
+    const idx = Number(document.getElementById('editShopIdx').value);
+    const name = document.getElementById('editShopName').value.trim();
+    const cat = document.getElementById('editShopCat').value;
+    const desc = document.getElementById('editShopDesc').value.trim();
+    let phone = document.getElementById('editShopPhone').value.trim().replace(/\D/g, '');
+    if (!name) return alert('أدخل اسم المحل');
+    if (phone.length === 8) phone = '973' + phone;
+    appData.shops[idx] = { ...appData.shops[idx], name, cat, desc, phone: phone || appData.shops[idx].phone };
+    saveData();
+    closeModal('editShopModal');
+  }
+
+  function deleteShop(idx) {
+    if (confirm('هل تريد حذف هذا المحل من الدليل؟')) {
+      appData.shops.splice(idx, 1);
+      saveData();
+    }
+  }
+
+  function resetData() {
+    if (confirm('استعادة الأسعار والبيانات الافتراضية؟')) {
+      localStorage.removeItem('suq_jidhafs_v4');
+      appData = JSON.parse(JSON.stringify(defaultData));
+      saveData();
+    }
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  renderAll();
 </script>
 </body>
 </html>
