@@ -451,3 +451,62 @@
     if (editId) {
       const idx = items.findIndex(i => String(i.id) === String(editId));
       if (idx >= 0) items[idx] = { ...items[idx], cat, name, price, sub, phone };
+    } else {
+      items.unshift({ id: Date.now(), cat, name, price, sub, phone, available: true });
+    }
+    saveToStorage();
+    closeModal('itemModal');
+    openCategory(cat);
+  }
+
+  function toggleItemAvail(id) {
+    const idx = items.findIndex(i => i.id === id);
+    if (idx >= 0) {
+      items[idx].available = !items[idx].available;
+      saveToStorage();
+    }
+  }
+
+  function deleteItem(id) {
+    if (confirm('هل تريد حذف هذا العنصر؟')) {
+      items = items.filter(i => i.id !== id);
+      saveToStorage();
+    }
+  }
+
+  function renderAdminList() {
+    document.getElementById('adminAllList').innerHTML = items.map(item => {
+      const catObj = CATEGORIES.find(c => c.key === item.cat) || { name: '' };
+      return `
+        <div class="admin-item">
+          <div class="admin-item-top">
+            <span class="admin-item-title">${item.name}</span>
+            <span class="badge badge-gold">${catObj.name}</span>
+          </div>
+          <div class="admin-item-sub">${item.price || ''} — ${item.sub || ''}</div>
+          <div class="actions">
+            <button class="btn-sm btn-edit" onclick="closeModal('adminModal'); editItem(${item.id});">تعديل</button>
+            <button class="btn-sm ${item.available ? 'btn-call' : 'btn-wa'}" onclick="toggleItemAvail(${item.id})">${item.available ? 'غير متوفر' : 'متوفر'}</button>
+            <button class="btn-sm btn-del" onclick="deleteItem(${item.id})">حذف</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function resetData() {
+    if (confirm('استعادة البيانات الافتراضية؟')) {
+      localStorage.removeItem('suq_jidhafs_tiles_v1');
+      items = JSON.parse(JSON.stringify(defaultItems));
+      saveToStorage();
+    }
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  renderGrid();
+  renderAdminList();
+</script>
+</body>
+</html>
