@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>سوق جدحفص</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="سوق جدحفص" />
+  <meta name="theme-color" content="#064e3b" />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #064e3b;
+      --primary-light: #047857;
+      --gold: #d97706;
+      --gold-light: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --safe-top: env(safe-area-inset-top, 12px);
+      --safe-bottom: env(safe-area-inset-bottom, 12px);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Tajawal', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background: var(--bg); color: var(--text); padding-bottom: calc(36px + var(--safe-bottom)); }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), #022c22);
+      color: #fff;
+      padding: calc(14px + var(--safe-top)) 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom-left-radius: 22px;
+      border-bottom-right-radius: 22px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    }
+    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 42px; height: 42px; background: var(--gold); color: #fff;
+      border-radius: 13px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 21px; box-shadow: 0 2px 6px rgba(0,0,0,0.22);
+    }
+    .brand h1 { font-size: 20px; font-weight: 800; line-height: 1.2; }
+    .brand span { font-size: 12px; color: #a7f3d0; display: block; }
+    .header-actions { display: flex; gap: 7px; }
+    .btn-icon {
+      background: rgba(255,255,255,0.16); border: none; color: #fff;
+      padding: 7px 11px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; gap: 4px;
+    }
+    .search-box {
+      width: 100%; background: #fff; border-radius: 13px; padding: 10px 14px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .search-box input {
+      border: none; outline: none; width: 100%; font-size: 14px; color: var(--text);
+    }
+
+    .container { padding: 16px; max-width: 600px; margin: 0 auto; }
+
+    .grid-title {
+      font-size: 16px; font-weight: 800; color: var(--primary);
+      margin: 4px 0 12px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .service-tile {
+      background: var(--card);
+      border-radius: 18px;
+      padding: 18px 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .service-tile:active { transform: scale(0.97); }
+    .tile-icon {
+      width: 56px; height: 56px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; margin-bottom: 10px;
+    }
+    .tile-name { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+    .tile-count { font-size: 12px; font-weight: 600; color: var(--muted); }
+
+    .bg-fish { background: #e0f2fe; }
+    .bg-gold { background: #fef3c7; }
+    .bg-dates { background: #dcfce7; }
+    .bg-meat { background: #fee2e2; }
+    .bg-food { background: #ffedd5; }
+    .bg-craft { background: #e0e7ff; }
+    .bg-services { background: #f3e8ff; }
+    .bg-ads { background: #ccfbf1; }
+
+    .cat-view { display: none; animation: fadeIn 0.2s ease; }
+    .cat-view.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+    .cat-topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #fff; padding: 12px 14px; border-radius: 14px;
+      border: 1px solid var(--border); margin-bottom: 14px;
+    }
+    .btn-back {
+      background: var(--primary); color: #fff; border: none;
+      padding: 7px 13px; border-radius: 10px; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .cat-heading { font-size: 16px; font-weight: 800; color: var(--primary); }
+
+    /* بانر متحرك للأسماك والخضرة والتمور */
+    .motion-banner {
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      position: relative;
+      border: 1.5px solid #cbd5e1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+    }
+    .motion-banner.fish-theme {
+      background: linear-gradient(135deg, #ecfeff, #e0f2fe);
+      border-color: #38bdf8;
+    }
+    .motion-banner.produce-theme {
+      background: linear-gradient(135deg, #f0fdf4, #dcfce7);
+      border-color: #22c55e;
+    }
+    .motion-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .motion-title { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .motion-stage {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 86px;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .motion-stage.animating {
+      opacity: 0.4;
+      transform: translateX(-8px);
+    }
+    .motion-visual {
+      width: 64px; height: 64px; border-radius: 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 34px; flex-shrink: 0;
+      background: #ffffff;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
+      animation: gentleFloat 2.4s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.04); }
+    }
+    .motion-info { flex: 1; }
+    .motion-caption { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 3px; }
+    .motion-desc { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .motion-dots {
+      display: flex; justify-content: center; gap: 6px; margin-top: 10px;
+    }
+    .motion-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.2); border: none; cursor: pointer; padding: 0;
+    }
+    .motion-dot.active { width: 20px; border-radius: 99px; background: var(--primary); }
+
+    /* بطاقة سعر الذهب المباشر داخل قسم المجوهرات */
+    .gold-live-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1.5px solid #f59e0b;
+      border-radius: 16px;
+      padding: 14px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(217, 119, 6, 0.08);
+    }
+    .gold-live-head {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .gold-live-title { font-size: 15px; font-weight: 800; color: #92400e; }
+    .gold-live-status { font-size: 11px; font-weight: 700; color: #78350f; margin-bottom: 10px; }
+    .gold-karats {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .karat-card {
+      background: #ffffff; border: 1px solid #fde68a; border-radius: 12px;
+      padding: 10px 8px; text-align: center;
+    }
+    .karat-label { font-size: 12px; font-weight: 700; color: #92400e; margin-bottom: 3px; }
+    .karat-price { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .karat-unit { font-size: 10px; color: var(--muted); }
+
+    .card {
+      background: var(--card); border-radius: 15px; padding: 14px; margin-bottom: 10px;
+      border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 6px; }
+    .card-title { font-size: 15px; font-weight: 800; color: var(--text); }
+    .badge {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; white-space: nowrap;
+    }
+    .badge-green { background: #dcfce7; color: #166534; }
+    .badge-red { background: #fee2e2; color: #991b1b; }
+    .badge-gold { background: var(--gold-light); color: #92400e; }
+    .card-sub { font-size: 13px; color: var(--muted); margin-bottom: 10px; line-height: 1.45; }
+    .card-footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      padding-top: 10px; border-top: 1px dashed var(--border);
+    }
+    .price { font-size: 15px; font-weight: 800; color: var(--primary); }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 6px 11px; border-radius: 8px; font-size: 12px; font-weight: 700;
+      text-decoration: none; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-wa { background: #22c55e; color: #fff; }
+    .btn-call { background: #e2e8f0; color: #1e293b; }
+    .btn-edit { background: #fef3c7; color: #92400e; }
+    .btn-del { background: #fee2e2; color: #dc2626; }
+
+    .admin-item {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; margin-bottom: 8px;
+    }
+    .admin-item-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 4px; }
+    .admin-item-title { font-size: 13px; font-weight: 800; color: var(--text); }
+    .admin-item-sub { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 200; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-box {
+      background: #fff; width: 100%; max-width: 440px; border-radius: 16px;
+      padding: 18px; max-height: 88vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-head h3 { font-size: 17px; color: var(--primary); }
+    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
+    .form-group { margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 4px; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 10px; font-size: 14px;
+    }
+    .btn-primary {
+      width: 100%; background: var(--primary); color: #fff; border: none;
+      padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 700; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="brand" onclick="goHome()" style="cursor:pointer;">
+      <div class="brand-logo">ج</div>
+      <div>
+        <h1>سوق جدحفص</h1>
+        <span>اختر القسم المطلوب مباشرة</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" onclick="openModal('iosModal')"> تثبيت</button>
+      <button class="btn-icon" onclick="openModal('adminModal')">⚙️ الإدارة</button>
+    </div>
+  </div>
+  <div class="search-box">
+    <span>🔍</span>
+    <input type="text" id="searchInput" placeholder="ابحث في كل الأقسام (سمك، مجوهرات، سباك، شقة...)" oninput="handleSearch()" />
+  </div>
+</header>
+
+<div class="container">
+  <div id="homeGridView">
+    <div class="grid-title">
+      <span>أقسام سوق جدحفص</span>
+      <button class="btn-sm btn-wa" onclick="openAddItemModal()">+ إضافة سريعة</button>
+    </div>
+    <div class="services-grid" id="categoriesGrid"></div>
+  </div>
+
+  <div id="categoryDetailView" class="cat-view">
+    <div class="cat-topbar">
+      <button class="btn-back" onclick="goHome()">→ كل الأقسام</button>
+      <div class="cat-heading" id="activeCatTitle">القسم</div>
+      <button class="btn-sm btn-wa" onclick="openAddItemModal(activeCategory)">+ إضافة</button>
+    </div>
+
+    <!-- بانر متحرك للأسماك والتمور والخضرة -->
+    <div id="motionBannerWidget" class="motion-banner" style="display:none;">
+      <div class="motion-head">
+        <div class="motion-title" id="motionBannerTitle">عرض السوق المتحرك</div>
+        <button class="btn-sm btn-edit" onclick="nextMotionSlide()">⏭️ التالي</button>
+      </div>
+      <div id="motionStage" class="motion-stage">
+        <div id="motionVisual" class="motion-visual">🐟</div>
+        <div class="motion-info">
+          <div id="motionCaption" class="motion-caption">صافي وروبيان بحريني طازج</div>
+          <div id="motionDesc" class="motion-desc">وصول يومي من بحر جدحفص</div>
+        </div>
+      </div>
+      <div id="motionDots" class="motion-dots"></div>
+    </div>
+
+    <!-- بطاقة سعر الذهب المباشر داخل قسم المجوهرات -->
+    <div id="goldLiveWidget" class="gold-live-box" style="display:none;">
+      <div class="gold-live-head">
+        <div class="gold-live-title">💛 سعر الذهب المباشر (البحرين)</div>
+        <div class="actions">
+          <button class="btn-sm btn-wa" onclick="fetchLiveGoldPrice(true)">🔄 تحديث لايف</button>
+          <button class="btn-sm btn-edit" onclick="openGoldEditModal()">✏️ تعديل السعر</button>
+        </div>
+      </div>
+      <div class="gold-live-status" id="goldStatusText">جاري التحقق من السعر...</div>
+      <div class="gold-karats">
+        <div class="karat-card">
+          <div class="karat-label">عيار 24</div>
+          <div class="karat-price" id="goldPrice24">--</div>
+          <div class="karat-unit">د.ب / غرام</div>
+        </div>
+        <div class="karat-card">
+          <div class="karat-label">عيار 21</div>
+          <div class="karat-price" id="goldPrice21">--</div>
+          <div class="karat-unit">د.ب / غرام</div>
+        </div>
+        <div class="karat-card">
+          <div class="karat-label">عيار 18</div>
+          <div class="karat-price" id="goldPrice18">--</div>
+          <div class="karat-unit">د.ب / غرام</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="categoryItemsList"></div>
+  </div>
+</div>
+
+<!-- نافذة تعديل سعر الذهب يدوياً -->
+<div id="goldModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>تعديل سعر غرام الذهب (د.ب)</h3>
+      <button class="close-btn" onclick="closeModal('goldModal')">&times;</button>
+    </div>
+    <div class="form-group">
+      <label>سعر غرام الذهب عيار 24 (د.ب)</label>
+      <input type="number" step="0.01" id="inputGold24" />
+    </div>
+    <div class="form-group">
+      <label>سعر غرام الذهب عيار 21 (د.ب) — يُحسب تلقائياً أو يُعدّل</label>
+      <input type="number" step="0.01" id="inputGold21" />
+    </div>
+    <div class="form-group">
+      <label>سعر غرام الذهب عيار 18 (د.ب) — يُحسب تلقائياً أو يُعدّل</label>
+      <input type="number" step="0.01" id="inputGold18" />
+    </div>
+    <button class="btn-primary" onclick="saveManualGold()">حفظ سعر الذهب</button>
+  </div>
+</div>
+
+<!-- نافذة إضافة / تعديل عنصر -->
+<div id="itemModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="itemModalTitle">إضافة جديد</h3>
+      <button class="close-btn" onclick="closeModal('itemModal')">&times;</button>
+    </div>
+    <input type="hidden" id="editItemId" />
+    <div class="form-group">
+      <label>القسم</label>
+      <select id="itemCat">
+        <option value="fish">🐟 الأسماك والروبيان</option>
+        <option value="jewelry">💍 المجوهرات والذهب</option>
+        <option value="dates">🌴 التمور والفواكه</option>
+        <option value="meat">🥩 اللحوم الطازجة</option>
+        <option value="food">🍽️ المطاعم والمخابز</option>
+        <option value="craft">🔧 الحرفيون والصيانة</option>
+        <option value="services">🏪 البرادات والخدمات</option>
+        <option value="ads">📢 إعلانات الأهالي والعقار</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>الاسم / العنوان</label>
+      <input type="text" id="itemName" placeholder="مثال: صافي بحريني / مجوهرات الأجيال / سباك" />
+    </div>
+    <div class="form-group">
+      <label>السعر أو العرض (اختياري)</label>
+      <input type="text" id="itemPrice" placeholder="مثال: 2.500 د.ب / كيلو أو تفصيل حسب الطلب" />
+    </div>
+    <div class="form-group">
+      <label>اسم البائع / الموقع / الوصف</label>
+      <input type="text" id="itemSub" placeholder="مثال: سوق جدحفص - قرب البوابة الرئيسية" />
+    </div>
+    <div class="form-group">
+      <label>رقم التواصل (واتساب / اتصال)</label>
+      <input type="tel" id="itemPhone" placeholder="17554494 أو 39000000" />
+    </div>
+    <button class="btn-primary" onclick="saveItem()">حفظ</button>
+  </div>
+</div>
+
+<!-- نافذة الإدارة -->
+<div id="adminModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>⚙️ إدارة جميع الأقسام</h3>
+      <button class="close-btn" onclick="closeModal('adminModal')">&times;</button>
+    </div>
+    <button class="btn-primary" style="margin-bottom:12px;" onclick="closeModal('adminModal'); openAddItemModal();">+ إضافة عنصر أو محل جديد</button>
+    <div id="adminAllList"></div>
+    <hr style="margin:14px 0; border:none; border-top:1px solid var(--border);" />
+    <button class="btn-sm btn-del" style="width:100%; justify-content:center; padding:10px;" onclick="resetData()">استعادة البيانات الافتراضية</button>
+  </div>
+</div>
+
+<!-- نافذة التثبيت على الآيفون -->
+<div id="iosModal" class="modal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3>تثبيت التطبيق على الآيفون </h3>
+      <button class="close-btn" onclick="closeModal('iosModal')">&times;</button>
+    </div>
+    <p style="font-size:14px; line-height:1.7; color:#334155;">
+      1️⃣ افتح الرابط في متصفح <strong>Safari</strong>.<br>
+      2️⃣ اضغط زر <strong>المشاركة (⬆️)</strong> في الأسفل.<br>
+      3️⃣ اختر <strong>«إضافة إلى الصفحة الرئيسية» (Add to Home Screen)</strong>.<br>
+      4️⃣ اضغط <strong>«إضافة» (Add)</strong>.
+    </p>
+  </div>
+</div>
+
+<script>
+  const CATEGORIES = [
+    { key: 'fish', name: 'الأسماك والروبيان', icon: '🐟', bg: 'bg-fish' },
+    { key: 'jewelry', name: 'المجوهرات والذهب', icon: '💍', bg: 'bg-gold' },
+    { key: 'dates', name: 'التمور والفواكه', icon: '🌴', bg: 'bg-dates' },
+    { key: 'meat', name: 'اللحوم الطازجة', icon: '🥩', bg: 'bg-meat' },
+    { key: 'food', name: 'المطاعم والمخابز', icon: '🍽️', bg: 'bg-food' },
+    { key: 'craft', name: 'الحرفيون والصيانة', icon: '🔧', bg: 'bg-craft' },
+    { key: 'services', name: 'البرادات والخدمات', icon: '🏪', bg: 'bg-services' },
+    { key: 'ads', name: 'إعلانات الأهالي', icon: '📢', bg: 'bg-ads' }
+  ];
+
+  const MOTION_SLIDES = {
+    fish: [
+      { icon: '🐟', title: 'صافي بحريني طازج من البحر', desc: 'فرش سوق جدحفص الصباحية — طازج يومياً' },
+      { icon: '🦐', title: 'روبيان بحريني جامبو', desc: 'أسماك أبو الهيبة وسوق جدحفص — جاهز للطلب' },
+      { icon: '🐠', title: 'كنعد وهامور وشعري', desc: 'تنظيف وتقطيع حسب الطلب في السوق' }
+    ],
+    dates: [
+      { icon: '🌴', title: 'رطب برحي بحريني فاخر', desc: 'من نخيل وعناية جدحفص — جودة ومذاق أصيل' },
+      { icon: '🍉', title: 'حبحب بحريني وفواكه الموسم', desc: 'بسطات الخضرة والفاكهة في سوق جدحفص' },
+      { icon: '🥬', title: 'خضار طازجة يومية', desc: 'اختيارات طازجة للمائدة والمطبخ اليومي' }
+    ]
+  };
+
+  const defaultItems = [
+    { id: 1, cat: 'fish', name: 'صافي بحريني طازج (وسط)', price: '2.500 د.ب / كيلو', sub: 'فرشة أسماك جدحفص', phone: '97339001122', available: true },
+    { id: 2, cat: 'fish', name: 'روبيان بحريني جامبو', price: '3.800 د.ب / كيلو', sub: 'أسماك أبو الهيبة - سوق جدحفص', phone: '97339252963', available: true },
+    { id: 3, cat: 'fish', name: 'كنعد بحريني شرائح', price: '4.200 د.ب / كيلو', sub: 'سوق السمك المركزي', phone: '97339005566', available: true },
+    { id: 4, cat: 'jewelry', name: 'مجوهرات الأجيال (@ALAJYAL.JEWELERY)', price: 'ذهب عيار 21 و 18 وتفصيل أطقم', sub: 'سوق جدحفص - تشكيلة واسعة ومصوغات بحرينية', phone: '97317554494', available: true },
+    { id: 5, cat: 'jewelry', name: 'صياغة وتلميع وإصلاح الذهب', price: 'حسب القطعة', sub: 'سوق الذهب - جدحفص', phone: '97317554494', available: true },
+    { id: 6, cat: 'dates', name: 'رطب برحي بحريني فاخر', price: '1.500 د.ب / سلة', sub: 'بسطات السوق الشعبي', phone: '97339007788', available: true },
+    { id: 7, cat: 'meat', name: 'لحم عربي طازج بالعظم', price: '4.500 د.ب / كيلو', sub: 'ملحمة السوق', phone: '97339112233', available: true },
+    { id: 8, cat: 'food', name: 'مخبز جدحفص الشعبي', price: 'خبز تنور ورقاق', sub: 'قرب السوق القديم', phone: '97317551111', available: true },
+    { id: 9, cat: 'craft', name: 'ورشة النور للتكييف والكهرباء', price: 'صيانة فورية', sub: 'صيانة مكيفات وتمديدات منزلية في جدحفص', phone: '97339224466', available: true },
+    { id: 10, cat: 'craft', name: 'سباك ومقاول صحي - أبو علي', price: 'خدمة منازل', sub: 'تسليك مجاري وتركيب مضخات وسخانات', phone: '97339335577', available: true },
+    { id: 11, cat: 'services', name: 'برادة ومواد غذائية الأمل', price: 'توصيل مجاني', sub: 'توصيل سريع داخل جدحفص والديه', phone: '97317558899', available: true },
+    { id: 12, cat: 'ads', name: 'شقة نظيفة للإيجار في جدحفص', price: '160 د.ب شهرياً', sub: 'غرفتين وصالة وحمامين ومطبخ شاملة الكهرباء', phone: '97339446688', available: true }
+  ];
+
+  const defaultGold = {
+    k24: 32.40,
+    k21: 28.35,
+    k18: 24.30,
+    sourceText: 'سعر مرجعي محلي (اضغط تحديث لايف لجلب الفوري)',
+    updatedAt: ''
+  };
+
+  let items = JSON.parse(localStorage.getItem('suq_jidhafs_tiles_v1')) || JSON.parse(JSON.stringify(defaultItems));
+  let goldData = JSON.parse(localStorage.getItem('suq_jidhafs_gold_v1')) || { ...defaultGold };
+  let activeCategory = null;
+  let motionIndex = 0;
+  let motionTimer = null;
+
+  function saveToStorage() {
+    localStorage.setItem('suq_jidhafs_tiles_v1', JSON.stringify(items));
+    renderGrid();
+    if (activeCategory) renderCategoryView(activeCategory);
+    renderAdminList();
+  }
+
+  function saveGoldStorage() {
+    localStorage.setItem('suq_jidhafs_gold_v1', JSON.stringify(goldData));
+    renderGoldWidget();
+  }
+
+  function stopMotionTimer() {
+    if (motionTimer) {
+      clearInterval(motionTimer);
+      motionTimer = null;
+    }
+  }
+
+  function renderMotionSlide(catKey, index) {
+    const slides = MOTION_SLIDES[catKey];
+    if (!slides || !slides.length) return;
+    const safeIdx = ((index % slides.length) + slides.length) % slides.length;
+    motionIndex = safeIdx;
+    const slide = slides[safeIdx];
+
+    const stage = document.getElementById('motionStage');
+    stage.classList.add('animating');
+    setTimeout(() => {
+      document.getElementById('motionVisual').textContent = slide.icon;
+      document.getElementById('motionCaption').textContent = slide.title;
+      document.getElementById('motionDesc').textContent = slide.desc;
+      document.getElementById('motionDots').innerHTML = slides.map((_, idx) =>
+        `<button class="motion-dot ${idx === safeIdx ? 'active' : ''}" onclick="jumpMotionSlide(${idx})"></button>`
+      ).join('');
+      stage.classList.remove('animating');
+    }, 140);
+  }
+
+  function jumpMotionSlide(idx) {
+    if (!activeCategory || !MOTION_SLIDES[activeCategory]) return;
+    renderMotionSlide(activeCategory, idx);
+  }
+
+  function nextMotionSlide() {
+    if (!activeCategory || !MOTION_SLIDES[activeCategory]) return;
+    renderMotionSlide(activeCategory, motionIndex + 1);
+  }
+
+  function startMotionBanner(catKey) {
+    stopMotionTimer();
+    const banner = document.getElementById('motionBannerWidget');
+    if (!MOTION_SLIDES[catKey]) {
+      banner.style.display = 'none';
+      return;
+    }
+    banner.style.display = 'block';
+    banner.className = `motion-banner ${catKey === 'fish' ? 'fish-theme' : 'produce-theme'}`;
+    document.getElementById('motionBannerTitle').textContent =
+      catKey === 'fish' ? '🌊 عرض سوق السمك المتحرك' : '🌿 عرض سوق التمور والخضرة المتحرك';
+
+    motionIndex = 0;
+    const first = MOTION_SLIDES[catKey][0];
+    document.getElementById('motionVisual').textContent = first.icon;
+    document.getElementById('motionCaption').textContent = first.title;
+    document.getElementById('motionDesc').textContent = first.desc;
+    document.getElementById('motionDots').innerHTML = MOTION_SLIDES[catKey].map((_, idx) =>
+      `<button class="motion-dot ${idx === 0 ? 'active' : ''}" onclick="jumpMotionSlide(${idx})"></button>`
+    ).join('');
+
+    motionTimer = setInterval(() => {
+      if (activeCategory === catKey) {
+        renderMotionSlide(catKey, motionIndex + 1);
+      }
+    }, 3200);
+  }
+
+  function renderGoldWidget() {
+    document.getElementById('goldPrice24').textContent = `${Number(goldData.k24).toFixed(2)} د.ب`;
+    document.getElementById('goldPrice21').textContent = `${Number(goldData.k21).toFixed(2)} د.ب`;
+    document.getElementById('goldPrice18').textContent = `${Number(goldData.k18).toFixed(2)} د.ب`;
+    const timePart = goldData.updatedAt ? ` • آخر تحديث: ${goldData.updatedAt}` : '';
+    document.getElementById('goldStatusText').textContent = `${goldData.sourceText}${timePart}`;
+  }
+
+  async function fetchLiveGoldPrice(showAlertOnFail = false) {
+    const statusEl = document.getElementById('goldStatusText');
+    if (statusEl) statusEl.textContent = '⏳ جاري جلب سعر الذهب المباشر بالدينار البحريني...';
+
+    try {
+      const [metalRes, fxRes] = await Promise.all([
+        fetch('https://api.gold-api.com/price/XAU'),
+        fetch('https://open.er-api.com/v6/latest/USD')
+      ]);
+
+      if (!metalRes.ok || !fxRes.ok) throw new Error('Network response not ok');
+
+      const metalJson = await metalRes.json();
+      const fxJson = await fxRes.json();
+
+      const ounceUsd = Number(metalJson.price);
+      const usdToBhd = Number(fxJson?.rates?.BHD) || 0.376;
+
+      if (!ounceUsd || ounceUsd <= 0) throw new Error('Invalid gold price');
+
+      const gram24Bhd = (ounceUsd * usdToBhd) / 31.1034768;
+      const gram21Bhd = gram24Bhd * (21 / 24);
+      const gram18Bhd = gram24Bhd * (18 / 24);
+
+      const nowTime = new Date().toLocaleTimeString('ar-BH', { hour: '2-digit', minute: '2-digit' });
+
+      goldData = {
+        k24: Number(gram24Bhd.toFixed(2)),
+        k21: Number(gram21Bhd.toFixed(2)),
+        k18: Number(gram18Bhd.toFixed(2)),
+        sourceText: 'مباشر (لايف) حسب السوق العالمي وصرف BHD',
+        updatedAt: nowTime
+      };
+      saveGoldStorage();
+    } catch (e) {
+      const fallbackTime = goldData.updatedAt || 'محفوظ';
+      goldData.sourceText = 'يُعرض آخر سعر متوفر (يمكنك التحديث اليدوي في أي وقت)';
+      if (!goldData.updatedAt) goldData.updatedAt = fallbackTime;
+      renderGoldWidget();
+      if (showAlertOnFail) {
+        alert('تعذر الاتصال الفوري بمصدر الأسعار الآن، تم الإبقاء على السعر المعروض ويمكنك تعديله أو المحاولة لاحقاً.');
+      }
+    }
+  }
+
+  function openGoldEditModal() {
+    document.getElementById('inputGold24').value = goldData.k24;
+    document.getElementById('inputGold21').value = goldData.k21;
+    document.getElementById('inputGold18').value = goldData.k18;
+    openModal('goldModal');
+  }
+
+  document.getElementById('inputGold24').addEventListener('input', (e) => {
+    const g24 = parseFloat(e.target.value);
+    if (!isNaN(g24) && g24 > 0) {
+      document.getElementById('inputGold21').value = (g24 * (21 / 24)).toFixed(2);
+      document.getElementById('inputGold18').value = (g24 * (18 / 24)).toFixed(2);
+    }
+  });
+
+  function saveManualGold() {
+    const g24 = parseFloat(document.getElementById('inputGold24').value);
+    const g21 = parseFloat(document.getElementById('inputGold21').value);
+    const g18 = parseFloat(document.getElementById('inputGold18').value);
+    if (isNaN(g24) || g24 <= 0) return alert('يرجى إدخال سعر صحيح لعيار 24');
+
+    const nowTime = new Date().toLocaleTimeString('ar-BH', { hour: '2-digit', minute: '2-digit' });
+    goldData = {
+      k24: Number(g24.toFixed(2)),
+      k21: !isNaN(g21) && g21 > 0 ? Number(g21.toFixed(2)) : Number((g24 * (21 / 24)).toFixed(2)),
+      k18: !isNaN(g18) && g18 > 0 ? Number(g18.toFixed(2)) : Number((g24 * (18 / 24)).toFixed(2)),
+      sourceText: 'محدّث يدوياً',
+      updatedAt: nowTime
+    };
+    saveGoldStorage();
+    closeModal('goldModal');
+  }
+
+  function renderGrid() {
+    const grid = document.getElementById('categoriesGrid');
+    grid.innerHTML = CATEGORIES.map(cat => {
+      const count = items.filter(i => i.cat === cat.key).length;
+      return `
+        <div class="service-tile" onclick="openCategory('${cat.key}')">
+          <div class="tile-icon ${cat.bg}">${cat.icon}</div>
+          <div class="tile-name">${cat.name}</div>
+          <div class="tile-count">${count} عنصر</div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function openCategory(catKey) {
+    activeCategory = catKey;
+    document.getElementById('searchInput').value = '';
+    document.getElementById('homeGridView').style.display = 'none';
+    document.getElementById('categoryDetailView').classList.add('active');
+    renderCategoryView(catKey);
+    if (catKey === 'jewelry') {
+      fetchLiveGoldPrice(false);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function goHome() {
+    stopMotionTimer();
+    activeCategory = null;
+    document.getElementById('searchInput').value = '';
+    document.getElementById('categoryDetailView').classList.remove('active');
+    document.getElementById('homeGridView').style.display = 'block';
+    renderGrid();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderItemCard(item) {
+    const catObj = CATEGORIES.find(c => c.key === item.cat) || { name: '' };
+    return `
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">${item.name}</div>
+          <span class="badge ${item.available ? 'badge-green' : 'badge-red'}">${item.available ? 'متوفر' : 'غير متوفر'}</span>
+        </div>
+        <div class="card-sub">📍 ${item.sub || catObj.name}</div>
+        <div class="card-footer">
+          <div class="price">${item.price || 'تواصل للاستفسار'}</div>
+          <div class="actions">
+            <a href="https://wa.me/${item.phone}?text=${encodeURIComponent('السلام عليكم، بخصوص: ' + item.name + ' في تطبيق سوق جدحفص')}" target="_blank" class="btn-sm btn-wa">واتساب</a>
+            <a href="tel:+${item.phone}" class="btn-sm btn-call">اتصال</a>
+            <button class="btn-sm btn-edit" onclick="editItem(${item.id})">تعديل</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderCategoryView(catKey) {
+    const catObj = CATEGORIES.find(c => c.key === catKey);
+    document.getElementById('activeCatTitle').textContent = catObj ? `${catObj.icon} ${catObj.name}` : 'القسم';
+
+    startMotionBanner(catKey);
+
+    const goldBox = document.getElementById('goldLiveWidget');
+    if (catKey === 'jewelry') {
+      goldBox.style.display = 'block';
+      renderGoldWidget();
+    } else {
+      goldBox.style.display = 'none';
+    }
+
+    const list = items.filter(i => i.cat === catKey);
+    document.getElementById('categoryItemsList').innerHTML = list.map(renderItemCard).join('') ||
+      '<p style="text-align:center;color:#64748b;padding:24px;">لا توجد عناصر في هذا القسم حالياً، اضغط + إضافة</p>';
+  }
+
+  function handleSearch() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    if (!q) {
+      if (activeCategory) openCategory(activeCategory);
+      else goHome();
+      return;
+    }
+    stopMotionTimer();
+    document.getElementById('homeGridView').style.display = 'none';
+    document.getElementById('categoryDetailView').classList.add('active');
+    document.getElementById('motionBannerWidget').style.display = 'none';
+    document.getElementById('goldLiveWidget').style.display = 'none';
+    document.getElementById('activeCatTitle').textContent = '🔍 نتائج البحث';
+    const matched = items.filter(i =>
+      i.name.toLowerCase().includes(q) ||
+      (i.sub && i.sub.toLowerCase().includes(q)) ||
+      (i.price && i.price.toLowerCase().includes(q))
+    );
+    document.getElementById('categoryItemsList').innerHTML = matched.map(renderItemCard).join('') ||
+      '<p style="text-align:center;color:#64748b;padding:24px;">لا توجد نتائج مطابقة للبحث</p>';
+  }
+
+  function openAddItemModal(defaultCat) {
+    document.getElementById('editItemId').value = '';
+    document.getElementById('itemModalTitle').textContent = 'إضافة عنصر أو محل جديد';
+    document.getElementById('itemCat').value = defaultCat || activeCategory || 'fish';
+    document.getElementById('itemName').value = '';
+    document.getElementById('itemPrice').value = '';
+    document.getElementById('itemSub').value = '';
+    document.getElementById('itemPhone').value = '';
+    openModal('itemModal');
+  }
+
+  function editItem(id) {
+    const item = items.find(i => i.id === id);
+    if (!item) return;
+    document.getElementById('editItemId').value = item.id;
+    document.getElementById('itemModalTitle').textContent = 'تعديل البيانات';
+    document.getElementById('itemCat').value = item.cat;
+    document.getElementById('itemName').value = item.name;
+    document.getElementById('itemPrice').value = item.price || '';
+    document.getElementById('itemSub').value = item.sub || '';
+    document.getElementById('itemPhone').value = item.phone || '';
+    openModal('itemModal');
+  }
+
+  function saveItem() {
+    const editId = document.getElementById('editItemId').value;
+    const cat = document.getElementById('itemCat').value;
+    const name = document.getElementById('itemName').value.trim();
+    const price = document.getElementById('itemPrice').value.trim();
+    const sub = document.getElementById('itemSub').value.trim();
+    let phone = document.getElementById('itemPhone').value.trim().replace(/\D/g, '');
+    if (!name) return alert('يرجى كتابة الاسم أو العنوان');
+    if (phone.length === 8) phone = '973' + phone;
+    if (!phone) phone = '97317554494';
+
+    if (editId) {
+      const idx = items.findIndex(i => String(i.id) === String(editId));
+      if (idx >= 0) items[idx] = { ...items[idx], cat, name, price, sub, phone };
+    } else {
+      items.unshift({ id: Date.now(), cat, name, price, sub, phone, available: true });
+    }
+    saveToStorage();
+    closeModal('itemModal');
+    openCategory(cat);
+  }
+
+  function toggleItemAvail(id) {
+    const idx = items.findIndex(i => i.id === id);
+    if (idx >= 0) {
+      items[idx].available = !items[idx].available;
+      saveToStorage();
+    }
+  }
+
+  function deleteItem(id) {
+    if (confirm('هل تريد حذف هذا العنصر؟')) {
+      items = items.filter(i => i.id !== id);
+      saveToStorage();
+    }
+  }
+
+  function renderAdminList() {
+    document.getElementById('adminAllList').innerHTML = items.map(item => {
+      const catObj = CATEGORIES.find(c => c.key === item.cat) || { name: '' };
+      return `
+        <div class="admin-item">
+          <div class="admin-item-top">
+            <span class="admin-item-title">${item.name}</span>
+            <span class="badge badge-gold">${catObj.name}</span>
+          </div>
+          <div class="admin-item-sub">${item.price || ''} — ${item.sub || ''}</div>
+          <div class="actions">
+            <button class="btn-sm btn-edit" onclick="closeModal('adminModal'); editItem(${item.id});">تعديل</button>
+            <button class="btn-sm ${item.available ? 'btn-call' : 'btn-wa'}" onclick="toggleItemAvail(${item.id})">${item.available ? 'غير متوفر' : 'متوفر'}</button>
+            <button class="btn-sm btn-del" onclick="deleteItem(${item.id})">حذف</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function resetData() {
+    if (confirm('استعادة البيانات الافتراضية؟')) {
+      localStorage.removeItem('suq_jidhafs_tiles_v1');
+      localStorage.removeItem('suq_jidhafs_gold_v1');
+      items = JSON.parse(JSON.stringify(defaultItems));
+      goldData = { ...defaultGold };
+      saveToStorage();
+      saveGoldStorage();
+    }
+  }
+
+  function openModal(id) { document.getElementById(id).classList.add('open'); }
+  function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+  renderGrid();
+  renderAdminList();
+</script>
+</body>
+</html>
