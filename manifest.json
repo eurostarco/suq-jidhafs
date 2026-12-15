@@ -1,0 +1,13 @@
+{
+  "name": "سوق جدحفص",
+  "short_name": "سوق جدحفص",
+  "description": "دليل سوق جدحفص المحلي والإعلانات وسعر الذهب المباشر",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/suq-jidhafs/",
+  "scope": "/suq-jidhafs/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f1f5f9",
+  "theme_color": "#064e3b"
+}
