@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>دليل سوق جدحفص</title>
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #d97706;
+      --accent-soft: #fef3c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --danger: #dc2626;
+      --whatsapp: #16a34a;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+
+    .header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: #fff;
+      padding: 18px 16px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.18);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.2px; }
+    .brand p { font-size: 0.8rem; opacity: 0.9; }
+    .badge-free {
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .marquee-wrap {
+      background: #0b4f4a;
+      color: #fef3c7;
+      font-size: 0.8rem;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .marquee-text {
+      display: inline-block;
+      padding-right: 100%;
+      animation: marquee 22s linear infinite;
+    }
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(100%); }
+    }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 14px 14px 0; }
+
+    .gold-card {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 1px solid #fde68a;
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .gold-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-weight: 800;
+      color: #92400e;
+      font-size: 0.95rem;
+    }
+    .gold-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+    }
+    .gold-box {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid #fcd34d;
+      border-radius: 12px;
+      padding: 8px 6px;
+    }
+    .gold-box .karat { font-size: 0.75rem; color: #78350f; font-weight: 700; }
+    .gold-box .val { font-size: 0.95rem; color: #0f172a; font-weight: 800; margin-top: 2px; }
+    .gold-note { font-size: 0.7rem; color: #92400e; margin-top: 6px; text-align: center; }
+
+    .search-box { position: relative; margin-bottom: 12px; }
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      box-shadow: var(--shadow);
+    }
+    .search-box input:focus { border-color: var(--primary); }
+
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .cat-tile {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 12px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.12s, border-color 0.12s;
+      font-family: inherit;
+    }
+    .cat-tile:active { transform: scale(0.97); border-color: var(--primary); }
+    .cat-tile .tile-ico {
+      font-size: 2rem;
+      width: 56px;
+      height: 56px;
+      border-radius: 16px;
+      background: #f0fdfa;
+      border: 1px solid #ccfbf1;
+      display: grid;
+      place-items: center;
+    }
+    .cat-tile .tile-title { font-size: 0.98rem; font-weight: 800; color: var(--text); }
+    .cat-tile .tile-count {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #f0fdfa;
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+    .cat-tile.tile-all {
+      grid-column: span 2;
+      flex-direction: row;
+      justify-content: space-between;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #f0fdfa, #ffffff);
+      border-color: #99f6e4;
+    }
+    .cat-tile.tile-all .tile-left { display: flex; align-items: center; gap: 12px; }
+    .cat-tile.tile-all .tile-ico {
+      width: 44px;
+      height: 44px;
+      font-size: 1.4rem;
+      background: #0f766e;
+      color: #fff;
+      border: none;
+    }
+
+    .back-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .btn-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 8px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 10px;
+    }
+    .section-head h2 { font-size: 1.05rem; font-weight: 800; }
+    .count-pill {
+      font-size: 0.78rem;
+      background: #e2e8f0;
+      color: #334155;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .cards { display: grid; gap: 10px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+    .card-title { font-size: 1rem; font-weight: 800; color: var(--text); }
+    .card-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #f0fdfa;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 2px 8px;
+      border-radius: 999px;
+      display: inline-block;
+      margin-top: 3px;
+    }
+    .fav-btn {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 36px;
+      height: 36px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .fav-btn.active { background: #fef2f2; border-color: #fecaca; }
+    .card-price { font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+    .card-sub { font-size: 0.82rem; color: var(--muted); }
+    .card-actions { display: flex; gap: 8px; margin-top: 4px; }
+    .btn {
+      flex: 1;
+      text-decoration: none;
+      text-align: center;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 9px 10px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-call { background: var(--primary); color: #fff; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+    .btn-disabled { background: #e2e8f0; color: #64748b; cursor: default; }
+
+    .disclaimer {
+      margin: 18px 0 8px;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .disclaimer strong { color: var(--text); }
+
+    .empty {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .admin-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-top: 10px;
+    }
+    .admin-box h3 { font-size: 1rem; margin-bottom: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+    .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .btn-outline { background: #f8fafc; border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--danger); color: #fff; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 8px 6px calc(8px + env(safe-area-inset-bottom));
+      z-index: 50;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.06);
+    }
+    .nav-item {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+    .nav-item .ico { font-size: 1.2rem; }
+    .nav-item.active { color: var(--primary); }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>دليل سوق جدحفص</h1>
+        <p>بإشراف أبوجهاد • مملكة البحرين</p>
+      </div>
+      <span class="badge-free">مبادرة مجانية 100%</span>
+    </div>
+  </header>
+
+  <div class="marquee-wrap">
+    <div class="marquee-text">
+      أهلاً بكم في دليل سوق جدحفص المجتمعي المجاني — الأسماك والروبيان • المجوهرات والذهب • اللحوم الطازجة • الخضروات والفواكه • المطاعم والمخابز • الحرفيون والصيانة • البرادات والخدمات • خدمات السيارات والدراجات النارية
+    </div>
+  </div>
+
+  <main class="container">
+    <section id="tab-home">
+      <div class="gold-card">
+        <div class="gold-head">
+          <span>أسعار الذهب التقريبية (د.ب / جرام)</span>
+          <span style="font-size:0.75rem;font-weight:700;" id="gold-updated">البحرين</span>
+        </div>
+        <div class="gold-grid">
+          <div class="gold-box">
+            <div class="karat">عيار 24</div>
+            <div class="val" id="g24">32.50</div>
+          </div>
+          <div class="gold-box">
+            <div class="karat">عيار 21</div>
+            <div class="val" id="g21">28.44</div>
+          </div>
+          <div class="gold-box">
+            <div class="karat">عيار 18</div>
+            <div class="val" id="g18">24.38</div>
+          </div>
+        </div>
+        <div class="gold-note">الأسعار استرشادية وتختلف حسب المصنعية في محلات الذهب.</div>
+      </div>
+
+      <div class="search-box">
+        <input type="search" id="searchInput" placeholder="ابحث باسم المحل أو الرقم أو النشاط..." />
+      </div>
+
+      <div id="view-categories">
+        <div class="section-head">
+          <h2>أقسام السوق</h2>
+          <span class="count-pill" id="totalCatsPill">8 أقسام</span>
+        </div>
+        <div class="cats-grid" id="catsGrid"></div>
+      </div>
+
+      <div id="view-shops" class="hidden">
+        <div class="back-bar">
+          <button class="btn-back" id="btnBackToCats">↩️ رجوع للأقسام</button>
+          <span class="count-pill" id="countPill">0</span>
+        </div>
+        <div class="section-head">
+          <h2 id="sectionTitle">جميع المحلات</h2>
+        </div>
+        <div class="cards" id="cardsList"></div>
+      </div>
+    </section>
+
+    <section id="tab-favs" class="hidden">
+      <div class="section-head">
+        <h2>المحلات المفضلة</h2>
+        <span class="count-pill" id="favCountPill">0</span>
+      </div>
+      <div class="cards" id="favsList"></div>
+    </section>
+
+    <section id="tab-admin" class="hidden">
+      <div class="admin-box" id="adminLockBox">
+        <h3>دخول الإدارة</h3>
+        <div class="field">
+          <label for="adminPin">أدخل الرمز الإداري</label>
+          <input type="password" id="adminPin" inputmode="numeric" placeholder="****" />
+        </div>
+        <button class="btn btn-call" style="width:100%;" id="btnUnlockAdmin">دخول</button>
+      </div>
+
+      <div class="admin-box hidden" id="adminPanel">
+        <h3>إضافة محل جديد (يُحفظ في جهازك)</h3>
+        <div class="field">
+          <label>القسم</label>
+          <select id="newCat">
+            <option value="fish">الأسماك والروبيان</option>
+            <option value="jewelry">المجوهرات والذهب</option>
+            <option value="meat">اللحوم الطازجة</option>
+            <option value="dates">الخضروات والفواكه</option>
+            <option value="food">المطاعم والمخابز</option>
+            <option value="craft">الحرفيون والصيانة</option>
+            <option value="services">البرادات والخدمات</option>
+            <option value="auto">خدمات السيارات والدراجات النارية</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>اسم المحل</label>
+          <input type="text" id="newName" placeholder="مثال: تمور جدحفص" />
+        </div>
+        <div class="field">
+          <label>الوصف المختصر / النشاط</label>
+          <input type="text" id="newPrice" placeholder="مثال: تمور ورطب طازج" />
+        </div>
+        <div class="field">
+          <label>ملاحظات / الموقع / حساب إنستغرام</label>
+          <input type="text" id="newSub" placeholder="مثال: سوق جدحفص" />
+        </div>
+        <div class="field">
+          <label>رقم الهاتف (بدون رمز الدولة أو مع 973)</label>
+          <input type="tel" id="newPhone" placeholder="مثال: 39000000" />
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-call" id="btnAddItem">إضافة المحل</button>
+          <button class="btn btn-outline" id="btnExportJson">نسخ القائمة</button>
+          <button class="btn btn-danger" id="btnResetLocal">مسح الإضافات المحلية</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="disclaimer">
+      <strong>إخلاء مسؤولية:</strong> دليل سوق جدحفص مبادرة مجتمعية مجانية 100% وغير تجارية بإشراف <strong>أبوجهاد</strong>، لا نتقاضى أي عمولات ولا ننوب عن المحلات. يرجى التحقق مباشرة من الأسعار والتوفر مع أصحاب المحلات قبل الشراء.
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="home">
+      <span class="ico">🏪</span>
+      <span>الأقسام</span>
+    </button>
+    <button class="nav-item" data-tab="favs">
+      <span class="ico">❤️</span>
+      <span>المفضلة</span>
+    </button>
+    <button class="nav-item" data-tab="admin">
+      <span class="ico">⚙️</span>
+      <span>الإدارة</span>
+    </button>
+  </nav>
+
+  <script>
+    const ADMIN_CODE = '1470';
+    const STORAGE_CUSTOM = 'suq_jidhafs_custom_items_v3';
+    const STORAGE_FAVS = 'suq_jidhafs_favs_v3';
+
+    const CATEGORIES = [
+      { id: 'fish', icon: '🐟', label: 'الأسماك والروبيان' },
+      { id: 'jewelry', icon: '💍', label: 'المجوهرات والذهب' },
+      { id: 'meat', icon: '🥩', label: 'اللحوم الطازجة' },
+      { id: 'dates', icon: '🥬', label: 'الخضروات والفواكه' },
+      { id: 'food', icon: '🍽️', label: 'المطاعم والمخابز' },
+      { id: 'craft', icon: '🛠️', label: 'الحرفيون والصيانة' },
+      { id: 'services', icon: '🛒', label: 'البرادات والخدمات' },
+      { id: 'auto', icon: '🚗', label: 'خدمات السيارات والدراجات النارية' }
+    ];
+
+    const CAT_LABELS = Object.fromEntries(CATEGORIES.map(c => [c.id, c.icon + ' ' + c.label]));
+
+    const defaultItems = [
+      // ================= قسم الأسماك والروبيان =================
+      { id: 101, cat: 'fish', name: 'سيد محمد وسيد فيصل لبيع الأسماك', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص • للتواصل أيضاً: 34559133', img: '', phone: '97333497088', available: true },
+      { id: 102, cat: 'fish', name: 'سيد مصطفى لبيع الأسماك', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97339255066', available: true },
+      { id: 103, cat: 'fish', name: 'أسماك أبو الهيبة', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97339252963', available: true },
+      { id: 104, cat: 'fish', name: 'يونس لبيع الأسماك', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97337757726', available: true },
+      { id: 105, cat: 'fish', name: 'صالح لبيع الأسماك', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97339508115', available: true },
+      { id: 106, cat: 'fish', name: 'حبيب لبيع الربيان', price: 'ربيان طازج', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97333707577', available: true },
+      { id: 107, cat: 'fish', name: 'محمد لبيع الربيان', price: 'ربيان طازج', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97333256389', available: true },
+      { id: 108, cat: 'fish', name: 'محمد منصور لبيع الأسماك', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص - فرشة الأسماك (بدون رقم مضاف بعد)', img: '', phone: '', available: true },
+      { id: 109, cat: 'fish', name: 'سيد جلال لبيع الربيان', price: 'ربيان طازج', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97333922202', available: true },
+      { id: 110, cat: 'fish', name: 'مكي لبيع الأسماك', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97339605785', available: true },
+      { id: 111, cat: 'fish', name: 'أسماك العلواني الطازجة', price: 'أسماك طازجة', sub: 'سوق جدحفص • @fish_naser_alulwani • أرقام: 36109674 / 36619530 / 33884109', img: '', phone: '97336109674', available: true },
+      { id: 112, cat: 'fish', name: 'أسماك طشان', price: 'أسماك طازجة', sub: 'سوق جدحفص • أرقام: 33836423 / 33346919 / 36959566', img: '', phone: '97333836423', available: true },
+      { id: 113, cat: 'fish', name: 'أسماك الشباب للأسماك والربيان الطازج', price: 'أسماك وربيان طازج', sub: 'سوق جدحفص • @bh_alshabab_fish', img: '', phone: '', available: true },
+      { id: 114, cat: 'fish', name: 'حسين وأحمد للأسماك الطازجة', price: 'أسماك طازجة وتوصيل', sub: 'سوق جدحفص • @hussain.fish • حسين: 33384954 • أحمد: 39801412', img: '', phone: '97333384954', available: true },
+      { id: 115, cat: 'fish', name: 'بحر سترة للأسماك', price: 'أسماك طازجة', sub: 'سوق جدحفص • @Sitra_fishs • رقم إضافي: 33132658', img: '', phone: '97336177621', available: true },
+      { id: 116, cat: 'fish', name: 'فرشة الشباب (للخضروات والفواكه والمواد الغذائية)', price: 'خضروات وفواكه ومواد غذائية', sub: 'سوق جدحفص • رقم ظاهر على اللافتة: 34321561', img: '', phone: '97334321561', available: true },
+      { id: 117, cat: 'fish', name: 'أبو دانة للأسماك والربيان (ABO DANA FISH)', price: 'أسماك وربيان طازج', sub: 'سوق جدحفص • @asmak_bo_dana (إنستغرام وتيك توك)', img: '', phone: '97333330259', available: true },
+      { id: 118, cat: 'fish', name: 'ماجد زين لبيع الأسماك والروبيان', price: 'أسماك وروبيان طازج', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97339548482', available: true },
+
+      // ================= قسم المجوهرات والذهب =================
+      { id: 201, cat: 'jewelry', name: 'مجوهرات الأجيال', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @ALAJYAL.JEWELERY • للتواصل أيضاً: 36668122', img: '', phone: '97317554494', available: true },
+      { id: 202, cat: 'jewelry', name: 'مجوهرات الميلاد (ALMILAD)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @almiladgold', img: '', phone: '97339444912', available: true },
+      { id: 203, cat: 'jewelry', name: 'مجوهرات ريماس (REMAS)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @remas_jewels', img: '', phone: '97333307011', available: true },
+      { id: 204, cat: 'jewelry', name: 'بيت الفضة للمجوهرات', price: 'فضة ومجوهرات', sub: 'سوق جدحفص • @baitalfidda', img: '', phone: '97366668544', available: true },
+      { id: 205, cat: 'jewelry', name: 'مجوهرات أسيل (Aseel)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @aseel.j.bh • للتواصل أيضاً: 77998581', img: '', phone: '97333527070', available: true },
+      { id: 206, cat: 'jewelry', name: 'مجوهرات العمدة (AL OMDAH)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @alomdahjewellery • للتواصل أيضاً: 32000727', img: '', phone: '97317772500', available: true },
+      { id: 207, cat: 'jewelry', name: 'جواهر الريم (ALREEM)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @Alreemjewels', img: '', phone: '97339146146', available: true },
+      { id: 208, cat: 'jewelry', name: 'جواهر السلطانة للمجوهرات', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @Alsultana_jewl • للتواصل أيضاً: 17231300', img: '', phone: '97366994766', available: true },
+      { id: 209, cat: 'jewelry', name: 'مجوهرات المرية (AlMerriyah)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @ALMERRIYAH_JEWELLERY • للتواصل أيضاً: 33902323', img: '', phone: '97317552217', available: true },
+      { id: 210, cat: 'jewelry', name: 'مجوهرات الجنة (AL JANNAH)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @Aljannah_jew • للتواصل أيضاً: 17550204', img: '', phone: '97333422944', available: true },
+      { id: 211, cat: 'jewelry', name: 'مجوهرات أبو علي (ABU ALI)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @ABUALI_JEWEL • للتواصل أيضاً: 39545454', img: '', phone: '97317100049', available: true },
+      { id: 212, cat: 'jewelry', name: 'مجوهرات آلاء (ALAA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @alaajewell • للتواصل أيضاً: 17550252', img: '', phone: '97333226225', available: true },
+      { id: 213, cat: 'jewelry', name: 'مجوهرات الغاضرية (ALGADHRIA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @algadria_jew • للتواصل أيضاً: 39600432', img: '', phone: '97317551009', available: true },
+      { id: 214, cat: 'jewelry', name: 'مجوهرات العذراء (AL ADHRA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @ALATHRA.JEWELRY • للتواصل أيضاً: 33990101', img: '', phone: '97317550906', available: true },
+      { id: 215, cat: 'jewelry', name: 'مجوهرات الهدب (AL HADAAB)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @alhadab_jew • أرقام إضافية: 36544499 / 38851500', img: '', phone: '97317560994', available: true },
+      { id: 216, cat: 'jewelry', name: 'مجوهرات النجمة (AlNajma)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @Alnajma_jewellery', img: '', phone: '', available: true },
+      { id: 217, cat: 'jewelry', name: 'مجوهرات ست الحبايب', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @setelhabayeb_jewellery • للتواصل أيضاً: 39026089', img: '', phone: '97339605059', available: true },
+      { id: 218, cat: 'jewelry', name: 'مجوهرات ميار (MAYAR)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @mayarjewellery • أرقام إضافية: 33397663 / 36589998', img: '', phone: '97317000636', available: true },
+      { id: 219, cat: 'jewelry', name: 'مجوهرات ترف (TARAF)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @Taraf_jewellery', img: '', phone: '97333391291', available: true },
+      { id: 220, cat: 'jewelry', name: 'مجوهرات المرجان (AL MARJAN)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @Almarjan.jew', img: '', phone: '97317551554', available: true },
+      { id: 221, cat: 'jewelry', name: 'ألما للذهب والمجوهرات (Alma)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • للتواصل أيضاً: 36695000', img: '', phone: '97317555855', available: true },
+      { id: 222, cat: 'jewelry', name: 'مجوهرات أثير (ATHEER)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @ATHEER.JEWELLERY • للتواصل أيضاً: 33399717', img: '', phone: '97313114411', available: true },
+      { id: 223, cat: 'jewelry', name: 'مجوهرات الوافية (AL WAFYA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @alwafyajewellery • للتواصل أيضاً: 36803669', img: '', phone: '97317382683', available: true },
+      { id: 224, cat: 'jewelry', name: 'مجوهرات سلفيرا (SILVERA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • CR: 42043-9 • @silvera_jewelry.bh', img: '', phone: '97333048080', available: true },
+      { id: 225, cat: 'jewelry', name: 'مجوهرات الشهابي (AlShehabi)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @ALSHEHABUEWELLERY', img: '', phone: '97339913330', available: true },
+      { id: 226, cat: 'jewelry', name: 'رؤى للمجوهرات (ROUAA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @rouaa.jewelery', img: '', phone: '97336106677', available: true },
+      { id: 227, cat: 'jewelry', name: 'مجوهرات الفردوس (ALFARDOS)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @Alfardos_Jewel', img: '', phone: '97338299954', available: true },
+      { id: 228, cat: 'jewelry', name: 'مجوهرات المجد (ALMAJD)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @almajdjewellery', img: '', phone: '97333414999', available: true },
+      { id: 229, cat: 'jewelry', name: 'مجوهرات درة (DURRA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @Durra_jewellery', img: '', phone: '97339442445', available: true },
+      { id: 230, cat: 'jewelry', name: 'مجوهرات ألبي (ALBI)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • بيع وتصميم • @albijewellery', img: '', phone: '97333672202', available: true },
+      { id: 231, cat: 'jewelry', name: 'مجوهرات الهناء (Al-Hana)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص', img: '', phone: '97366697870', available: true },
+      { id: 232, cat: 'jewelry', name: 'مس جولد للمجوهرات (MISS GOLD)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص', img: '', phone: '', available: true },
+      { id: 233, cat: 'jewelry', name: 'مجوهرات حلى (HALA)', price: 'ذهب ومجوهرات وسبائك', sub: 'سوق جدحفص • @Hala_Jewellery', img: '', phone: '97366655573', available: true },
+      { id: 234, cat: 'jewelry', name: 'سيدورتل لتصميم المجوهرات', price: 'تصميم مجوهرات', sub: 'سوق جدحفص • @sidratul.gold', img: '', phone: '97338391874', available: true },
+      { id: 235, cat: 'jewelry', name: 'مجوهرات النجاح (DR Danah Rose)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص', img: '', phone: '97339063345', available: true },
+      { id: 236, cat: 'jewelry', name: 'جواهر الصفا (ALSAFA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @alsafa.jewellery • للتواصل أيضاً: 32332111', img: '', phone: '97339237777', available: true },
+      { id: 237, cat: 'jewelry', name: 'مجوهرات مريم (MARIAM)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @marian.jewelry', img: '', phone: '97333233633', available: true },
+      { id: 238, cat: 'jewelry', name: 'محمد راسل لتصميم المجوهرات', price: 'تصميم مجوهرات', sub: 'جدحفص (مجمع 423) • للتواصل أيضاً: 38052634', img: '', phone: '97339816392', available: true },
+      { id: 239, cat: 'jewelry', name: 'مجوهرات رغد (RAGHAD)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @reghad_jewellery • للتواصل أيضاً: 36951666', img: '', phone: '97334443382', available: true },
+      { id: 240, cat: 'jewelry', name: 'مجوهرات الإسراء (AL ESRA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @alesrajewellery • للتواصل أيضاً: 32271163', img: '', phone: '97317473030', available: true },
+      { id: 241, cat: 'jewelry', name: 'مجوهرات زمردة (ZOMORRODAH)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @zomorrodah.j', img: '', phone: '97317555015', available: true },
+      { id: 242, cat: 'jewelry', name: 'مجوهرات البهاء (ALBAHA)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @Albahaa.jewellery • للتواصل أيضاً: 17255520', img: '', phone: '97337565000', available: true },
+      { id: 243, cat: 'jewelry', name: 'مجوهرات الصيرفي (Alsairafi)', price: 'صياغة الذهب والمجوهرات', sub: 'سوق جدحفص', img: '', phone: '', available: true },
+
+      // ================= قسم اللحوم الطازجة =================
+      { id: 301, cat: 'meat', name: 'طه القصاب لبيع اللحوم', price: 'لحوم طازجة', sub: 'سوق جدحفص', img: '', phone: '97339224057', available: true },
+      { id: 302, cat: 'meat', name: 'مزارع سعيد البقالي', price: 'لحوم طازجة', sub: 'سوق جدحفص', img: '', phone: '97335400330', available: true },
+      { id: 303, cat: 'meat', name: 'مزرعة محمود البقالي', price: 'لحوم طازجة', sub: 'سوق جدحفص', img: '', phone: '97339404199', available: true },
+      { id: 304, cat: 'meat', name: 'ميدان تغريد للحوم والدجاج', price: 'لحوم ودجاج طازج', sub: 'سوق جدحفص • @taghreed_square • للدجاج: 38386062', img: '', phone: '97336975038', available: true },
+      { id: 305, cat: 'meat', name: 'ملحمة أطياب', price: 'لحوم طازجة', sub: 'سوق جدحفص • @atyab_butchery • أوقات العمل: 8 ص - 7 م', img: '', phone: '97335005654', available: true },
+      { id: 306, cat: 'meat', name: 'ملحمة الدباغ', price: 'لحوم طازجة', sub: 'جدحفص (مجمع الهاشمي) • للتواصل أيضاً: 33154171', img: '', phone: '97317001898', available: true },
+      { id: 307, cat: 'meat', name: 'ملحمة عبدالحسين ناصر جعفر (ABDULLHUSSAIN NASER JAFFER BU)', price: 'لحوم ودواجن ومواد غذائية', sub: 'سوق جدحفص • للتواصل أيضاً: 32275711', img: '', phone: '97333958978', available: true },
+      { id: 308, cat: 'meat', name: 'مدينة اللحوم - ميت تاون (Meat Town BUTCHERY)', price: 'ملحمة ولحوم طازجة', sub: 'سوق جدحفص • @meattown • للتواصل أيضاً: 33100311', img: '', phone: '97313303040', available: true },
+      { id: 309, cat: 'meat', name: 'محلات الغدير لبيع اللحوم الطازجة والدجاج', price: 'لحوم طازجة ودجاج', sub: 'سوق جدحفص (الرقم على اللافتة غير واضح بالكامل)', img: '', phone: '', available: true },
+      { id: 310, cat: 'meat', name: 'الحليبي للدجاج الطازج (Al Hulaibi Fresh Chicken)', price: 'دجاج طازج ودواجن', sub: 'سوق جدحفص', img: '', phone: '97333081356', available: true },
+      { id: 311, cat: 'meat', name: 'ملحمة المحمدية (AL MOHAMADIYA BUTCHERY)', price: 'بيع الدجاج واللحوم الطازجة', sub: 'سوق جدحفص (مبنى 43)', img: '', phone: '97333575591', available: true },
+      { id: 312, cat: 'meat', name: 'ملحمة تغريد للتجارة (TAGHREED BUTCHERY FOR TRADING)', price: 'لحوم ودجاج طازج', sub: 'سوق جدحفص (مجمع 433، طريق 14) • @taghreed_square • @Mahmood_maam', img: '', phone: '97338386062', available: true },
+      { id: 313, cat: 'meat', name: 'بوابة القصاب لبيع الدجاج الطازج والمثلج', price: 'دجاج طازج ومثلج', sub: 'سوق جدحفص', img: '', phone: '97333112335', available: true },
+
+      // ================= قسم المطاعم والمخابز =================
+      { id: 401, cat: 'food', name: 'العاشوري (سفرة العاشوري للتموين)', price: 'تموين وولائم ومأكولات', sub: 'جدحفص (بجانب مركز شباب جدحفص)', img: '', phone: '97317382347', available: true },
+      { id: 402, cat: 'food', name: 'مطعم مشويات باب الفرج', price: 'مشويات ومأكولات', sub: 'سوق جدحفص • @babalfaraj_bh • للتواصل أيضاً: 36979474', img: '', phone: '97317551282', available: true },
+      { id: 403, cat: 'food', name: 'ولائم أبو الهيبة', price: 'ولائم ومأكولات', sub: 'سوق جدحفص', img: '', phone: '97333533849', available: true },
+      { id: 404, cat: 'food', name: 'مطعم شطة (Shatta Restaurant)', price: 'مطعم ومأكولات سريعة', sub: 'سوق جدحفص', img: '', phone: '97317666005', available: true },
+      { id: 405, cat: 'food', name: 'حلويات الحمد (Alhamad Sweets)', price: 'حلويات • سمبوسة • كباب', sub: 'سوق جدحفص', img: '', phone: '97336677313', available: true },
+      { id: 406, cat: 'food', name: 'مخبز مدينة جدحفص (Jidhafs Bakery)', price: 'مخبز ومخبوزات طازجة', sub: 'سوق جدحفص', img: '', phone: '97333910692', available: true },
+      { id: 407, cat: 'food', name: 'خباز الصاغة', price: 'خباز ومواد غذائية', sub: 'سوق جدحفص', img: '', phone: '', available: true },
+      { id: 408, cat: 'food', name: 'مخبز الكوثر (Alkawther Bakery)', price: 'مخبز ومخبوزات طازجة', sub: 'جدحفص • للتواصل أيضاً: 33361418', img: '', phone: '97333038730', available: true },
+      { id: 409, cat: 'food', name: 'مطعم الجصاص للباجة', price: 'باجة ومأكولات شعبية', sub: 'جدحفص', img: '', phone: '97333857572', available: true },
+      { id: 410, cat: 'food', name: 'إم جي كلاسيك شاورما (MJ Classic Shawarma)', price: 'شاورما وبرغز', sub: 'سوق جدحفص • @mjshawarma_bh • @Mjburgs.bh', img: '', phone: '97317556992', available: true },
+      { id: 411, cat: 'food', name: 'مطعم عز العراق (Ezz Aliraq Restaurant)', price: 'مأكولات عراقية ومشويات', sub: 'سوق جدحفص • للتواصل أيضاً: 17550885', img: '', phone: '97317550880', available: true },
+      { id: 412, cat: 'food', name: 'المخبز الوطني الحديث (Modern National Bakery)', price: 'مخبز ومخبوزات', sub: 'سوق جدحفص', img: '', phone: '97317553850', available: true },
+      { id: 413, cat: 'food', name: 'باجة ومشويات الستينات (Bacha & Grilled Sixties)', price: 'باجة ومشويات ولحوم طازجة', sub: 'سوق جدحفص • @bacha_sixties', img: '', phone: '97366333442', available: true },
+      { id: 414, cat: 'food', name: 'مطعم بنت الديرة (Bantaldera Restaurant)', price: 'أكلات شعبية وعالمية وولائم وبوفيهات', sub: 'سوق جدحفص • @bintaldera • للتواصل أيضاً: 33329922', img: '', phone: '97333885509', available: true },
+      { id: 415, cat: 'food', name: 'محمصة الديرة (Aldeera Roastery)', price: 'محمصة ومكسرات', sub: 'سوق جدحفص (نهاية الرقم الظاهرة: 55812)', img: '', phone: '', available: true },
+      { id: 416, cat: 'food', name: 'كفتريا النيل الأزرق (Blue Nile Cafeteria)', price: 'كفتريا وسندويشات ومأكولات سريعة', sub: 'سوق جدحفص', img: '', phone: '97317555312', available: true },
+      { id: 417, cat: 'food', name: 'قصر النعمة (Alnemah Palace)', price: 'مشروبات ومأكولات خفيفة', sub: 'سوق جدحفص • @alnemah_palace', img: '', phone: '97332366696', available: true },
+      { id: 418, cat: 'food', name: 'مطعم إيميرالد (Emerald Restaurants)', price: 'سمبوسه • سبرنغ رول • كريب • بان كيك • لقيمات', sub: 'سوق جدحفص • @emeraldqemat', img: '', phone: '97338889123', available: true },
+      { id: 419, cat: 'food', name: 'أم اتش اي للسندويشات (MHA Sandwiches)', price: 'سندويشات وبرغز', sub: 'سوق جدحفص', img: '', phone: '97333242123', available: true },
+      { id: 420, cat: 'food', name: 'سيلفر شيف (Silver Chef Restaurant)', price: 'مطعم ومأكولات', sub: 'سوق جدحفص • @silver_chef', img: '', phone: '97317005111', available: true },
+      { id: 421, cat: 'food', name: 'مطعم الفسكرة (ALFASKRA RESTAURANT)', price: 'نواشف - باجة - برياني - مجبوس', sub: 'سوق جدحفص • أكلات بحرية وشعبية', img: '', phone: '97338184110', available: true },
+      { id: 422, cat: 'food', name: 'سندويشات جليل (Jalil Sandwiches)', price: 'سندويشات ومأكولات سريعة', sub: 'سوق جدحفص • @jalilsandwiches', img: '', phone: '97316161313', available: true },
+      { id: 423, cat: 'food', name: 'الصادق للعصائر (Al Sadiq Juice)', price: 'عصائر طبيعية ومشروبات', sub: 'سوق جدحفص • @alsadiq_juice', img: '', phone: '97338267117', available: true },
+      { id: 424, cat: 'food', name: 'سندويشات الريف (ALREEF SANDWICHES)', price: 'سندويشات ومأكولات سريعة', sub: 'سوق جدحفص', img: '', phone: '97334386610', available: true },
+      { id: 425, cat: 'food', name: 'مطعم الطير الاخضر (GREEN WING RESTAURANT)', price: 'مأكولات بنغلادشية ومطعم', sub: 'سوق جدحفص • توصيل منزلي', img: '', phone: '97333904075', available: true },
+      { id: 426, cat: 'food', name: 'قيمات فتاح', price: 'قيمات وحلويات شعبية', sub: 'سوق جدحفص', img: '', phone: '97336044129', available: true },
+      { id: 427, cat: 'food', name: 'مطعم وي فش (We Fish Restaurant)', price: 'مأكولات بحرية وأسماك', sub: 'سوق جدحفص • للتواصل أيضاً: 66703667', img: '', phone: '97366722567', available: true },
+      { id: 428, cat: 'food', name: 'مطعم قصر الطير (BIRD PALACE RESTAURANT)', price: 'دجاج ومشويات ومأكولات', sub: 'سوق جدحفص • @BIRDPALACE.BH', img: '', phone: '97317000132', available: true },
+      { id: 429, cat: 'food', name: 'البني معجنات (AL BUNNI PASTRIES)', price: 'معجنات وفطائر طازجة', sub: 'سوق جدحفص • @albunni.pastries', img: '', phone: '97317405500', available: true },
+      { id: 430, cat: 'food', name: 'مشويات البني شوارما (AL-BUNI GRILLS)', price: 'مشويات وشاورما', sub: 'سوق جدحفص • @albunni.grills • أرقام إضافية: 17402240 / 35003394', img: '', phone: '97336632208', available: true },
+      { id: 431, cat: 'food', name: 'بسيط (مشاوي - سندويشات - شاورما)', price: 'مشاوي وسندويشات وشاورما', sub: 'سوق جدحفص', img: '', phone: '97317006699', available: true },
+      { id: 432, cat: 'food', name: 'بابا قاسم (BABA QASIM)', price: 'وجبات سريعة وسندويشات ومشروبات', sub: 'سوق جدحفص • للتواصل أيضاً: 66604080', img: '', phone: '97317004080', available: true },
+      { id: 433, cat: 'food', name: 'مخبز الرسالة (ALRESALEH BAKERY)', price: 'مخبز ومخبوزات طازجة', sub: 'سوق جدحفص (بجانب برادات علي)', img: '', phone: '', available: true },
+      { id: 434, cat: 'food', name: 'مشويات ولاية علي', price: 'مشويات ومأكولات', sub: 'سوق جدحفص • @welayat.ali.bh • أرضي: 17406070', img: '', phone: '97332363632', available: true },
+      { id: 435, cat: 'food', name: 'خباز فاضل جمعة ملا عبدالله علي (MUSALLAH KHBAZ)', price: 'خباز ومخبوزات شعبية', sub: 'سوق جدحفص', img: '', phone: '97335155898', available: true },
+      { id: 436, cat: 'food', name: 'مشويات نور الرضا (NOOR AL RIDA GRILLS)', price: 'مشويات وشاورما ومأكولات', sub: 'سوق جدحفص • NOORALRIDA.BH', img: '', phone: '97337034717', available: true },
+      { id: 437, cat: 'food', name: 'مطعم شمس الأمزون (SHAMS AL AMAZON RESTAURANT)', price: 'مطعم ومأكولات متنوعة', sub: 'سوق جدحفص', img: '', phone: '97317003400', available: true },
+      { id: 438, cat: 'food', name: 'مطعم الفرزدق (AL Farazdaq Restaurant)', price: 'مطعم ومأكولات', sub: 'سوق جدحفص • للتواصل أيضاً: 13611151', img: '', phone: '97317552188', available: true },
+      { id: 439, cat: 'food', name: 'معجنات آدم (ADAM PASTRIES)', price: 'معجنات وفطائر', sub: 'سوق جدحفص • للتواصل أيضاً: 17555595', img: '', phone: '97317555353', available: true },
+      { id: 440, cat: 'food', name: 'بروستد وشاورما آدم', price: 'بروستد وشاورما ومأكولات سريعة', sub: 'سوق جدحفص • للتواصل أيضاً: 17552277', img: '', phone: '97317554622', available: true },
+      { id: 441, cat: 'food', name: 'مطعم الشعلة (AL SHOALA RESTAURANT)', price: 'مشويات وشاورما ومأكولات', sub: 'سوق جدحفص • توصيل منزلي', img: '', phone: '97317552044', available: true },
+      { id: 442, cat: 'food', name: 'مخبز الفلاح (Alfalah Bakery)', price: 'مخبز ومخبوزات وحفلات وأعراس', sub: 'سوق جدحفص • @alfalah_bakery_bh • هاتف: 17552231', img: '', phone: '97337999337', available: true },
+      { id: 443, cat: 'food', name: 'بيت الدجاج (HOUSE OF CHICKEN BROSTD)', price: 'بروستد • باستا • برجر • نودلز', sub: 'سوق جدحفص • هاتف: 17553915', img: '', phone: '97333764072', available: true },
+      { id: 444, cat: 'food', name: 'سندويشات ابو الفلافل (ABU ALFALAFIL SANDWICHES)', price: 'سندويشات • طعمية • فول • مخ • كبدة • كشري • برجر', sub: 'سوق جدحفص', img: '', phone: '97333347152', available: true },
+      { id: 445, cat: 'food', name: 'مطعم الكف الاخضر (GREEN CLOVE RESTAURANT)', price: 'مشويات ومأكولات وتوصيل منزلي', sub: 'سوق جدحفص • أرقام: 17554655 / 33935199 / 39932784', img: '', phone: '97317554655', available: true },
+      { id: 446, cat: 'food', name: 'مطعم نواب الباكستاني', price: 'برياني ومأكولات متنوعة', sub: 'سوق جدحفص', img: '', phone: '97333596786', available: true },
+      { id: 447, cat: 'food', name: 'مطعم بوابة الليوان (AL LAIWAN GATE RESTAURANT)', price: 'مأكولات وسندويشات ومشروبات', sub: 'جدحفص (مجمع 422، طريق 2831 / 14، مبنى 158)', img: '', phone: '97339924850', available: true },
+      { id: 448, cat: 'food', name: 'كرك السبعينات (SEVENTIES KARAK)', price: 'كرك • سندويشات • عصائر', sub: 'سوق جدحفص', img: '', phone: '97337551977', available: true },
+      { id: 449, cat: 'food', name: 'خباز القناعة (Alqanaah baker)', price: 'خباز ومخبوزات طازجة', sub: 'سوق جدحفص', img: '', phone: '97336152963', available: true },
+      { id: 450, cat: 'food', name: 'بيبر كافي (Pepper CAFE)', price: 'كافي ومأكولات ومشروبات', sub: 'سوق جدحفص • للتواصل أيضاً: 33464245', img: '', phone: '97317212921', available: true },
+      { id: 451, cat: 'food', name: 'مطعم السمبوسة الذهبية (GOLDEN SAMBUS RESTAURANT)', price: 'سمبوسة ومأكولات ومشروبات', sub: 'سوق جدحفص • للتواصل أيضاً: 34395747', img: '', phone: '97335414669', available: true },
+      { id: 452, cat: 'food', name: 'مطعم ومشويات وخباز الشعاع (ALSHUAA RESTAURANT & GRILLS)', price: 'كبدة • هريس • باجة • عيوش • مشويات ومخبوزات', sub: 'سوق جدحفص • alshuaa.bh • للتواصل أيضاً: 38005567', img: '', phone: '97317551533', available: true },
+      { id: 453, cat: 'food', name: 'مستر فود (MR.Food)', price: 'شاورما وبرجر وورق عنب وكشري ومأكولات', sub: 'سوق جدحفص • @Mrfood.Res • للتواصل أيضاً: 35428909', img: '', phone: '97317000434', available: true },
+      { id: 454, cat: 'food', name: 'كفتريا محطة مصر (EGYPT STATION CAFETERIA)', price: 'كفتريا ومأكولات ومشروبات', sub: 'سوق جدحفص • @egyptstation2026 • للتواصل أيضاً: 37906780', img: '', phone: '97313675554', available: true },
+      { id: 455, cat: 'food', name: 'الكوثر للعصير والايسكريم (ALKAWTHER JUICE & ICE CREAM)', price: 'عصائر وآيس كريم وسندويشات', sub: 'سوق جدحفص • CR.16943-1 • رقم إضافي: 33114722', img: '', phone: '97333114722', available: true },
+      { id: 456, cat: 'food', name: 'مطعم المرتضى (ALMURTADHA RESTAURANT)', price: 'تكة • كباب • هريس • كبدة • باجة', sub: 'سوق جدحفص', img: '', phone: '97317555986', available: true },
+      { id: 457, cat: 'food', name: 'كبداكي سندويشات (KERDAKI SANDWICHES)', price: 'سندويشات كبدة ومأكولات سريعة', sub: 'سوق جدحفص • @kbd_bh', img: '', phone: '97317162277', available: true },
+      { id: 458, cat: 'food', name: 'ولائم المجتبى (WALAEM ALMUJTABA)', price: 'ولائم ومأكولات لجميع المناسبات', sub: 'سوق جدحفص • @walaem_almujtaba • للتواصل أيضاً: 33684894', img: '', phone: '97317331303', available: true },
+      { id: 459, cat: 'food', name: 'خباز بوابة عين الدار (KHABAZ AIN AL DAR GATE)', price: 'خباز ومخبوزات طازجة', sub: 'سوق جدحفص', img: '', phone: '97333577779', available: true },
+      { id: 460, cat: 'food', name: 'كورنر كوفي (CORNER COFFEE)', price: 'قهوة وحلويات (COFFEE & SWEETS)', sub: 'سوق جدحفص • @COFFEE_CORNER_BH • الرقم الظاهر: 17453004', img: '', phone: '97317453004', available: true },
+      { id: 461, cat: 'food', name: 'كفتريا تي بلس (Tea Plus cafeteria)', price: 'كرك وشاي وسندويشات ومشروبات', sub: 'سوق جدحفص', img: '', phone: '97338999191', available: true },
+      { id: 462, cat: 'food', name: 'إكليرانو لبيع الكنافة (ECLERANO KUNAFA SELLER)', price: 'كنافة وحلويات شرقية', sub: 'سوق جدحفص • @Eclerano_bh', img: '', phone: '97338888715', available: true },
+
+      // ================= قسم الخضروات والفواكه =================
+      { id: 501, cat: 'dates', name: 'سيد سعيد لبيع الفواكه الطازجة', price: 'فواكه طازجة', sub: 'سوق جدحفص', img: '', phone: '97333776561', available: true },
+      { id: 502, cat: 'dates', name: 'البقالي لبيع الفواكه البحرينية', price: 'فواكه بحرينية', sub: 'سوق جدحفص', img: '', phone: '97333778852', available: true },
+      { id: 503, cat: 'dates', name: 'مملكة الفواكه الطازجة', price: 'فواكه طازجة', sub: 'سوق جدحفص', img: '', phone: '97336794060', available: true },
+      { id: 504, cat: 'dates', name: 'البقالي لبيع الخضروات', price: 'خضروات طازجة', sub: 'سوق جدحفص', img: '', phone: '97336247594', available: true },
+      { id: 505, cat: 'dates', name: 'حسن علي للمواد الغذائية ذ.م.م', price: 'بيع الخضروات ومواد غذائية', sub: 'سوق جدحفص', img: '', phone: '97339931732', available: true },
+      { id: 506, cat: 'dates', name: 'سيد صادق لبيع الفواكه', price: 'فواكه طازجة', sub: 'سوق جدحفص', img: '', phone: '97334594830', available: true },
+      { id: 507, cat: 'dates', name: 'قطوف للخضروات والفواكه', price: 'خضروات وفواكه', sub: 'سوق جدحفص', img: '', phone: '97334446525', available: true },
+      { id: 508, cat: 'dates', name: 'عادل أحمد عباس (ADEL AHMED ABBAS)', price: 'خضروات وفواكه', sub: 'سوق جدحفص • للتواصل أيضاً: 37254042', img: '', phone: '97336711997', available: true },
+      { id: 509, cat: 'dates', name: 'كنز الولاء (Kanz Alwala)', price: 'فواكه وخضروات طازجة', sub: 'سوق جدحفص • @k_alwala', img: '', phone: '97333339001', available: true },
+
+      // ================= قسم خدمات السيارات والدراجات النارية =================
+      { id: 701, cat: 'auto', name: 'الوحش الذكي لقطع الغيار (SMART MONSTER AUTO PARTS)', price: 'قطع غيار سيارات (تويوتا ولكزس)', sub: 'سوق جدحفص • @smart_monster_auto_parts • أرقام ظاهرة: 38513701 / 33781922', img: '', phone: '97338513701', available: true },
+      { id: 702, cat: 'auto', name: 'الدقة لزينة السيارات (ALDUQQA)', price: 'غسيل وتنظيف وتلميع وتنجيد وعازل حراري', sub: 'سوق جدحفص • @alduqqa • CR: 90451-1', img: '', phone: '97333755441', available: true },
+      { id: 703, cat: 'auto', name: 'أرض الحر لكهرباء السيارات (AL HUR LAND AUTO ELECTRICAL SERVICES)', price: 'كهرباء السيارات', sub: 'سوق جدحفص • CR: 185608-1 • أرقام: 33956311 / 39669235', img: '', phone: '97339727775', available: true },
+      { id: 704, cat: 'auto', name: 'المحسن لقطع غيار السيارات (ALMOHSEN SPARE PARTS)', price: 'قطع غيار وزينة سيارات', sub: 'سوق جدحفص • CR: 40562-1 • @spare_parts_almoshen • هاتف: 17404312', img: '', phone: '97334139095', available: true },
+      { id: 705, cat: 'auto', name: 'القيصر لقطع غيار السيارات (Al Qaisar Auto Spare Parts)', price: 'قطع غيار سيارات', sub: 'سوق جدحفص • أرقام ظاهرة: 39205557 / 33256541', img: '', phone: '97339205557', available: true },
+      { id: 706, cat: 'auto', name: 'خدمات كندا للسيارات (CANADA AUTO SERVICES)', price: 'خدمات وصيانة السيارات', sub: 'سوق جدحفص • هاتف: 17400100', img: '', phone: '97339696315', available: true },
+      { id: 707, cat: 'auto', name: 'أنوار الحر لقطع الغيار (ANWAR AL HUR SPARE PARTS)', price: 'قطع غيار سيارات', sub: 'سوق جدحفص • CR: 129511-2', img: '', phone: '97333988824', available: true },
+      { id: 708, cat: 'auto', name: 'محمد سلمان لتصليح كهرباء السيارات وتبديل الزيوت (MOHAMMED SALMAN AUTO ELECTRICAL & OIL CHANGE)', price: 'كهرباء السيارات وتبديل الزيوت وتكييف', sub: 'سوق جدحفص • CR: 25579-1 • أرقام: 33553845 / 39689751 / 36862700', img: '', phone: '97333553845', available: true },
+      { id: 709, cat: 'auto', name: 'خدمات الأنعام للسيارات (AL ANAAM)', price: 'خدمات السيارات', sub: 'سوق جدحفص (بجانب محمد سلمان للكهرباء والزيوت)', img: '', phone: '97317554511', available: true },
+      { id: 710, cat: 'auto', name: 'المفتاح البسيط (SIMPLE KEY)', price: 'مفاتيح وريموتات سيارات', sub: 'سوق جدحفص • بجانب كراج ستار داريف (بدون رقم ظاهر واضح في الصورة)', img: '', phone: '', available: true },
+      { id: 711, cat: 'auto', name: 'خدمات العائلة للسيارات (FAMILY AUTO SERVICES)', price: 'إصلاح وبرمجة جميع أنواع السيارات', sub: 'سوق جدحفص • CR: 38458-1 • أرقام: 39287794 / 35547955', img: '', phone: '97339287794', available: true },
+      { id: 712, cat: 'auto', name: 'مركز داريا لخدمات السيارات (Darya Auto Services Centre)', price: 'خدمات السيارات', sub: 'سوق جدحفص • CR: 40973-02', img: '', phone: '97339205543', available: true },
+      { id: 713, cat: 'auto', name: 'اوتو لاند لخدمة السيارات (Auto Land)', price: 'خدمة السيارات', sub: 'سوق جدحفص • CR: 118133-1', img: '', phone: '97339667763', available: true },
+      { id: 714, cat: 'auto', name: 'خدمات عادل للسيارات (ADEL AUTO SERVICES)', price: 'خدمات السيارات', sub: 'سوق جدحفص • CR: 31777-1', img: '', phone: '97339644900', available: true },
+      { id: 715, cat: 'auto', name: 'حسين المدوب لخدمات السيارات (HUSSAIN ALMUDAWIB AUTO SERVICES)', price: 'خدمات السيارات والزيوت والفلاتر', sub: 'سوق جدحفص • CR: 34518-1 • رقم إضافي: 38868807', img: '', phone: '97339466557', available: true },
+      { id: 716, cat: 'auto', name: 'حسن علي لخدمات السيارات (HASSAN ALI CARS SERVICES)', price: 'خدمات السيارات', sub: 'جدحفص (مجمع 425، طريق 2639، مبنى 1419) • CR: 67397-1 • رقم إضافي: 39199381', img: '', phone: '97339443302', available: true },
+      { id: 717, cat: 'auto', name: 'كراج ستار داريف (STAR DRIVE GARAGE)', price: 'صيانة وكراج سيارات', sub: 'سوق جدحفص • CR: 96047-24', img: '', phone: '97335329654', available: true },
+      { id: 718, cat: 'auto', name: 'إبراهيم عبدالحسين حسن القصاب (EBRAHIM ABDULHUSSAIN HASAN ALQASSAB)', price: 'ميكانيكا ولحام وإصلاحات المحركات', sub: 'سوق جدحفص • CR: 31789-1', img: '', phone: '97339668299', available: true },
+      { id: 719, cat: 'auto', name: 'ماري اوتو بارتس سيرفيس ذ.م.م (MARY AUTO PARTS SERVICE W.L.L)', price: 'قطع غيار وخدمات سيارات', sub: 'سوق جدحفص • CR: 103327-1', img: '', phone: '97339093011', available: true },
+      { id: 720, cat: 'auto', name: 'بوس أوتو ون كراج - إنفينيتي (BOSS AUTO ONE GARAGE / Infinity)', price: 'كراج وصيانة سيارات', sub: 'سوق جدحفص • CR: 57336-22 • للتواصل أيضاً: 338...', img: '', phone: '97338165695', available: true },
+      { id: 721, cat: 'auto', name: 'سمسم لقطع غيار السيارات (Simsim Auto Spare Parts)', price: 'قطع غيار وزجاج سيارات', sub: 'سوق جدحفص • CR: 70164-2 • هاتف: 17554880', img: '', phone: '97333087265', available: true },
+      { id: 722, cat: 'auto', name: '7 إيليفن لخدمات السيارات (7 E 11 AUTO SERVICES)', price: 'خدمات السيارات', sub: 'سوق جدحفص • هاتف: 17554880 • للتواصل أيضاً: 33087265', img: '', phone: '97333087265', available: true },
+      { id: 723, cat: 'auto', name: 'خدمات الحر لكهرباء السيارات (AL-HUR ELECTRICAL AUTO SERVICES)', price: 'كهرباء السيارات والزيوت والبطاريات', sub: 'سوق جدحفص • CR: 145545-1', img: '', phone: '97336964447', available: true },
+      { id: 724, cat: 'auto', name: 'كراج عيسى الزامل (ISA ALZAMEL GARAGE)', price: 'كراج وتبديل زيوت هافولين', sub: 'سوق جدحفص • CR: 85642-1 • أرقام ظاهرة: 33118860 / 39733119', img: '', phone: '97333118860', available: true },
+      { id: 725, cat: 'auto', name: 'خدمات المرجا للسيارات (Almarjah Auto Service)', price: 'خدمات السيارات', sub: 'سوق جدحفص • CR: 30164-4', img: '', phone: '97339531077', available: true },
+      { id: 726, cat: 'auto', name: 'المدينة الذهبية لخدمات السيارات (GOLDEN CITY AUTO SERVICES)', price: 'خدمات السيارات وتبديل زيوت هافولين', sub: 'سوق جدحفص • CR: 54351-5 (الرقم على اللافتة غير واضح بالكامل)', img: '', phone: '', available: true },
+      { id: 727, cat: 'auto', name: 'كراج حسن محمد الجد (HASAN MOHAMED AL JAD GARAGE)', price: 'كراج وإطارات كومهو (KUMHO TYRE)', sub: 'سوق جدحفص • CR: 54351-3 • للتواصل أيضاً: 36360799', img: '', phone: '97333018191', available: true },
+      { id: 728, cat: 'auto', name: 'مركز ماجد فيصل لقطع الغيار (MAJED FAISAL SPARE PARTS CENTRE)', price: 'قطع غيار سيارات', sub: 'سوق جدحفص • CR: 59330-3', img: '', phone: '97317466247', available: true },
+      { id: 729, cat: 'auto', name: 'كراج عيسى النكاس لخدمات السيارات (ALNAKAS GARAGE)', price: 'خدمات السيارات', sub: 'سوق جدحفص • CR: 33708-4 • للتواصل أيضاً: 17554401', img: '', phone: '97366697775', available: true },
+      { id: 730, cat: 'auto', name: 'مؤسسة الفجر لقطع غيار السيارات (AL FAJER SPARE PART)', price: 'قطع غيار وبطاريات سيارات (DYNEX)', sub: 'سوق جدحفص', img: '', phone: '97333884137', available: true },
+      { id: 731, cat: 'auto', name: 'كراج بلادي للسيارات (BILADI AUTO GARAGE)', price: 'كراج وخدمات سيارات', sub: 'سوق جدحفص • CR: 34884-4 • مبنى 1410-ب', img: '', phone: '97339675579', available: true },
+      { id: 732, cat: 'auto', name: 'عبدالله عيسى النكاس لخدمات السيارات وبيع قطع الغيار (ABDULLA ISA ALNAKAS AUTO SERVICE & SPARE PARTS)', price: 'خدمات السيارات وبيع قطع الغيار', sub: 'سوق جدحفص • CR: 106805-2', img: '', phone: '97333333379', available: true },
+      { id: 733, cat: 'auto', name: 'كراج الضغط العالي 313 (313 Performance Garage)', price: 'كراج وصيانة سيارات', sub: 'سوق جدحفص • للتواصل أيضاً: 32227547', img: '', phone: '97339470457', available: true },
+      { id: 734, cat: 'auto', name: 'كراج إي بي إس ماستر (EPS MASTER GARAGE)', price: 'صيانة وإصلاح التوجيه الكهربائي EPS', sub: 'سوق جدحفص • CR: 20640-8 • للتواصل أيضاً: 39691755', img: '', phone: '97338388177', available: true },
+      { id: 735, cat: 'auto', name: 'الكافل لقطع غيار السيارات (ALKAFIL AUTOPARTS)', price: 'قطع غيار سيارات', sub: 'سوق جدحفص • CR: 197320-1 • @ALKAFIL_PARTS', img: '', phone: '97337994979', available: true },
+      { id: 736, cat: 'auto', name: 'الطائر لقطع غيار السيارات (ALTAER AUTO PARTS)', price: 'قطع غيار سيارات', sub: 'سوق جدحفص (الرقم على اللافتة غير واضح بالكامل)', img: '', phone: '', available: true },
+      { id: 737, cat: 'auto', name: 'إم أند كيو مركز بيع قطع الغيار المستعملة ذ.م.م (M & Q SECOND HAND PARTS SALE CENTER W.L.L)', price: 'قطع غيار سيارات مستعملة', sub: 'مجمع 1012، طريق 1225، مبنى 1408 ب • CR: 174570-1 • رقم إضافي: 34225861', img: '', phone: '97334227518', available: true },
+      { id: 738, cat: 'auto', name: 'الفايز للتنجيدات (ALFAYEZ UPHOLSTERY)', price: 'تنجيد مقاعد السيارات والأثاث وجلسات عربية', sub: 'سوق جدحفص • CR: 13019-2', img: '', phone: '97332380569', available: true },
+      { id: 739, cat: 'auto', name: 'النخلاوي لقطع غيار السيارات (Al Nakhlawei Auto spare parts)', price: 'قطع غيار سيارات (تأسس 1974)', sub: 'سوق جدحفص • CR: 25550-1 • للتواصل أيضاً: 39463007 • @alnakhlawei_garage', img: '', phone: '97332115112', available: true },
+      { id: 740, cat: 'auto', name: 'سبيلر كراج (SPILLER GARAGE)', price: 'ميكانيكا سيارات وقطع غيار', sub: 'سوق جدحفص • @Spiller_garage', img: '', phone: '97334363838', available: true },
+      { id: 741, cat: 'auto', name: 'زهير لتنجيد السيارات (ZUHAIR CAR UPHOLSTERY)', price: 'تنجيد السيارات', sub: 'سوق جدحفص (بجانب مركز ماجد فيصل)', img: '', phone: '', available: true },
+      { id: 742, cat: 'auto', name: '4 إيلفن لقطع الغيار (FOUR ELEVEN SPARE PARTS)', price: 'قطع غيار سيارات وزيوت LIQUI MOLY', sub: 'سوق جدحفص • CR: 128707-2 • @4eleven_parts', img: '', phone: '97332269169', available: true },
+      { id: 743, cat: 'auto', name: 'لاسكا لاند لقطع غيار السيارات (LASKA LAND AUTO SPARE PARTS)', price: 'قطع غيار سيارات', sub: 'سوق جدحفص • CR: 126277-1 • للتواصل أيضاً: 33688080 • @Laska_land', img: '', phone: '97337755473', available: true },
+      { id: 744, cat: 'auto', name: 'سبيدي رايد لزينة السيارات (SPEEDY RIDE CAR ACCESSORIES)', price: 'زينة وإكسسوارات السيارات', sub: 'سوق جدحفص • @speedy_ride_', img: '', phone: '97336174368', available: true },
+      { id: 745, cat: 'auto', name: 'ويلز ماستر لخدمة السيارات (WHEELS MASTER AUTO SERVICE)', price: 'خدمة وصيانة السيارات', sub: 'سوق جدحفص • CR: 133350-02', img: '', phone: '97337322291', available: true },
+      { id: 746, cat: 'auto', name: 'ياسين للرديترات (YASEEN RADIATORS)', price: 'تشييش وتصليح وتبديل رديترات', sub: 'سوق جدحفص • CR: 13324-1', img: '', phone: '97339675969', available: true },
+      { id: 747, cat: 'auto', name: 'رايدنكس كراج (RIDENEX GARAGE)', price: 'كراج وصيانة سيارات', sub: 'سوق جدحفص • CR: 200403-1', img: '', phone: '97366393131', available: true },
+      { id: 748, cat: 'auto', name: 'غاليلو للمفاتيح (GALILEO KEYS)', price: 'نسخ وبرمجة المفاتيح المشفرة وأجهزة التحكم عن بعد وفتح السيارات', sub: 'طريق 14، مبنى 289 • CR: 51843-3 • @galileokeys_ • galileokeys@gmail.com', img: '', phone: '97335338753', available: true },
+      { id: 749, cat: 'auto', name: 'مغسلة ياسين للسيارات (YASEEN CAR WASH)', price: 'غسيل وتنظيف السيارات', sub: 'سوق جدحفص', img: '', phone: '97332320335', available: true },
+      { id: 750, cat: 'auto', name: 'خدمات ياسين للسيارات (YASEEN AUTO SERVICES)', price: 'زيوت، بطاريات، إطارات، فحص كمبيوتر، تكييف، إكزوزات، رديترات', sub: 'سوق جدحفص • رقم إضافي: 39118844', img: '', phone: '97339675969', available: true },
+      { id: 751, cat: 'auto', name: 'سكلي لقطع غيار السيارات (SKLY AUTO SPARE PARTS)', price: 'قطع غيار وبطاريات سيارات AMARON', sub: 'طريق 14، مبنى 291 • CR: 40634-2 • @sklyauto • رقم إضافي: 39147770', img: '', phone: '97317347770', available: true },
+      { id: 752, cat: 'auto', name: 'محلات جدحفص لخدمات السيارات (JIDHAFS AUTO SERVICE)', price: 'ميكانيكا، زيوت، تكييف، كهرباء، إصلاح مضخات، إكزوز', sub: 'سوق جدحفص • CR: 40163-4', img: '', phone: '97339896315', available: true },
+      { id: 753, cat: 'auto', name: 'سيد ماجد للرديترات (S. MAJED RADIATOR / SMR)', price: 'رديترات وقطع غيار وصيانة مركبات', sub: 'سوق جدحفص • CR: 36429-2', img: '', phone: '97339197491', available: true },
+      { id: 754, cat: 'auto', name: 'خدمات الحق للسيارات (AL HAQ AUTO SERVICES)', price: 'خدمات وصيانة السيارات', sub: 'سوق جدحفص • مبنى 275 • CR: 85411-3', img: '', phone: '', available: true },
+      { id: 755, cat: 'auto', name: 'كراج نشابكو للسيارات (NASHABCO CAR GARAGE)', price: 'ميكانيكي وكهربائي وتصليح مكيفات السيارات', sub: 'سوق جدحفص • CR: 167019-1 • @nashabco.garage', img: '', phone: '97366650888', available: true },
+      { id: 756, cat: 'auto', name: 'أولكس لخدمات السيارات (OLX AUTO SERVICES)', price: 'خدمات السيارات', sub: 'سوق جدحفص • CR: 126277-2 • @OLX.SERVICES', img: '', phone: '97339888810', available: true },
+      { id: 757, cat: 'auto', name: 'رضا حسن لخدمات السيارات', price: 'خدمات السيارات', sub: 'سوق جدحفص', img: '', phone: '97338381295', available: true }
+    ];
+
+    let activeCat = null;
+    let searchQuery = '';
+    let memoryCustom = [];
+    let memoryFavs = [];
+
+    function loadCustomItems() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(STORAGE_CUSTOM) : null;
+        return raw ? JSON.parse(raw) : memoryCustom;
+      } catch {
+        return memoryCustom;
+      }
+    }
+    function saveCustomItems(items) {
+      memoryCustom = items;
+      try {
+        if (window.localStorage) window.localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(items));
+      } catch {}
+    }
+    function getAllItems() {
+      return [...defaultItems, ...loadCustomItems()];
+    }
+    function loadFavs() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(STORAGE_FAVS) : null;
+        return raw ? JSON.parse(raw) : memoryFavs;
+      } catch {
+        return memoryFavs;
+      }
+    }
+    function saveFavs(favs) {
+      memoryFavs = favs;
+      try {
+        if (window.localStorage) window.localStorage.setItem(STORAGE_FAVS, JSON.stringify(favs));
+      } catch {}
+    }
+    function toggleFav(id) {
+      const favs = loadFavs();
+      const idx = favs.indexOf(id);
+      if (idx >= 0) favs.splice(idx, 1);
+      else favs.push(id);
+      saveFavs(favs);
+      renderCards();
+      renderFavs();
+    }
+
+    function openCategory(catId) {
+      activeCat = catId;
+      document.getElementById('view-categories').classList.add('hidden');
+      document.getElementById('view-shops').classList.remove('hidden');
+      renderCards();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showCategoriesGrid() {
+      activeCat = null;
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      document.getElementById('view-shops').classList.add('hidden');
+      document.getElementById('view-categories').classList.remove('hidden');
+      renderCatsGrid();
+    }
+
+    function renderCatsGrid() {
+      const items = getAllItems();
+      const grid = document.getElementById('catsGrid');
+      const total = items.length;
+      const cardsHtml = CATEGORIES.map(c => {
+        const cnt = items.filter(i => i.cat === c.id).length;
+        return `
+          <button class="cat-tile" data-cat="${c.id}">
+            <span class="tile-ico">${c.icon}</span>
+            <span class="tile-title">${c.label}</span>
+            <span class="tile-count">${cnt} ${cnt === 1 ? 'محل' : 'محلات'}</span>
+          </button>
+        `;
+      }).join('');
+
+      const allTileHtml = `
+        <button class="cat-tile tile-all" data-cat="all">
+          <div class="tile-left">
+            <span class="tile-ico">🏪</span>
+            <span class="tile-title">عرض جميع المحلات</span>
+          </div>
+          <span class="tile-count">${total} محل</span>
+        </button>
+      `;
+
+      grid.innerHTML = cardsHtml + allTileHtml;
+      grid.querySelectorAll('.cat-tile').forEach(btn => {
+        btn.addEventListener('click', () => openCategory(btn.dataset.cat));
+      });
+    }
+
+    function cardHTML(item, favs) {
+      const isFav = favs.includes(item.id);
+      const hasPhone = Boolean(item.phone && item.phone.trim());
+      const cleanPhone = hasPhone ? item.phone.replace(/\D/g, '') : '';
+      const callHref = hasPhone ? `tel:+${cleanPhone}` : '#';
+      const waMsg = encodeURIComponent(`السلام عليكم، تواصلت معكم عبر دليل سوق جدحفص بخصوص: ${item.name}`);
+      const waHref = hasPhone ? `https://wa.me/${cleanPhone}?text=${waMsg}` : '#';
+
+      return `
+        <article class="card">
+          <div class="card-top">
+            <div>
+              <div class="card-title">${item.name}</div>
+              <span class="card-cat">${CAT_LABELS[item.cat] || item.cat}</span>
+            </div>
+            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav(${item.id})" aria-label="المفضلة">
+              ${isFav ? '❤️' : '🤍'}
+            </button>
+          </div>
+          ${item.price ? `<div class="card-price">${item.price}</div>` : ''}
+          ${item.sub ? `<div class="card-sub">${item.sub}</div>` : ''}
+          <div class="card-actions">
+            ${hasPhone ? `
+              <a class="btn btn-call" href="${callHref}">اتصال مباشر</a>
+              <a class="btn btn-wa" href="${waHref}" target="_blank" rel="noopener">واتساب</a>
+            ` : `
+              <span class="btn btn-disabled">لا يوجد رقم مضاف حالياً</span>
+            `}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCards() {
+      const items = getAllItems();
+      const favs = loadFavs();
+      const q = searchQuery.trim().toLowerCase();
+      const effectiveCat = q ? (activeCat || 'all') : (activeCat || 'all');
+
+      const filtered = items.filter(item => {
+        const matchCat = effectiveCat === 'all' || item.cat === effectiveCat;
+        const matchQ = !q ||
+          (item.name || '').toLowerCase().includes(q) ||
+          (item.sub || '').toLowerCase().includes(q) ||
+          (item.price || '').toLowerCase().includes(q) ||
+          (item.phone || '').includes(q);
+        return matchCat && matchQ;
+      });
+
+      const titleText = q && !activeCat
+        ? `نتائج البحث: "${searchQuery.trim()}"`
+        : (effectiveCat === 'all' ? 'جميع المحلات' : CAT_LABELS[effectiveCat]);
+
+      document.getElementById('sectionTitle').textContent = titleText;
+      document.getElementById('countPill').textContent = filtered.length;
+
+      const list = document.getElementById('cardsList');
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="empty">لا توجد محلات مضافة في هذا القسم حالياً.</div>`;
+      } else {
+        list.innerHTML = filtered.map(i => cardHTML(i, favs)).join('');
+      }
+    }
+
+    function renderFavs() {
+      const favs = loadFavs();
+      const items = getAllItems().filter(i => favs.includes(i.id));
+      document.getElementById('favCountPill').textContent = items.length;
+      const list = document.getElementById('favsList');
+      if (items.length === 0) {
+        list.innerHTML = `<div class="empty">لم تضف أي محل إلى المفضلة بعد. اضغط على القلب في أي بطاقة لحفظها هنا.</div>`;
+      } else {
+        list.innerHTML = items.map(i => cardHTML(i, favs)).join('');
+      }
+    }
+
+    document.getElementById('btnBackToCats').addEventListener('click', showCategoriesGrid);
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-home').classList.toggle('hidden', tab !== 'home');
+        document.getElementById('tab-favs').classList.toggle('hidden', tab !== 'favs');
+        document.getElementById('tab-admin').classList.toggle('hidden', tab !== 'admin');
+        if (tab === 'home') showCategoriesGrid();
+        if (tab === 'favs') renderFavs();
+      });
+    });
+
+    document.getElementById('searchInput').addEventListener('input', e => {
+      searchQuery = e.target.value;
+      if (searchQuery.trim()) {
+        document.getElementById('view-categories').classList.add('hidden');
+        document.getElementById('view-shops').classList.remove('hidden');
+        renderCards();
+      } else if (!activeCat) {
+        showCategoriesGrid();
+      } else {
+        renderCards();
+      }
+    });
+
+    document.getElementById('btnUnlockAdmin').addEventListener('click', () => {
+      const pin = document.getElementById('adminPin').value.trim();
+      if (pin === ADMIN_CODE) {
+        document.getElementById('adminLockBox').classList.add('hidden');
+        document.getElementById('adminPanel').classList.remove('hidden');
+      } else {
+        alert('الرمز غير صحيح');
+      }
+    });
+
+    document.getElementById('btnAddItem').addEventListener('click', () => {
+      const name = document.getElementById('newName').value.trim();
+      if (!name) return alert('يرجى كتابة اسم المحل');
+      let phone = document.getElementById('newPhone').value.replace(/\D/g, '');
+      if (phone && !phone.startsWith('973') && phone.length === 8) phone = '973' + phone;
+
+      const custom = loadCustomItems();
+      custom.push({
+        id: Date.now(),
+        cat: document.getElementById('newCat').value,
+        name,
+        price: document.getElementById('newPrice').value.trim(),
+        sub: document.getElementById('newSub').value.trim() || 'سوق جدحفص',
+        img: '',
+        phone,
+        available: true
+      });
+      saveCustomItems(custom);
+      document.getElementById('newName').value = '';
+      document.getElementById('newPrice').value = '';
+      document.getElementById('newSub').value = '';
+      document.getElementById('newPhone').value = '';
+      renderCatsGrid();
+      if (activeCat) renderCards();
+      alert('تمت إضافة المحل بنجاح وحفظه في جهازك');
+    });
+
+    document.getElementById('btnExportJson').addEventListener('click', () => {
+      const text = JSON.stringify(getAllItems(), null, 2);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          alert('تم نسخ القائمة بالكامل إلى الحافظة');
+        }).catch(() => {
+          prompt('انسخ القائمة من هنا:', text);
+        });
+      } else {
+        prompt('انسخ القائمة من هنا:', text);
+      }
+    });
+
+    document.getElementById('btnResetLocal').addEventListener('click', () => {
+      if (confirm('هل تريد مسح الإضافات المحلية فقط؟ (المحلات المثبتة في الكود لن تتأثر)')) {
+        try {
+          if (window.localStorage) localStorage.removeItem(STORAGE_CUSTOM);
+        } catch {}
+        memoryCustom = [];
+        renderCatsGrid();
+        if (activeCat) renderCards();
+        alert('تم المسح');
+      }
+    });
+
+    function loadGoldPrice() {
+      const setVals = (g24, note) => {
+        const el24 = document.getElementById('g24');
+        const el21 = document.getElementById('g21');
+        const el18 = document.getElementById('g18');
+        const elUp = document.getElementById('gold-updated');
+        if (el24) el24.textContent = g24.toFixed(2);
+        if (el21) el21.textContent = (g24 * 21 / 24).toFixed(2);
+        if (el18) el18.textContent = (g24 * 18 / 24).toFixed(2);
+        if (elUp) elUp.textContent = note;
+      };
+      setVals(32.50, 'تقديري • د.ب');
+      if (typeof fetch === 'function') {
+        fetch('https://api.gold-api.com/price/XAU')
+          .then(res => res.ok ? res.json() : Promise.reject())
+          .then(data => {
+            const usdPerOz = Number(data && data.price);
+            if (usdPerOz > 0) {
+              const bhdPerGram24 = (usdPerOz / 31.1034768) * 0.376;
+              setVals(bhdPerGram24, 'مباشر • د.ب');
+            }
+          })
+          .catch(() => {});
+      }
+    }
+
+    try { renderCatsGrid(); } catch (e) { console.error(e); }
+    try { loadGoldPrice(); } catch (e) { console.error(e); }
+
+    try {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
+    } catch {}
+  </script>
+</body>
+</html>
