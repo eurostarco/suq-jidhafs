@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل سوق جدحفص</title>
+  <style>
+    :root {
+      --green: #0f766e;
+      --green-dark: #115e59;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --gold-bg: #fef9c3;
+      --gold-border: #fde047;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      background: linear-gradient(135deg, var(--green-dark), var(--green));
+      color: #fff;
+      padding: 20px 16px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      background: rgba(255,255,255,0.16);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .gold-box {
+      margin: 16px 0;
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .gold-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .gold-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      border: 1px solid #fef08a;
+    }
+    .gold-price { font-size: 20px; font-weight: 800; margin-top: 4px; }
+    .search-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 15px;
+      background: #fff;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 18px 0 10px;
+    }
+    .count-pill {
+      background: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .cat-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: right;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .cat-btn.active {
+      border-color: var(--green);
+      background: #f0fdfa;
+      color: var(--green-dark);
+    }
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .item-meta { color: var(--muted); font-size: 13px; margin-top: 6px; }
+    .disclaimer {
+      margin: 22px 0 32px;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px dashed #cbd5e1;
+      background: #fff;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <h1 style="margin:0;font-size:24px;">دليل سوق جدحفص</h1>
+          <div style="opacity:.9;font-size:14px;margin-top:4px;">بإشراف أبوجهاد • مملكة البحرين</div>
+        </div>
+        <div class="badge">مبادرة مجانية 100%</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="gold-box">
+      <div style="display:flex;justify-content:space-between;font-weight:700;">
+        <span>أسعار الذهب التقريبية (د.ب / جرام)</span>
+        <span>البحرين</span>
+      </div>
+      <div class="gold-grid">
+        <div class="gold-card"><div>عيار 24</div><div class="gold-price">32.50</div></div>
+        <div class="gold-card"><div>عيار 21</div><div class="gold-price">28.44</div></div>
+        <div class="gold-card"><div>عيار 18</div><div class="gold-price">24.38</div></div>
+      </div>
+      <div style="font-size:12px;color:#713f12;margin-top:8px;">
+        الأسعار استرشادية وتختلف حسب المصنعية في محلات الذهب.
+      </div>
+    </section>
+
+    <section class="search-box">
+      <input id="searchInput" type="search" placeholder="ابحث باسم المحل أو الرقم أو النشاط..." />
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 style="margin:0;font-size:18px;">أقسام السوق</h2>
+        <span id="catsCount" class="count-pill">9 أقسام</span>
+      </div>
+      <div id="catsGrid" class="cats-grid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2 style="margin:0;font-size:18px;">المحلات</h2>
+        <span id="itemsCount" class="count-pill">0 محل</span>
+      </div>
+      <div id="itemsGrid" class="items-grid"></div>
+    </section>
+
+    <section class="disclaimer">
+      <strong>إخلاء مسؤولية:</strong> دليل سوق جدحفص مبادرة مجتمعية مجانية 100% وغير تجارية بإشراف <strong>أبوجهاد</strong>، لا نتقاضى أي عمولات ولا ننوب عن المحلات. يرجى التحقق مباشرة من الأسعار والتوفر مع أصحاب المحلات قبل الشراء.
+    </section>
+  </main>
+
+  <script>
+    const CATEGORIES = [
+      { id: "all", label: "الكل" },
+      { id: "fish", label: "الأسماك والروبيان" },
+      { id: "jewelry", label: "المجوهرات والذهب" },
+      { id: "meat", label: "اللحوم الطازجة" },
+      { id: "produce", label: "الخضروات والفواكه" },
+      { id: "food", label: "المطاعم والمخابز" },
+      { id: "auto", label: "السيارات والدراجات" },
+      { id: "electronics", label: "الإلكترونيات والهواتف والأدوات الكهربائية" },
+      { id: "services", label: "خدمات ومتنوعة" }
+    ];
+
+    // أضف بيانات المحلات هنا بصيغة { id, name, category, phone, note }
+    const defaultItems = [];
+
+    let activeCategory = "all";
+
+    function renderCatsGrid() {
+      const grid = document.getElementById("catsGrid");
+      const countEl = document.getElementById("catsCount");
+      if (!grid) return;
+
+      const visibleCats = CATEGORIES.filter(c => c.id !== "all");
+      if (countEl) countEl.textContent = `${visibleCats.length} أقسام`;
+
+      grid.innerHTML = CATEGORIES.map(cat => `
+        <button
+          type="button"
+          class="cat-btn ${activeCategory === cat.id ? "active" : ""}"
+          data-cat="${cat.id}"
+        >
+          ${cat.label}
+        </button>
+      `).join("");
+
+      grid.querySelectorAll(".cat-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat;
+          renderCatsGrid();
+          renderItems();
+        });
+      });
+    }
+
+    function renderItems() {
+      const grid = document.getElementById("itemsGrid");
+      const countEl = document.getElementById("itemsCount");
+      const q = (document.getElementById("searchInput")?.value || "").trim().toLowerCase();
+
+      const items = Array.isArray(defaultItems) ? defaultItems : [];
+      const filtered = items.filter(item => {
+        const matchCat = activeCategory === "all" || item.category === activeCategory;
+        const hay = `${item.name || ""} ${item.phone || ""} ${item.note || ""}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        return matchCat && matchQ;
+      });
+
+      if (countEl) countEl.textContent = `${filtered.length} محل`;
+      if (!grid) return;
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="item-card">لا توجد محلات معروضة حالياً في هذا القسم. أضف بياناتك في <code>defaultItems</code>.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => `
+        <article class="item-card">
+          <div style="font-weight:700;">${item.name || "محل"}</div>
+          <div class="item-meta">${item.note || ""}</div>
+          ${item.phone ? `<div class="item-meta">هاتف: ${item.phone}</div>` : ""}
+        </article>
+      `).join("");
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCatsGrid();
+      renderItems();
+      const input = document.getElementById("searchInput");
+      if (input) input.addEventListener("input", renderItems);
+    });
+  </script>
+</body>
+</html>
