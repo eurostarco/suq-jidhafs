@@ -542,6 +542,15 @@
           <button class="btn btn-outline" id="btnExportJson">نسخ القائمة</button>
           <button class="btn btn-danger" id="btnResetLocal">مسح الإضافات المحلية</button>
         </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
+        <h3>إدارة وتعديل المحلات الموجودة (إضافة رقم / تعديل / حذف)</h3>
+        <div class="field">
+          <label for="adminSearch">ابحث عن محل لتعديله أو حذفه</label>
+          <input type="search" id="adminSearch" placeholder="اكتب اسم المحل أو جزء منه..." />
+        </div>
+        <div id="adminShopsList" class="cards" style="max-height:360px;overflow-y:auto;padding-left:2px;"></div>
       </div>
     </section>
 
@@ -1161,6 +1170,7 @@
       if (pin === ADMIN_CODE) {
         document.getElementById('adminLockBox').classList.add('hidden');
         document.getElementById('adminPanel').classList.remove('hidden');
+        renderAdminShopsList();
       } else {
         const msg = document.createElement('div');
         msg.style.cssText = 'color:#dc2626;font-size:0.85rem;margin-top:6px;text-align:center;font-weight:700;';
@@ -1217,6 +1227,7 @@
         document.getElementById('newPhone').value = '';
         renderCatsGrid();
         if (activeCat) renderCards();
+        renderAdminShopsList();
         showAdminMsg('✅ تم حفظ المحل في Google Sheets وسيظهر للجميع فوراً!');
       } catch (err) {
         const custom = loadCustomItems();
@@ -1224,12 +1235,86 @@
         saveCustomItems(custom);
         renderCatsGrid();
         if (activeCat) renderCards();
+        renderAdminShopsList();
         showAdminMsg('⚠️ تعذر الاتصال بالجدول — تم الحفظ محلياً مؤقتاً', true);
       } finally {
         btn.disabled = false;
         btn.textContent = '➕ إضافة المحل للجميع';
       }
     });
+
+    // رسم قائمة المحلات داخل لوحة الإدارة مع أزرار التعديل والحذف
+    function renderAdminShopsList() {
+      const list = document.getElementById('adminShopsList');
+      if (!list) return;
+      const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
+      const items = getAllItems().filter(i =>
+        !q ||
+        (i.name || '').toLowerCase().includes(q) ||
+        (i.phone || '').includes(q)
+      );
+
+      if (items.length === 0) {
+        list.innerHTML = `<div class="empty">لا توجد محلات مطابقة للبحث.</div>`;
+        return;
+      }
+
+      list.innerHTML = items.slice(0, 40).map(item => `
+        <div class="card" style="padding:10px;gap:6px;">
+          <div style="font-weight:800;font-size:0.9rem;">${item.name}</div>
+          <div style="font-size:0.78rem;color:var(--muted);">
+            ${CAT_LABELS[item.cat] || item.cat} • رقم: ${item.phone || 'غير مضاف'}
+          </div>
+          <div class="card-actions" style="margin-top:2px;">
+            <button type="button" class="btn btn-outline" style="padding:6px;font-size:0.8rem;" onclick="editShopInAdmin(${item.id})">✏️ تعديل / إضافة رقم</button>
+            <button type="button" class="btn btn-danger" style="padding:6px;font-size:0.8rem;" onclick="deleteShopInAdmin(${item.id})">🗑️ حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // تعبئة بيانات المحل في النموذج لتعديله أو إضافة رقم هاتف له
+    window.editShopInAdmin = function (id) {
+      const item = getAllItems().find(i => String(i.id) === String(id));
+      if (!item) return;
+      document.getElementById('newCat').value = item.cat || 'services';
+      document.getElementById('newName').value = item.name || '';
+      document.getElementById('newPrice').value = item.price || '';
+      document.getElementById('newSub').value = item.sub || '';
+      document.getElementById('newPhone').value = (item.phone || '').replace(/^973/, '');
+      document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
+      showAdminMsg('✏️ تم تعبئة بيانات المحل فوق — عدّل الرقم واضغط إضافة لحفظ التحديث');
+    };
+
+    // حذف محل من القائمة المحلية ومن Google Sheets
+    window.deleteShopInAdmin = async function (id) {
+      const idxDef = defaultItems.findIndex(i => String(i.id) === String(id));
+      if (idxDef >= 0) defaultItems.splice(idxDef, 1);
+
+      const custom = loadCustomItems().filter(i => String(i.id) !== String(id));
+      saveCustomItems(custom);
+
+      renderCatsGrid();
+      if (activeCat) renderCards();
+      renderAdminShopsList();
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', id })
+        });
+        showAdminMsg('🗑️ تم حذف المحل من الدليل ومن Google Sheets');
+      } catch {
+        showAdminMsg('🗑️ تم حذف المحل محلياً');
+      }
+    };
+
+    const adminSearchInput = document.getElementById('adminSearch');
+    if (adminSearchInput) {
+      adminSearchInput.addEventListener('input', renderAdminShopsList);
+    }
 
     document.getElementById('btnExportJson').addEventListener('click', () => {
       const text = JSON.stringify(getAllItems(), null, 2);
