@@ -1,1 +1,9 @@
-.well-known/assetlinks.json
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.eurostarco.twa",
+        "sha256_cert_fingerprints": ["B1:11:C1:B7:00:F5:E5:45:12:08:43:19:2D:6A:79:36:0B:AE:81:B3:E9:CF:AA:A6:E4:C9:81:36:5C:1E:12:49"]
+      }
+    }]
+
