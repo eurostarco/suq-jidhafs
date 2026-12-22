@@ -510,7 +510,7 @@
       </div>
 
       <div class="admin-box hidden" id="adminPanel">
-        <h3>إضافة محل جديد (يُحفظ في Google Sheets ويظهر للجميع)</h3>
+        <h3>إضافة أو تعديل محل (يُحفظ في Google Sheets ويظهر للجميع)</h3>
         <div id="adminMsg" class="admin-msg hidden"></div>
         <div class="field">
           <label>القسم</label>
@@ -583,6 +583,7 @@
     const ADMIN_CODE = '1470';
     const STORAGE_CUSTOM = 'suq_jidhafs_custom_items_v3';
     const STORAGE_FAVS = 'suq_jidhafs_favs_v3';
+    const STORAGE_DELETED = 'suq_jidhafs_deleted_ids_v3';
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzeVncNVrd6h-mWB1d7FRXWcse7GmKYhyiDpJo3SC8j-Y83XNvUpzEy64N1hwJZ1Vv6/exec';
 
     const CATEGORIES = [
@@ -600,7 +601,6 @@
     const CAT_LABELS = Object.fromEntries(CATEGORIES.map(c => [c.id, c.icon + ' ' + c.label]));
 
     const defaultItems = [
-      // ================= قسم الأسماك والروبيان =================
       { id: 101, cat: 'fish', name: 'سيد محمد وسيد فيصل لبيع الأسماك', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص • للتواصل أيضاً: 34559133', img: '', phone: '97333497088', available: true },
       { id: 102, cat: 'fish', name: 'سيد مصطفى لبيع الأسماك', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97339255066', available: true },
       { id: 103, cat: 'fish', name: 'أسماك أبو الهيبة', price: 'أسماك بحرينية طازجة', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97339252963', available: true },
@@ -620,7 +620,6 @@
       { id: 117, cat: 'fish', name: 'أبو دانة للأسماك والربيان (ABO DANA FISH)', price: 'أسماك وربيان طازج', sub: 'سوق جدحفص • @asmak_bo_dana (إنستغرام وتيك توك)', img: '', phone: '97333330259', available: true },
       { id: 118, cat: 'fish', name: 'ماجد زين لبيع الأسماك والروبيان', price: 'أسماك وروبيان طازج', sub: 'سوق جدحفص - فرشة الأسماك', img: '', phone: '97339548482', available: true },
 
-      // ================= قسم المجوهرات والذهب =================
       { id: 201, cat: 'jewelry', name: 'مجوهرات الأجيال', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @ALAJYAL.JEWELERY • للتواصل أيضاً: 36668122', img: '', phone: '97317554494', available: true },
       { id: 202, cat: 'jewelry', name: 'مجوهرات الميلاد (ALMILAD)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @almiladgold', img: '', phone: '97339444912', available: true },
       { id: 203, cat: 'jewelry', name: 'مجوهرات ريماس (REMAS)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • @remas_jewels', img: '', phone: '97333307011', available: true },
@@ -666,7 +665,6 @@
       { id: 243, cat: 'jewelry', name: 'مجوهرات الصيرفي (Alsairafi)', price: 'صياغة الذهب والمجوهرات', sub: 'سوق جدحفص', img: '', phone: '', available: true },
       { id: 244, cat: 'jewelry', name: 'مجوهرات هيرات السراج (Hayrat Al Sarraj Jewelry)', price: 'ذهب ومجوهرات', sub: 'سوق جدحفص • CR: 12282-9', img: '', phone: '', available: true },
 
-      // ================= قسم اللحوم الطازجة =================
       { id: 301, cat: 'meat', name: 'طه القصاب لبيع اللحوم', price: 'لحوم طازجة', sub: 'سوق جدحفص', img: '', phone: '97339224057', available: true },
       { id: 302, cat: 'meat', name: 'مزارع سعيد البقالي', price: 'لحوم طازجة', sub: 'سوق جدحفص', img: '', phone: '97335400330', available: true },
       { id: 303, cat: 'meat', name: 'مزرعة محمود البقالي', price: 'لحوم طازجة', sub: 'سوق جدحفص', img: '', phone: '97339404199', available: true },
@@ -681,7 +679,6 @@
       { id: 312, cat: 'meat', name: 'ملحمة تغريد للتجارة (TAGHREED BUTCHERY FOR TRADING)', price: 'لحوم ودجاج طازج', sub: 'سوق جدحفص (مجمع 433، طريق 14) • @taghreed_square • @Mahmood_maam', img: '', phone: '97338386062', available: true },
       { id: 313, cat: 'meat', name: 'بوابة القصاب لبيع الدجاج الطازج والمثلج', price: 'دجاج طازج ومثلج', sub: 'سوق جدحفص', img: '', phone: '97333112335', available: true },
 
-      // ================= قسم المطاعم والمخابز =================
       { id: 401, cat: 'food', name: 'العاشوري (سفرة العاشوري للتموين)', price: 'تموين وولائم ومأكولات', sub: 'جدحفص (بجانب مركز شباب جدحفص)', img: '', phone: '97317382347', available: true },
       { id: 402, cat: 'food', name: 'مطعم مشويات باب الفرج', price: 'مشويات ومأكولات', sub: 'سوق جدحفص • @babalfaraj_bh • للتواصل أيضاً: 36979474', img: '', phone: '97317551282', available: true },
       { id: 403, cat: 'food', name: 'ولائم أبو الهيبة', price: 'ولائم ومأكولات', sub: 'سوق جدحفص', img: '', phone: '97333533849', available: true },
@@ -751,7 +748,6 @@
       { id: 467, cat: 'food', name: 'مخابز المنار (Al Manar Bakeries)', price: 'مخبز وحلويات ومعجنات', sub: 'سوق جدحفص', img: '', phone: '97317555535', available: true },
       { id: 468, cat: 'food', name: 'راهي للمأكولات التركية (Rahi Turkish Food)', price: 'مطعم ومأكولات تركية ومشويات', sub: 'سوق جدحفص • @rahi.turkish.food • رقم إضافي: 32309080', img: '', phone: '97317555861', available: true },
 
-      // ================= قسم الحرفيون والصيانة =================
       { id: 601, cat: 'craft', name: 'ميلون مون للديكور ذ.م.م (Milon Moon Decor W.L.L)', price: 'ديكور وتصميم داخلي', sub: 'سوق جدحفص', img: '', phone: '97333718504', available: true },
       { id: 602, cat: 'craft', name: 'عبدالله علي البقالي للمقاولات (Abdullah Ali Albaqqali Contracting)', price: 'مقاولات عامة', sub: 'سوق جدحفص', img: '', phone: '97333349888', available: true },
       { id: 603, cat: 'craft', name: 'المنار للهندسة (Manar Engineering)', price: 'تصميم وإشراف هندسي', sub: 'سوق جدحفص • Lic: EPP BN 99', img: '', phone: '97317553778', available: true },
@@ -761,7 +757,6 @@
       { id: 607, cat: 'craft', name: 'الأسمر للمقاولات (Al Asmar Building Contracting)', price: 'مقاولات بناء', sub: 'سوق جدحفص • رقم إضافي: 33324443 • CR: 90171-3', img: '', phone: '97339474909', available: true },
       { id: 608, cat: 'craft', name: 'مقاولات الجناح السريع (Al Janah Al Sareea Construction)', price: 'مقاولات بناء وصيانة', sub: 'سوق جدحفص • رقم إضافي: 39474909', img: '', phone: '97336555124', available: true },
 
-      // ================= قسم البرادات والخدمات =================
       { id: 901, cat: 'services', name: 'مؤسسة زهرة جاسم محمد مكي (Zahra Jassim Mohammed Makki Est.)', price: 'مواد غذائية وتجارة', sub: 'سوق جدحفص', img: '', phone: '97339597763', available: true },
       { id: 902, cat: 'services', name: 'أسواق الركن الأخضر ذ.م.م (Green Corner Market W.L.L)', price: 'سوبرماركت ومواد غذائية', sub: 'سوق جدحفص', img: '', phone: '97333658467', available: true },
       { id: 903, cat: 'services', name: 'ميلون مون لخدمات دعم الأعمال ذ.م.م (Milon Moon Business Support)', price: 'خدمات دعم الأعمال', sub: 'سوق جدحفص', img: '', phone: '97333718504', available: true },
@@ -813,7 +808,6 @@
       { id: 949, cat: 'services', name: 'شركة دولفين للاستشارات ذ.م.م (Dolphin Consultancy Co.)', price: 'استشارات أعمال', sub: 'سوق جدحفص', img: '', phone: '97317674576', available: true },
       { id: 950, cat: 'services', name: 'سوبرماركت الحلي (Al Helli Supermarket)', price: 'سوبرماركت ومواد غذائية', sub: 'سوق جدحفص • دائماً الأقرب إليكم', img: '', phone: '', available: true },
 
-      // ================= قسم الخضروات والفواكه =================
       { id: 501, cat: 'dates', name: 'سيد سعيد لبيع الفواكه الطازجة', price: 'فواكه طازجة', sub: 'سوق جدحفص', img: '', phone: '97333776561', available: true },
       { id: 502, cat: 'dates', name: 'البقالي لبيع الفواكه البحرينية', price: 'فواكه بحرينية', sub: 'سوق جدحفص', img: '', phone: '97333778852', available: true },
       { id: 503, cat: 'dates', name: 'مملكة الفواكه الطازجة', price: 'فواكه طازجة', sub: 'سوق جدحفص', img: '', phone: '97336794060', available: true },
@@ -824,7 +818,6 @@
       { id: 508, cat: 'dates', name: 'عادل أحمد عباس (ADEL AHMED ABBAS)', price: 'خضروات وفواكه', sub: 'سوق جدحفص • للتواصل أيضاً: 37254042', img: '', phone: '97336711997', available: true },
       { id: 509, cat: 'dates', name: 'كنز الولاء (Kanz Alwala)', price: 'فواكه وخضروات طازجة', sub: 'سوق جدحفص • @k_alwala', img: '', phone: '97333339001', available: true },
 
-      // ================= قسم خدمات السيارات والدراجات النارية =================
       { id: 701, cat: 'auto', name: 'الوحش الذكي لقطع الغيار (SMART MONSTER AUTO PARTS)', price: 'قطع غيار سيارات (تويوتا ولكزس)', sub: 'سوق جدحفص • @smart_monster_auto_parts • أرقام ظاهرة: 38513701 / 33781922', img: '', phone: '97338513701', available: true },
       { id: 702, cat: 'auto', name: 'الدقة لزينة السيارات (ALDUQQA)', price: 'غسيل وتنظيف وتلميع وتنجيد وعازل حراري', sub: 'سوق جدحفص • @alduqqa • CR: 90451-1', img: '', phone: '97333755441', available: true },
       { id: 703, cat: 'auto', name: 'أرض الحر لكهرباء السيارات (AL HUR LAND AUTO ELECTRICAL SERVICES)', price: 'كهرباء السيارات', sub: 'سوق جدحفص • CR: 185608-1 • أرقام: 33956311 / 39669235', img: '', phone: '97339727775', available: true },
@@ -883,7 +876,6 @@
       { id: 756, cat: 'auto', name: 'أولكس لخدمات السيارات (OLX AUTO SERVICES)', price: 'خدمات السيارات', sub: 'سوق جدحفص • CR: 126277-2 • @OLX.SERVICES', img: '', phone: '97339888810', available: true },
       { id: 757, cat: 'auto', name: 'رضا حسن لخدمات السيارات', price: 'خدمات السيارات', sub: 'سوق جدحفص', img: '', phone: '97338381295', available: true },
 
-      // ================= قسم الإلكترونيات والهواتف والأدوات الكهربائية =================
       { id: 801, cat: 'electronics', name: 'نوح كمبيوتر (NOOH COMPUTER)', price: 'أجهزة كمبيوتر ولابتوب وطابعات وأحبار ليزر وصيانة', sub: 'سوق جدحفص • CR: 43337-1 • @nooh_computer • أرضي: 17554146', img: '', phone: '97338983448', available: true },
       { id: 802, cat: 'electronics', name: 'دريم فون (Dream Phone)', price: 'بيع وشراء وصيانة الهواتف', sub: 'سوق جدحفص • @Dreampfone', img: '', phone: '97333331272', available: true },
       { id: 803, cat: 'electronics', name: 'سماء الولاء للتجارة العامة (SAMAA ALWALA GENERAL TRADING)', price: 'أدوات كهربائية وسباكة ومعدات وتجارة عامة', sub: 'الديه، طريق 14، مجمع 414، مبنى 159 • CR: 18679-37', img: '', phone: '97334308649', available: true },
@@ -919,6 +911,8 @@
     let searchQuery = '';
     let memoryCustom = [];
     let memoryFavs = [];
+    let memoryDeleted = [];
+    let editingId = null;
 
     function setSyncStatus(state, text) {
       const dot = document.getElementById('syncDot');
@@ -938,13 +932,24 @@
       setTimeout(() => box.classList.add('hidden'), 4000);
     }
 
+    function loadDeletedIds() {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(STORAGE_DELETED) : null;
+        return raw ? JSON.parse(raw) : memoryDeleted;
+      } catch { return memoryDeleted; }
+    }
+    function saveDeletedIds(ids) {
+      memoryDeleted = ids;
+      try {
+        if (window.localStorage) window.localStorage.setItem(STORAGE_DELETED, JSON.stringify(ids));
+      } catch {}
+    }
+
     function loadCustomItems() {
       try {
         const raw = window.localStorage ? window.localStorage.getItem(STORAGE_CUSTOM) : null;
         return raw ? JSON.parse(raw) : memoryCustom;
-      } catch {
-        return memoryCustom;
-      }
+      } catch { return memoryCustom; }
     }
     function saveCustomItems(items) {
       memoryCustom = items;
@@ -952,16 +957,24 @@
         if (window.localStorage) window.localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(items));
       } catch {}
     }
+
     function getAllItems() {
-      return [...defaultItems, ...loadCustomItems()];
+      const deleted = new Set(loadDeletedIds().map(String));
+      const all = [...defaultItems, ...loadCustomItems()];
+      const seen = new Set();
+      return all.filter(item => {
+        const idStr = String(item.id);
+        if (deleted.has(idStr) || seen.has(idStr)) return false;
+        seen.add(idStr);
+        return true;
+      });
     }
+
     function loadFavs() {
       try {
         const raw = window.localStorage ? window.localStorage.getItem(STORAGE_FAVS) : null;
         return raw ? JSON.parse(raw) : memoryFavs;
-      } catch {
-        return memoryFavs;
-      }
+      } catch { return memoryFavs; }
     }
     function saveFavs(favs) {
       memoryFavs = favs;
@@ -1084,11 +1097,9 @@
       document.getElementById('countPill').textContent = filtered.length;
 
       const list = document.getElementById('cardsList');
-      if (filtered.length === 0) {
-        list.innerHTML = `<div class="empty">لا توجد محلات مضافة في هذا القسم حالياً.</div>`;
-      } else {
-        list.innerHTML = filtered.map(i => cardHTML(i, favs)).join('');
-      }
+      list.innerHTML = filtered.length === 0
+        ? `<div class="empty">لا توجد محلات مضافة في هذا القسم حالياً.</div>`
+        : filtered.map(i => cardHTML(i, favs)).join('');
     }
 
     function renderFavs() {
@@ -1096,28 +1107,36 @@
       const items = getAllItems().filter(i => favs.includes(i.id));
       document.getElementById('favCountPill').textContent = items.length;
       const list = document.getElementById('favsList');
-      if (items.length === 0) {
-        list.innerHTML = `<div class="empty">لم تضف أي محل إلى المفضلة بعد. اضغط على القلب في أي بطاقة لحفظها هنا.</div>`;
-      } else {
-        list.innerHTML = items.map(i => cardHTML(i, favs)).join('');
-      }
+      list.innerHTML = items.length === 0
+        ? `<div class="empty">لم تضف أي محل إلى المفضلة بعد. اضغط على القلب في أي بطاقة لحفظها هنا.</div>`
+        : items.map(i => cardHTML(i, favs)).join('');
     }
 
-    // مزامنة الإضافات الجديدة مباشرة من Google Sheets عبر Apps Script
     async function syncFromGoogleSheet() {
       setSyncStatus('loading', 'جارٍ المزامنة مع Google Sheets...');
       try {
         const res = await fetch(SCRIPT_URL, { cache: 'no-store' });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const rows = await res.json();
+        const deleted = new Set(loadDeletedIds().map(String));
         let added = 0;
+
         if (Array.isArray(rows) && rows.length > 0) {
-          const existingNames = new Set(defaultItems.map(i => (i.name || '').trim().toLowerCase()));
           rows.forEach(item => {
+            const idStr = String(item.id || '');
+            if (deleted.has(idStr)) return;
             const key = (item.name || '').trim().toLowerCase();
-            if (key && !existingNames.has(key)) {
-              let phone = String(item.phone || '').replace(/\D/g, '');
-              if (phone && !phone.startsWith('973') && phone.length === 8) phone = '973' + phone;
+            if (!key) return;
+
+            let phone = String(item.phone || '').replace(/\D/g, '');
+            if (phone && !phone.startsWith('973') && phone.length === 8) phone = '973' + phone;
+
+            const existingIdx = defaultItems.findIndex(i => String(i.id) === idStr || (i.name || '').trim().toLowerCase() === key);
+            if (existingIdx >= 0) {
+              if (phone) defaultItems[existingIdx].phone = phone;
+              if (item.price) defaultItems[existingIdx].price = item.price.trim();
+              if (item.sub) defaultItems[existingIdx].sub = item.sub.trim();
+            } else {
               defaultItems.push({
                 id: item.id || Date.now(),
                 cat: (item.cat || 'services').trim(),
@@ -1128,7 +1147,6 @@
                 phone,
                 available: true
               });
-              existingNames.add(key);
               added++;
             }
           });
@@ -1194,8 +1212,11 @@
       let phone = document.getElementById('newPhone').value.replace(/\D/g, '');
       if (phone && !phone.startsWith('973') && phone.length === 8) phone = '973' + phone;
 
+      const isEdit = editingId !== null;
+      const targetId = isEdit ? editingId : Date.now();
       const payload = {
-        action: 'add',
+        action: isEdit ? 'update' : 'add',
+        id: targetId,
         cat: document.getElementById('newCat').value,
         name,
         price: document.getElementById('newPrice').value.trim(),
@@ -1207,6 +1228,13 @@
       btn.disabled = true;
       btn.textContent = '⏳ جارٍ الحفظ...';
 
+      const idxDef = defaultItems.findIndex(i => String(i.id) === String(targetId));
+      if (idxDef >= 0) {
+        defaultItems[idxDef] = { ...defaultItems[idxDef], ...payload };
+      } else {
+        defaultItems.push({ ...payload, img: '', available: true });
+      }
+
       try {
         await fetch(SCRIPT_URL, {
           method: 'POST',
@@ -1214,49 +1242,32 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-
-        defaultItems.push({
-          id: Date.now(),
-          cat: payload.cat,
-          name: payload.name,
-          price: payload.price,
-          sub: payload.sub,
-          img: '',
-          phone: payload.phone,
-          available: true
-        });
-
+        showAdminMsg(isEdit ? '✅ تم تحديث بيانات المحل بنجاح!' : '✅ تم حفظ المحل في Google Sheets!');
+      } catch (err) {
+        const custom = loadCustomItems().filter(i => String(i.id) !== String(targetId));
+        custom.push({ ...payload, img: '', available: true });
+        saveCustomItems(custom);
+        showAdminMsg('⚠️ تم التحديث محلياً (تحقق من الاتصال)', true);
+      } finally {
+        editingId = null;
         document.getElementById('newName').value = '';
         document.getElementById('newPrice').value = '';
         document.getElementById('newSub').value = '';
         document.getElementById('newPhone').value = '';
-        renderCatsGrid();
-        if (activeCat) renderCards();
-        renderAdminShopsList();
-        showAdminMsg('✅ تم حفظ المحل في Google Sheets وسيظهر للجميع فوراً!');
-      } catch (err) {
-        const custom = loadCustomItems();
-        custom.push({ id: Date.now(), ...payload, img: '', available: true });
-        saveCustomItems(custom);
-        renderCatsGrid();
-        if (activeCat) renderCards();
-        renderAdminShopsList();
-        showAdminMsg('⚠️ تعذر الاتصال بالجدول — تم الحفظ محلياً مؤقتاً', true);
-      } finally {
         btn.disabled = false;
         btn.textContent = '➕ إضافة المحل للجميع';
+        renderCatsGrid();
+        if (activeCat) renderCards();
+        renderAdminShopsList();
       }
     });
 
-    // رسم قائمة المحلات داخل لوحة الإدارة مع أزرار التعديل والحذف
     function renderAdminShopsList() {
       const list = document.getElementById('adminShopsList');
       if (!list) return;
       const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
       const items = getAllItems().filter(i =>
-        !q ||
-        (i.name || '').toLowerCase().includes(q) ||
-        (i.phone || '').includes(q)
+        !q || (i.name || '').toLowerCase().includes(q) || (i.phone || '').includes(q)
       );
 
       if (items.length === 0) {
@@ -1278,23 +1289,26 @@
       `).join('');
     }
 
-    // تعبئة بيانات المحل في النموذج لتعديله أو إضافة رقم هاتف له
     window.editShopInAdmin = function (id) {
       const item = getAllItems().find(i => String(i.id) === String(id));
       if (!item) return;
+      editingId = item.id;
       document.getElementById('newCat').value = item.cat || 'services';
       document.getElementById('newName').value = item.name || '';
       document.getElementById('newPrice').value = item.price || '';
       document.getElementById('newSub').value = item.sub || '';
       document.getElementById('newPhone').value = (item.phone || '').replace(/^973/, '');
+      document.getElementById('btnAddItem').textContent = '💾 حفظ التعديل';
       document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
-      showAdminMsg('✏️ تم تعبئة بيانات المحل فوق — عدّل الرقم واضغط إضافة لحفظ التحديث');
+      showAdminMsg('✏️ تم تعبئة بيانات المحل فوق — عدّل ثم اضغط حفظ التعديل');
     };
 
-    // حذف محل من القائمة المحلية ومن Google Sheets
     window.deleteShopInAdmin = async function (id) {
-      const idxDef = defaultItems.findIndex(i => String(i.id) === String(id));
-      if (idxDef >= 0) defaultItems.splice(idxDef, 1);
+      const deleted = loadDeletedIds();
+      if (!deleted.map(String).includes(String(id))) {
+        deleted.push(id);
+        saveDeletedIds(deleted);
+      }
 
       const custom = loadCustomItems().filter(i => String(i.id) !== String(id));
       saveCustomItems(custom);
@@ -1310,16 +1324,14 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action: 'delete', id })
         });
-        showAdminMsg('🗑️ تم حذف المحل من الدليل ومن Google Sheets');
+        showAdminMsg('🗑️ تم حذف المحل نهائياً ولن يرجع بعد التحديث');
       } catch {
-        showAdminMsg('🗑️ تم حذف المحل محلياً');
+        showAdminMsg('🗑️ تم حذف المحل محلياً نهائياً');
       }
     };
 
     const adminSearchInput = document.getElementById('adminSearch');
-    if (adminSearchInput) {
-      adminSearchInput.addEventListener('input', renderAdminShopsList);
-    }
+    if (adminSearchInput) adminSearchInput.addEventListener('input', renderAdminShopsList);
 
     document.getElementById('btnExportJson').addEventListener('click', () => {
       const text = JSON.stringify(getAllItems(), null, 2);
@@ -1330,12 +1342,19 @@
 
     document.getElementById('btnResetLocal').addEventListener('click', () => {
       try {
-        if (window.localStorage) localStorage.removeItem(STORAGE_CUSTOM);
+        if (window.localStorage) {
+          localStorage.removeItem(STORAGE_CUSTOM);
+          localStorage.removeItem(STORAGE_DELETED);
+        }
       } catch {}
       memoryCustom = [];
+      memoryDeleted = [];
+      editingId = null;
+      document.getElementById('btnAddItem').textContent = '➕ إضافة المحل للجميع';
       renderCatsGrid();
       if (activeCat) renderCards();
-      showAdminMsg('تم مسح الإضافات المحلية');
+      renderAdminShopsList();
+      showAdminMsg('تم مسح الإضافات والمحذوفات المحلية');
     });
 
     function loadGoldPrice() {
