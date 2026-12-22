@@ -510,7 +510,7 @@
       </div>
 
       <div class="admin-box hidden" id="adminPanel">
-        <h3>إضافة أو تعديل محل (يُحفظ في Google Sheets ويظهر للجميع)</h3>
+        <h3>إضافة محل جديد (يُحفظ في Google Sheets ويظهر للجميع)</h3>
         <div id="adminMsg" class="admin-msg hidden"></div>
         <div class="field">
           <label>القسم</label>
@@ -550,9 +550,9 @@
 
         <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
 
-        <h3>إدارة وتعديل المحلات الموجودة (إضافة رقم / تعديل / حذف)</h3>
+        <h3>إدارة المحلات الموجودة (للتعديل: احذف ثم أضف من جديد)</h3>
         <div class="field">
-          <label for="adminSearch">ابحث عن محل لتعديله أو حذفه</label>
+          <label for="adminSearch">ابحث عن محل لحذفه</label>
           <input type="search" id="adminSearch" placeholder="اكتب اسم المحل أو جزء منه..." />
         </div>
         <div id="adminShopsList" class="cards" style="max-height:360px;overflow-y:auto;padding-left:2px;"></div>
@@ -912,7 +912,6 @@
     let memoryCustom = [];
     let memoryFavs = [];
     let memoryDeleted = [];
-    let editingId = null;
 
     function setSyncStatus(state, text) {
       const dot = document.getElementById('syncDot');
@@ -1212,11 +1211,9 @@
       let phone = document.getElementById('newPhone').value.replace(/\D/g, '');
       if (phone && !phone.startsWith('973') && phone.length === 8) phone = '973' + phone;
 
-      const isEdit = editingId !== null;
-      const targetId = isEdit ? editingId : Date.now();
       const payload = {
-        action: isEdit ? 'update' : 'add',
-        id: targetId,
+        action: 'add',
+        id: Date.now(),
         cat: document.getElementById('newCat').value,
         name,
         price: document.getElementById('newPrice').value.trim(),
@@ -1228,12 +1225,7 @@
       btn.disabled = true;
       btn.textContent = '⏳ جارٍ الحفظ...';
 
-      const idxDef = defaultItems.findIndex(i => String(i.id) === String(targetId));
-      if (idxDef >= 0) {
-        defaultItems[idxDef] = { ...defaultItems[idxDef], ...payload };
-      } else {
-        defaultItems.push({ ...payload, img: '', available: true });
-      }
+      defaultItems.push({ ...payload, img: '', available: true });
 
       try {
         await fetch(SCRIPT_URL, {
@@ -1242,14 +1234,13 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        showAdminMsg(isEdit ? '✅ تم تحديث بيانات المحل بنجاح!' : '✅ تم حفظ المحل في Google Sheets!');
+        showAdminMsg('✅ تم حفظ المحل في Google Sheets وسيظهر للجميع فوراً!');
       } catch (err) {
-        const custom = loadCustomItems().filter(i => String(i.id) !== String(targetId));
+        const custom = loadCustomItems();
         custom.push({ ...payload, img: '', available: true });
         saveCustomItems(custom);
-        showAdminMsg('⚠️ تم التحديث محلياً (تحقق من الاتصال)', true);
+        showAdminMsg('⚠️ تم الحفظ محلياً (تحقق من الاتصال)', true);
       } finally {
-        editingId = null;
         document.getElementById('newName').value = '';
         document.getElementById('newPrice').value = '';
         document.getElementById('newSub').value = '';
@@ -1282,26 +1273,11 @@
             ${CAT_LABELS[item.cat] || item.cat} • رقم: ${item.phone || 'غير مضاف'}
           </div>
           <div class="card-actions" style="margin-top:2px;">
-            <button type="button" class="btn btn-outline" style="padding:6px;font-size:0.8rem;" onclick="editShopInAdmin(${item.id})">✏️ تعديل / إضافة رقم</button>
             <button type="button" class="btn btn-danger" style="padding:6px;font-size:0.8rem;" onclick="deleteShopInAdmin(${item.id})">🗑️ حذف</button>
           </div>
         </div>
       `).join('');
     }
-
-    window.editShopInAdmin = function (id) {
-      const item = getAllItems().find(i => String(i.id) === String(id));
-      if (!item) return;
-      editingId = item.id;
-      document.getElementById('newCat').value = item.cat || 'services';
-      document.getElementById('newName').value = item.name || '';
-      document.getElementById('newPrice').value = item.price || '';
-      document.getElementById('newSub').value = item.sub || '';
-      document.getElementById('newPhone').value = (item.phone || '').replace(/^973/, '');
-      document.getElementById('btnAddItem').textContent = '💾 حفظ التعديل';
-      document.getElementById('adminPanel').scrollIntoView({ behavior: 'smooth' });
-      showAdminMsg('✏️ تم تعبئة بيانات المحل فوق — عدّل ثم اضغط حفظ التعديل');
-    };
 
     window.deleteShopInAdmin = async function (id) {
       const deleted = loadDeletedIds();
@@ -1349,8 +1325,6 @@
       } catch {}
       memoryCustom = [];
       memoryDeleted = [];
-      editingId = null;
-      document.getElementById('btnAddItem').textContent = '➕ إضافة المحل للجميع';
       renderCatsGrid();
       if (activeCat) renderCards();
       renderAdminShopsList();
