@@ -553,7 +553,10 @@
         <h3>إدارة المحلات الموجودة (للتعديل: احذف ثم أضف من جديد)</h3>
         <div class="field">
           <label for="adminSearch">ابحث عن محل لحذفه</label>
-          <input type="search" id="adminSearch" placeholder="اكتب اسم المحل أو جزء منه..." />
+          <div style="display:flex;gap:8px;align-items:center;">
+            <input type="search" id="adminSearch" placeholder="اكتب اسم المحل أو جزء منه..." style="flex:1;" />
+            <button type="button" class="btn btn-outline" id="btnClearAdminSearch" style="flex:0 0 auto;padding:10px 14px;">مسح</button>
+          </div>
         </div>
         <div id="adminShopsList" class="cards" style="max-height:360px;overflow-y:auto;padding-left:2px;"></div>
       </div>
@@ -1257,8 +1260,14 @@
       const list = document.getElementById('adminShopsList');
       if (!list) return;
       const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
+
+      if (!q) {
+        list.innerHTML = `<div class="empty">اكتب اسم المحل أو جزء منه أو رقمه في خانة البحث أعلاه للعثور عليه وحذفه.</div>`;
+        return;
+      }
+
       const items = getAllItems().filter(i =>
-        !q || (i.name || '').toLowerCase().includes(q) || (i.phone || '').includes(q)
+        (i.name || '').toLowerCase().includes(q) || (i.phone || '').includes(q)
       );
 
       if (items.length === 0) {
@@ -1308,6 +1317,15 @@
 
     const adminSearchInput = document.getElementById('adminSearch');
     if (adminSearchInput) adminSearchInput.addEventListener('input', renderAdminShopsList);
+
+    const btnClearAdminSearch = document.getElementById('btnClearAdminSearch');
+    if (btnClearAdminSearch && adminSearchInput) {
+      btnClearAdminSearch.addEventListener('click', () => {
+        adminSearchInput.value = '';
+        renderAdminShopsList();
+        adminSearchInput.focus();
+      });
+    }
 
     document.getElementById('btnExportJson').addEventListener('click', () => {
       const text = JSON.stringify(getAllItems(), null, 2);
