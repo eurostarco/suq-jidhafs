@@ -551,9 +551,9 @@
 
         <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
 
-        <h3>إدارة المحلات الموجودة (للتعديل: احذف ثم أضف من جديد)</h3>
+        <h3>إدارة المحلات الموجودة (نقل بين الأقسام أو حذف)</h3>
         <div class="field">
-          <label for="adminSearch">ابحث عن محل لحذفه</label>
+          <label for="adminSearch">ابحث عن محل لنقله أو حذفه</label>
           <div style="display:flex;gap:8px;align-items:center;">
             <input type="search" id="adminSearch" placeholder="اكتب اسم المحل أو جزء منه..." style="flex:1;" />
             <button type="button" class="btn btn-outline" id="btnClearAdminSearch" style="flex:0 0 auto;padding:10px 14px;">مسح</button>
@@ -1137,6 +1137,7 @@
 
             const existingIdx = defaultItems.findIndex(i => String(i.id) === idStr || (i.name || '').trim().toLowerCase() === key);
             if (existingIdx >= 0) {
+              if (item.cat) defaultItems[existingIdx].cat = item.cat.trim();
               if (phone) defaultItems[existingIdx].phone = phone;
               if (item.price) defaultItems[existingIdx].price = item.price.trim();
               if (item.sub) defaultItems[existingIdx].sub = item.sub.trim();
@@ -1264,7 +1265,7 @@
       const q = (document.getElementById('adminSearch')?.value || '').trim().toLowerCase();
 
       if (!q) {
-        list.innerHTML = `<div class="empty">اكتب اسم المحل أو جزء منه أو رقمه في خانة البحث أعلاه للعثور عليه وحذفه.</div>`;
+        list.innerHTML = `<div class="empty">اكتب اسم المحل أو جزء منه أو رقمه في خانة البحث أعلاه للعثور عليه ونقله أو حذفه.</div>`;
         return;
       }
 
@@ -1277,17 +1278,27 @@
         return;
       }
 
-      list.innerHTML = items.slice(0, 40).map(item => `
-        <div class="card" style="padding:10px;gap:6px;">
-          <div style="font-weight:800;font-size:0.9rem;">${item.name}</div>
-          <div style="font-size:0.78rem;color:var(--muted);">
-            ${CAT_LABELS[item.cat] || item.cat} • رقم: ${item.phone || 'غير مضاف'}
+      list.innerHTML = items.slice(0, 40).map(item => {
+        const optionsHtml = CATEGORIES.map(c =>
+          `<option value="${c.id}" ${c.id === item.cat ? 'selected' : ''}>${c.label}</option>`
+        ).join('');
+
+        return `
+          <div class="card" style="padding:10px;gap:8px;">
+            <div style="font-weight:800;font-size:0.9rem;">${item.name}</div>
+            <div style="font-size:0.78rem;color:var(--muted);">
+              ${CAT_LABELS[item.cat] || item.cat} • رقم: ${item.phone || 'غير مضاف'}
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <select id="moveCat_${item.id}" style="flex:1;padding:6px 8px;border:1px solid var(--border);border-radius:8px;font-family:inherit;font-size:0.8rem;">
+                ${optionsHtml}
+              </select>
+              <button type="button" class="btn btn-call" style="flex:0 0 auto;padding:6px 12px;font-size:0.8rem;" onclick="moveShopCategory(${item.id})">↪️ نقل</button>
+              <button type="button" class="btn btn-danger" style="flex:0 0 auto;padding:6px 10px;font-size:0.8rem;" onclick="deleteShopInAdmin(${item.id})">🗑️</button>
+            </div>
           </div>
-          <div class="card-actions" style="margin-top:2px;">
-            <button type="button" class="btn btn-danger" style="padding:6px;font-size:0.8rem;" onclick="deleteShopInAdmin(${item.id})">🗑️ حذف</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     window.deleteShopInAdmin = async function (id) {
@@ -1314,6 +1325,55 @@
         showAdminMsg('🗑️ تم حذف المحل نهائياً ولن يرجع بعد التحديث');
       } catch {
         showAdminMsg('🗑️ تم حذف المحل محلياً نهائياً');
+      }
+    };
+
+    window.moveShopCategory = async function (id) {
+      const sel = document.getElementById('moveCat_' + id);
+      if (!sel) return;
+      const newCat = sel.value;
+
+      const itemInDefault = defaultItems.find(i => String(i.id) === String(id));
+      if (itemInDefault) itemInDefault.cat = newCat;
+
+      const custom = loadCustomItems();
+      const itemInCustom = custom.find(i => String(i.id) === String(id));
+      if (itemInCustom) {
+        itemInCustom.cat = newCat;
+        saveCustomItems(custom);
+      }
+
+      const targetItem = itemInDefault || itemInCustom;
+      if (!targetItem) return;
+
+      renderCatsGrid();
+      if (activeCat) renderCards();
+      renderAdminShopsList();
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action: 'delete', id })
+        });
+        await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'add',
+            id: targetItem.id,
+            cat: newCat,
+            name: targetItem.name,
+            price: targetItem.price || '',
+            sub: targetItem.sub || 'سوق جدحفص',
+            phone: targetItem.phone || ''
+          })
+        });
+        showAdminMsg(`✅ تم نقل "${targetItem.name}" إلى قسم: ${CAT_LABELS[newCat] || newCat}`);
+      } catch {
+        showAdminMsg(`✅ تم نقل "${targetItem.name}" محلياً`);
       }
     };
 
