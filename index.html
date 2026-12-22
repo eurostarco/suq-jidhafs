@@ -431,7 +431,7 @@
 
   <div class="marquee-wrap">
     <div class="marquee-text">
-      أهلاً بكم في دليل سوق جدحفص المجتمعي المجاني — الأسماك والروبيان • المجوهرات والذهب • اللحوم الطازجة • الخضروات والفواكه • المطاعم والمخابز • الحرفيون والصيانة • البرادات والخدمات • خدمات السيارات والدراجات النارية • الإلكترونيات والهواتف والأدوات الكهربائية
+      أهلاً بكم في دليل سوق جدحفص المجتمعي المجاني — الأسماك والروبيان • المجوهرات والذهب • اللحوم الطازجة • الخضروات والفواكه • المطاعم والمخابز • الحرفيون والصيانة • البرادات والخدمات • خدمات السيارات والدراجات النارية • الإلكترونيات والهواتف والأدوات الكهربائية • الخياطة والملابس والأزياء
     </div>
   </div>
 
@@ -474,7 +474,7 @@
       <div id="view-categories">
         <div class="section-head">
           <h2>أقسام السوق</h2>
-          <span class="count-pill" id="totalCatsPill">9 أقسام</span>
+          <span class="count-pill" id="totalCatsPill">10 أقسام</span>
         </div>
         <div class="cats-grid" id="catsGrid"></div>
       </div>
@@ -524,6 +524,7 @@
             <option value="services">البرادات والخدمات</option>
             <option value="auto">خدمات السيارات والدراجات النارية</option>
             <option value="electronics">الإلكترونيات والهواتف والأدوات الكهربائية</option>
+            <option value="clothing">الخياطة والملابس والأزياء</option>
           </select>
         </div>
         <div class="field">
@@ -598,7 +599,8 @@
       { id: 'craft', icon: '🛠️', label: 'الحرفيون والصيانة' },
       { id: 'services', icon: '🛒', label: 'البرادات والخدمات' },
       { id: 'auto', icon: '🚗', label: 'خدمات السيارات والدراجات النارية' },
-      { id: 'electronics', icon: '📱', label: 'الإلكترونيات والهواتف والأدوات الكهربائية' }
+      { id: 'electronics', icon: '📱', label: 'الإلكترونيات والهواتف والأدوات الكهربائية' },
+      { id: 'clothing', icon: '🧵', label: 'الخياطة والملابس والأزياء' }
     ];
 
     const CAT_LABELS = Object.fromEntries(CATEGORIES.map(c => [c.id, c.icon + ' ' + c.label]));
@@ -786,7 +788,7 @@
       { id: 924, cat: 'services', name: 'مكتبة القروي', price: 'مكتبة وكتب', sub: 'سوق جدحفص • @almumhidun • CR: 134506-2', img: '', phone: '97333377715', available: true },
       { id: 925, cat: 'services', name: 'مكتبة مداد (Midad Library)', price: 'مكتبة للثقافة والإعلام', sub: 'سوق جدحفص • @midad_bh • CR: 92873-1', img: '', phone: '97336671135', available: true },
       { id: 926, cat: 'services', name: 'حملة الزين للحج والعمرة / مشاهد للسفر والسياحة', price: 'حج وعمرة وسفر وسياحة', sub: 'سوق جدحفص • @alzain.hajj • ترخيص رقم: 86', img: '', phone: '97313114884', available: true },
-      { id: 927, cat: 'services', name: 'أبران للخياطة (Abran Tailoring)', price: 'خياطة رجالية', sub: 'سوق جدحفص • @abrantailoring • CR: 172215-1', img: '', phone: '97336165505', available: true },
+      { id: 927, cat: 'clothing', name: 'أبران للخياطة (Abran Tailoring)', price: 'خياطة رجالية', sub: 'سوق جدحفص • @abrantailoring • CR: 172215-1', img: '', phone: '97336165505', available: true },
       { id: 928, cat: 'services', name: 'البصائر للسفر والسياحة (Albasaer Travel & Tourism)', price: 'سفر وسياحة وتأشيرات', sub: 'سوق جدحفص • CR: 102170-2', img: '', phone: '97317595655', available: true },
       { id: 929, cat: 'services', name: 'مطبعة نور البصائر (Noor Albasaer Printing)', price: 'طباعة وهدايا دعائية', sub: 'سوق جدحفص • CR: 102170-3', img: '', phone: '97317591655', available: true },
       { id: 930, cat: 'services', name: 'شركة نور البصائر (Noor Albasaer Co.)', price: 'خدمات عامة وتخليص معاملات', sub: 'سوق جدحفص • CR: 102170-1', img: '', phone: '97317595655', available: true },
@@ -797,13 +799,13 @@
       { id: 935, cat: 'services', name: 'برادات أسبانيول (Ispanyol Coldstore)', price: 'برادات وتوصيل منزلي', sub: 'سوق جدحفص • CR: 78387-1', img: '', phone: '97366968621', available: true },
       { id: 936, cat: 'services', name: 'بيور أرت أند ستيشنري ذ.م.م (Pure Art and Stationery W.L.L)', price: 'قرطاسية وأدوات فنية', sub: 'سوق جدحفص • CR: 151946-1', img: '', phone: '97334479480', available: true },
       { id: 937, cat: 'services', name: 'صيدلية يو بلس جردينيا (You+ Pharmacy & Beauty)', price: 'صيدلية وتجميل', sub: 'سوق جدحفص • CR: 138213-3', img: '', phone: '97317210659', available: true },
-      { id: 938, cat: 'services', name: 'ثوبكس (THOBX)', price: 'خياطة وملابس رجالية', sub: 'سوق جدحفص • @thobx.bh • CR: 34185-8', img: '', phone: '', available: true },
+      { id: 938, cat: 'clothing', name: 'ثوبكس (THOBX)', price: 'خياطة وملابس رجالية', sub: 'سوق جدحفص • @thobx.bh • CR: 34185-8', img: '', phone: '', available: true },
       { id: 939, cat: 'services', name: 'عيادات نكسا للأسنان ذ.م.م (Nexa Clinics W.L.L)', price: 'عيادات أسنان', sub: 'سوق جدحفص • رقم إضافي: 17682244 • CR: 151842-1', img: '', phone: '97317171878', available: true },
-      { id: 940, cat: 'services', name: 'كلوش (KLOSH)', price: 'أزياء وملابس', sub: 'سوق جدحفص • @klosh.bh', img: '', phone: '', available: true },
+      { id: 940, cat: 'clothing', name: 'كلوش (KLOSH)', price: 'أزياء وملابس', sub: 'سوق جدحفص • @klosh.bh', img: '', phone: '', available: true },
       { id: 941, cat: 'services', name: 'ماستر مسلز (Master Muscles)', price: 'مكملات غذائية ورياضية', sub: 'سوق جدحفص • @master_muscles', img: '', phone: '97337697997', available: true },
       { id: 942, cat: 'services', name: 'واحة القرية للتجارة العامة (Wahat Al Qariah)', price: 'تجارة عامة ومستلزمات التبغ والمعسلات', sub: 'سوق جدحفص • @wahat_alqariah • رقم إضافي: 38861389', img: '', phone: '97339889228', available: true },
       { id: 943, cat: 'services', name: 'شركة ورقة التوت ذ.م.م (Mulberry Leaf Company)', price: 'بهارات ومواد غذائية ومنتجات إيرانية', sub: 'سوق جدحفص • CR: 124813-2', img: '', phone: '97317100098', available: true },
-      { id: 944, cat: 'services', name: 'مشغل نوران الذهبي (Golden Nooran)', price: 'شيلات وحجابات وأزياء نسائية', sub: 'سوق جدحفص • @golden_nooran • رقم إضافي: 17251550', img: '', phone: '97334229295', available: true },
+      { id: 944, cat: 'clothing', name: 'مشغل نوران الذهبي (Golden Nooran)', price: 'شيلات وحجابات وأزياء نسائية', sub: 'سوق جدحفص • @golden_nooran • رقم إضافي: 17251550', img: '', phone: '97334229295', available: true },
       { id: 945, cat: 'services', name: 'حملة هاشم للعمرة', price: 'رحلات العمرة والزيارة', sub: 'سوق جدحفص • ترخيص رقم: 293', img: '', phone: '97333585200', available: true },
       { id: 946, cat: 'services', name: 'صيدلية الرازي (Al Razi Pharmacy)', price: 'صيدلية وأدوية', sub: 'سوق جدحفص • رقم إضافي: 17555877', img: '', phone: '97317556000', available: true },
       { id: 947, cat: 'services', name: 'صالون النهروان للحلاقة (Al Nahrawan Salon)', price: 'حلاقة رجالية', sub: 'سوق جدحفص • CR: 71714-11', img: '', phone: '97336269414', available: true },
