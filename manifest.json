@@ -1,7 +1,8 @@
 {
+  "id": "./",
   "name": "دليل سوق جدحفص",
   "short_name": "سوق جدحفص",
-  "description": "دليل مجتمعي مجاني لمحلات سوق جدحفص في مملكة البحرين عبر 9 أقسام مع تحديث مباشر من Google Sheets.",
+  "description": "دليل مجتمعي مجاني لمحلات سوق جدحفص في مملكة البحرين عبر 10 أقسام مع تحديث مباشر من Google Sheets.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "./index.html",
@@ -9,7 +10,7 @@
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#ffffff",
-  "theme_color": "#147a5e",
+  "theme_color": "#0f766e",
   "icons": [
     {
       "src": "./icon-192.png",
