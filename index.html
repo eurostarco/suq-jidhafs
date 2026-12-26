@@ -510,7 +510,7 @@
       </div>
 
       <div class="admin-box hidden" id="adminPanel">
-        <h3>إضافة محل جديد (يُحفظ في Google Sheets ويظهر للجميع)</h3>
+        <h3>إضافة محل جديد (يُحفظ محلياً ويُرسل إلى Google Sheets)</h3>
         <div id="adminMsg" class="admin-msg hidden"></div>
         <div class="field">
           <label for="newCat">القسم</label>
@@ -1426,16 +1426,15 @@
         btn.disabled = true;
         btn.textContent = '⏳ جارٍ الحفظ...';
 
-        defaultItems.push({ ...itemData, img: '' });
+        const custom = loadCustomItems();
+        custom.push({ ...itemData, img: '' });
+        saveCustomItems(custom);
 
         try {
           await postSheet({ action: 'upsert', item: itemData });
-          showAdminMsg('✅ تم حفظ المحل في Google Sheets وسيظهر للجميع فوراً!');
+          showAdminMsg('✅ تم حفظ المحل محلياً وإرساله إلى Google Sheets');
         } catch {
-          const custom = loadCustomItems();
-          custom.push({ ...itemData, img: '' });
-          saveCustomItems(custom);
-          showAdminMsg('⚠️ تم الحفظ محلياً (تحقق من الاتصال)', true);
+          showAdminMsg('⚠️ تم الحفظ على جهازك فقط (تحقق من الاتصال)', true);
         } finally {
           document.getElementById('newName').value = '';
           document.getElementById('newPrice').value = '';
