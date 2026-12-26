@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jidhafs-market-v1';
+const CACHE_NAME = 'jidhafs-market-v2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
