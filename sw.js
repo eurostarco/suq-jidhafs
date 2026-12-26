@@ -27,7 +27,6 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
-  // تجاهل طلبات Google Sheets / Apps Script حتى لا تتأخر التحديثات
   if (url.includes('script.google.com') || url.includes('googleapis.com') || event.request.method !== 'GET') {
     return;
   }
