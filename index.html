@@ -617,8 +617,8 @@
     const STORAGE_FAVS = 'suq_jidhafs_favs_v3';
     const STORAGE_DELETED = 'suq_jidhafs_deleted_ids_v3';
     const STORAGE_GOLD = 'suq_jidhafs_manual_gold_v1';
-    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZhU7oUwy27ny7SkK7K3dtnMA95kY0jj67V_kjVe_P41ZGXUdoiz6800GV6QQml0MMEA/exec';
-    const SCRIPT_VERSION = '9';
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx9jbgtgnGbsJJKB_Rsd9R-8L2a9RNryDYjGCdv4SMLnPzdETaxcknNrM-8uaDNHoq1Vw/exec';
+    const SCRIPT_VERSION = '10';
 
     const CATEGORIES = [
       { id: 'fish', icon: '🐟', label: 'الأسماك والروبيان' },
@@ -1245,10 +1245,9 @@
 
     async function syncFromGoogleSheet() {
       setSyncStatus('loading', 'جارٍ المزامنة مع Google Sheets...');
-      try {
-        const baseUrl = `${SCRIPT_URL}?v=${encodeURIComponent(SCRIPT_VERSION)}&t=${Date.now()}`;
-        const data = await fetchJsonp(baseUrl);
+      const baseUrl = `${SCRIPT_URL}?v=${encodeURIComponent(SCRIPT_VERSION)}&t=${Date.now()}`;
 
+      const applyRows = (data) => {
         const rows = Array.isArray(data) ? data : (Array.isArray(data?.items) ? data.items : []);
         const deleted = new Set(loadDeletedIds().map(String));
         let added = 0;
@@ -1264,7 +1263,9 @@
             if (phone && !phone.startsWith('973') && phone.length === 8) phone = '973' + phone;
 
             const catId = normalizeCatId(item.cat);
-            const existingIdx = defaultItems.findIndex(i => String(i.id) === idStr || (i.name || '').trim().toLowerCase() === key);
+            const existingIdx = defaultItems.findIndex(
+              i => String(i.id) === idStr || (i.name || '').trim().toLowerCase() === key
+            );
             if (existingIdx >= 0) {
               if (item.cat) defaultItems[existingIdx].cat = catId;
               if (phone) defaultItems[existingIdx].phone = phone;
@@ -1288,10 +1289,29 @@
 
         renderCatsGrid();
         if (activeCat || searchQuery.trim()) renderCards();
-        setSyncStatus('ok', added > 0 ? `متصل • تمت إضافة ${added} محل جديد` : `متصل بـ Google Sheets (${getAllItems().length} محل)`);
-      } catch (err) {
-        console.error('Sync error:', err);
-        setSyncStatus('error', `يعمل بالنسخة المحلية (${getAllItems().length} محل)`);
+        setSyncStatus(
+          'ok',
+          added > 0
+            ? `متصل • تمت إضافة ${added} محل جديد`
+            : `متصل بـ Google Sheets (${getAllItems().length} محل)`
+        );
+      };
+
+      try {
+        const res = await fetch(baseUrl, { cache: 'no-store' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        applyRows(data);
+        return;
+      } catch (fetchErr) {
+        try {
+          const jsonpData = await fetchJsonp(baseUrl);
+          applyRows(jsonpData);
+          return;
+        } catch (jsonpErr) {
+          console.error('Sync error:', fetchErr, jsonpErr);
+          setSyncStatus('error', `يعمل بالنسخة المحلية (${getAllItems().length} محل)`);
+        }
       }
     }
 
