@@ -618,7 +618,7 @@
     const STORAGE_DELETED = 'suq_jidhafs_deleted_ids_v3';
     const STORAGE_GOLD = 'suq_jidhafs_manual_gold_v1';
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx9jbgtgnGbsJJKB_Rsd9R-8L2a9RNryDYjGCdv4SMLnPzdETaxcknNrM-8uaDNHoq1Vw/exec';
-    const SCRIPT_VERSION = '10';
+    const SCRIPT_VERSION = '11';
 
     const CATEGORIES = [
       { id: 'fish', icon: '🐟', label: 'الأسماك والروبيان' },
@@ -1658,7 +1658,7 @@
       try { syncFromGoogleSheet(); } catch (e) { console.error(e); }
       try {
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
-          navigator.serviceWorker.register('sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js?v=11').catch(() => {});
         }
       } catch {}
     }
