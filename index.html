@@ -381,6 +381,11 @@
       font-family: inherit;
       font-size: 0.9rem;
     }
+    .gold-edit-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
     .admin-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
     .btn-outline { background: #f8fafc; border: 1px solid var(--border); color: var(--text); }
     .btn-danger { background: var(--danger); color: #fff; }
@@ -552,6 +557,28 @@
 
         <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
 
+        <h3>تعديل أسعار الذهب يدوياً (د.ب / جرام)</h3>
+        <div class="gold-edit-grid">
+          <div class="field">
+            <label for="manualG24">عيار 24</label>
+            <input type="number" step="0.01" id="manualG24" placeholder="43.97" />
+          </div>
+          <div class="field">
+            <label for="manualG21">عيار 21</label>
+            <input type="number" step="0.01" id="manualG21" placeholder="38.47" />
+          </div>
+          <div class="field">
+            <label for="manualG18">عيار 18</label>
+            <input type="number" step="0.01" id="manualG18" placeholder="32.97" />
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button type="button" class="btn btn-call" id="btnSaveGold">💾 حفظ السعر اليدوي</button>
+          <button type="button" class="btn btn-outline" id="btnResetGold">🔄 العودة للسعر المباشر</button>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:18px 0;" />
+
         <h3>إدارة المحلات الموجودة (نقل بين الأقسام أو حذف)</h3>
         <div class="field">
           <label for="adminSearch">ابحث عن محل لنقله أو حذفه</label>
@@ -589,6 +616,7 @@
     const STORAGE_CUSTOM = 'suq_jidhafs_custom_items_v3';
     const STORAGE_FAVS = 'suq_jidhafs_favs_v3';
     const STORAGE_DELETED = 'suq_jidhafs_deleted_ids_v3';
+    const STORAGE_GOLD = 'suq_jidhafs_manual_gold_v1';
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZhU7oUwy27ny7SkK7K3dtnMA95kY0jj67V_kjVe_P41ZGXUdoiz6800GV6QQml0MMEA/exec';
     const SCRIPT_VERSION = '9';
 
@@ -1397,9 +1425,21 @@
       });
     }
 
+    function fillGoldInputs(g24, g21, g18) {
+      const i24 = document.getElementById('manualG24');
+      const i21 = document.getElementById('manualG21');
+      const i18 = document.getElementById('manualG18');
+      if (i24) i24.value = Number(g24).toFixed(2);
+      if (i21) i21.value = Number(g21).toFixed(2);
+      if (i18) i18.value = Number(g18).toFixed(2);
+    }
+
     function bindEvents() {
       document.getElementById('btnBackToCats')?.addEventListener('click', showCategoriesGrid);
-      document.getElementById('btnSyncNow')?.addEventListener('click', syncFromGoogleSheet);
+      document.getElementById('btnSyncNow')?.addEventListener('click', () => {
+        syncFromGoogleSheet();
+        loadGoldPrice(true);
+      });
 
       document.querySelectorAll('.nav-item').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1432,6 +1472,13 @@
         if (pin === ADMIN_CODE) {
           document.getElementById('adminLockBox')?.classList.add('hidden');
           document.getElementById('adminPanel')?.classList.remove('hidden');
+          const manualGold = readJson(STORAGE_GOLD, null);
+          if (manualGold && Number(manualGold.g24) > 0) {
+            fillGoldInputs(manualGold.g24, manualGold.g21, manualGold.g18);
+          } else {
+            const c24 = Number(document.getElementById('g24')?.textContent) || 32.50;
+            fillGoldInputs(c24, c24 * 21 / 24, c24 * 18 / 24);
+          }
           renderAdminShopsList();
         } else {
           const box = document.getElementById('adminLockBox');
@@ -1444,6 +1491,26 @@
           msg.textContent = 'الرمز غير صحيح';
           box.appendChild(msg);
         }
+      });
+
+      document.getElementById('btnSaveGold')?.addEventListener('click', () => {
+        const g24 = Number(document.getElementById('manualG24')?.value);
+        const g21 = Number(document.getElementById('manualG21')?.value);
+        const g18 = Number(document.getElementById('manualG18')?.value);
+        if (!(g24 > 0)) return showAdminMsg('أدخل سعر عيار 24 بشكل صحيح', true);
+        const final21 = g21 > 0 ? g21 : (g24 * 21 / 24);
+        const final18 = g18 > 0 ? g18 : (g24 * 18 / 24);
+        writeJson(STORAGE_GOLD, { g24, g21: final21, g18: final18 });
+        loadGoldPrice(false);
+        showAdminMsg('✅ تم حفظ أسعار الذهب اليدوية');
+      });
+
+      document.getElementById('btnResetGold')?.addEventListener('click', () => {
+        try {
+          if (window.localStorage) localStorage.removeItem(STORAGE_GOLD);
+        } catch {}
+        loadGoldPrice(true);
+        showAdminMsg('🔄 تمت العودة إلى التحديث المباشر للذهب');
       });
 
       document.getElementById('btnAddItem')?.addEventListener('click', async () => {
@@ -1520,36 +1587,54 @@
       });
     }
 
-    function loadGoldPrice() {
-      const setVals = (g24, note) => {
+    function loadGoldPrice(forceLive = false) {
+      const setVals = (g24, g21, g18, note) => {
         const el24 = document.getElementById('g24');
         const el21 = document.getElementById('g21');
         const el18 = document.getElementById('g18');
         const elUp = document.getElementById('gold-updated');
-        if (el24) el24.textContent = g24.toFixed(2);
-        if (el21) el21.textContent = (g24 * 21 / 24).toFixed(2);
-        if (el18) el18.textContent = (g24 * 18 / 24).toFixed(2);
+        if (el24) el24.textContent = Number(g24).toFixed(2);
+        if (el21) el21.textContent = Number(g21).toFixed(2);
+        if (el18) el18.textContent = Number(g18).toFixed(2);
         if (elUp) elUp.textContent = note;
       };
-      setVals(32.50, 'تقديري • د.ب');
-      if (typeof fetch === 'function') {
-        fetch('https://api.gold-api.com/price/XAU')
+
+      const manualGold = !forceLive ? readJson(STORAGE_GOLD, null) : null;
+      if (manualGold && Number(manualGold.g24) > 0) {
+        setVals(
+          manualGold.g24,
+          Number(manualGold.g21) > 0 ? manualGold.g21 : (manualGold.g24 * 21 / 24),
+          Number(manualGold.g18) > 0 ? manualGold.g18 : (manualGold.g24 * 18 / 24),
+          'يدوي • د.ب'
+        );
+        return;
+      }
+
+      setVals(32.50, 32.50 * 21 / 24, 32.50 * 18 / 24, 'تقديري • د.ب');
+
+      const fetchLive = () => {
+        if (typeof fetch !== 'function') return;
+        fetch(`https://api.gold-api.com/price/XAU?t=${Date.now()}`, { cache: 'no-store' })
           .then(res => res.ok ? res.json() : Promise.reject())
           .then(data => {
             const usdPerOz = Number(data && data.price);
             if (usdPerOz > 0) {
               const bhdPerGram24 = (usdPerOz / 31.1034768) * 0.376;
-              setVals(bhdPerGram24, 'مباشر • د.ب');
+              setVals(bhdPerGram24, bhdPerGram24 * 21 / 24, bhdPerGram24 * 18 / 24, 'مباشر • د.ب');
             }
           })
           .catch(() => {});
-      }
+      };
+
+      fetchLive();
+      clearInterval(window._goldTimer);
+      window._goldTimer = setInterval(fetchLive, 10 * 60 * 1000);
     }
 
     function initApp() {
       try { bindEvents(); } catch (e) { console.error(e); }
       try { renderCatsGrid(); } catch (e) { console.error(e); }
-      try { loadGoldPrice(); } catch (e) { console.error(e); }
+      try { loadGoldPrice(false); } catch (e) { console.error(e); }
       try { syncFromGoogleSheet(); } catch (e) { console.error(e); }
       try {
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.protocol === 'http:')) {
