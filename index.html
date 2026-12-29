@@ -1218,7 +1218,7 @@
 
         const cleanup = () => {
           if (timer) clearTimeout(timer);
-          delete window[cbName];
+          try { delete window[cbName]; } catch { window[cbName] = undefined; }
           if (script.parentNode) script.parentNode.removeChild(script);
         };
 
@@ -1229,7 +1229,7 @@
 
         script.onerror = () => {
           cleanup();
-          reject(new Error('JSONP failed'));
+          reject(new Error('JSONP blocked'));
         };
 
         timer = setTimeout(() => {
@@ -1239,6 +1239,7 @@
 
         const sep = url.includes('?') ? '&' : '?';
         script.src = url + sep + 'callback=' + cbName;
+        script.async = true;
         document.body.appendChild(script);
       });
     }
@@ -1254,9 +1255,10 @@
 
         if (rows.length > 0) {
           rows.forEach(item => {
+            if (!item) return;
             const idStr = String(item.id || '');
-            if (deleted.has(idStr)) return;
-            const key = (item.name || '').trim().toLowerCase();
+            if (idStr && deleted.has(idStr)) return;
+            const key = String(item.name || '').trim().toLowerCase();
             if (!key) return;
 
             let phone = String(item.phone || '').replace(/\D/g, '');
@@ -1264,13 +1266,17 @@
 
             const catId = normalizeCatId(item.cat);
             const existingIdx = defaultItems.findIndex(
-              i => String(i.id) === idStr || (i.name || '').trim().toLowerCase() === key
+              i => (idStr && String(i.id) === idStr) || String(i.name || '').trim().toLowerCase() === key
             );
             if (existingIdx >= 0) {
               if (item.cat) defaultItems[existingIdx].cat = catId;
               if (phone) defaultItems[existingIdx].phone = phone;
-              if (item.price) defaultItems[existingIdx].price = String(item.price).trim();
-              if (item.sub) defaultItems[existingIdx].sub = String(item.sub).trim();
+              if (item.price !== undefined && String(item.price).trim() !== '') {
+                defaultItems[existingIdx].price = String(item.price).trim();
+              }
+              if (item.sub !== undefined && String(item.sub).trim() !== '') {
+                defaultItems[existingIdx].sub = String(item.sub).trim();
+              }
             } else {
               defaultItems.push({
                 id: item.id || Date.now(),
@@ -1280,7 +1286,7 @@
                 sub: String(item.sub || 'سوق جدحفص').trim(),
                 img: '',
                 phone,
-                available: true
+                available: item.available !== false
               });
               added++;
             }
@@ -1298,9 +1304,15 @@
       };
 
       try {
-        const res = await fetch(baseUrl, { cache: 'no-store' });
+        const res = await fetch(baseUrl, {
+          method: 'GET',
+          mode: 'cors',
+          redirect: 'follow',
+          cache: 'no-store'
+        });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
+        const text = await res.text();
+        const data = JSON.parse(text);
         applyRows(data);
         return;
       } catch (fetchErr) {
@@ -1310,7 +1322,8 @@
           return;
         } catch (jsonpErr) {
           console.error('Sync error:', fetchErr, jsonpErr);
-          setSyncStatus('error', `يعمل بالنسخة المحلية (${getAllItems().length} محل)`);
+          const errMsg = (fetchErr && fetchErr.message) ? fetchErr.message : 'خطأ اتصال';
+          setSyncStatus('error', `محلي (${getAllItems().length}) • ${errMsg}`);
         }
       }
     }
