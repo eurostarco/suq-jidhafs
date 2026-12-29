@@ -39,7 +39,7 @@ self.addEventListener('fetch', (event) => {
     url.pathname.endsWith('/') ||
     url.pathname.endsWith('/index.html');
 
-  // جلب الصفحة من الشبكة أولاً لضمان ظهور أحدث نسخة
+  // Network First للصفحة الرئيسية لضمان ظهور التحديثات فوراً
   if (isHtmlRequest) {
     event.respondWith(
       fetch(req)
@@ -55,7 +55,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // الملفات الثابتة من الكاش مع تحديث بالخلفية
+  // Stale-While-Revalidate للملفات الثابتة (الأيقونات والـ manifest)
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
